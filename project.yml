@@ -1,0 +1,60 @@
+name: ARGym
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.3"
+    CURRENT_PROJECT_VERSION: "4"
+    DEVELOPMENT_TEAM: ""  # vælg dit eget team i Xcode under Signing & Capabilities
+    CODE_SIGN_STYLE: Automatic
+packages:
+  FormKit:
+    path: Packages/FormKit
+targets:
+  ARGym:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - package: FormKit
+      - target: ARGymWidgets
+    entitlements:
+      path: App/ARGym.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    settings:
+      base:
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "AR Gym læser dine skridt, din aktivitet, træning, søvn, puls og dine kropsmål for at vise din dag og finjustere dit kaloriemål."
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.argym
+        PRODUCT_NAME: ARGym
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: AR Gym
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_CFBundleDevelopmentRegion: da
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "AR Gym bruger Face ID til at låse dine fremskridtsfotos."
+        INFOPLIST_KEY_NSCameraUsageDescription: "AR Gym bruger kameraet til at scanne stregkoder, tage billeder af din mad og tage dine fremskridtsfotos."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+  ARGymWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        excludes: [Info.plist]
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.argym.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Widgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: AR Gym
+        SKIP_INSTALL: YES

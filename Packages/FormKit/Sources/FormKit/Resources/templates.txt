@@ -1,0 +1,16 @@
+// id|navn|program|øvelse sæt laveste højeste. "+" foran øvelsen = et opvarmningssæt uden vægt først. "!" efter højeste = forsigtig: vægten stiger først efter mindst 4 træninger, og kun 1 kg ad gangen.
+helkrop_a|Hele kroppen A|Hele kroppen|squat 3 6 10; baenkpres 3 6 10; roning_kabel 3 8 12; sidehaev 3 12 15; planke 3 30 60
+helkrop_b|Hele kroppen B|Hele kroppen|rdl 3 8 10; skulderpres 3 8 12; pulldown 3 8 12; lunges 2 10 12; kabel_crunch 3 10 15
+helkrop_c|Hele kroppen C|Hele kroppen|benpres 3 10 12; skraa_pres 3 8 12; roning_haandvaegt 3 8 12; bicepscurl 2 10 15; triceps_kabel 2 10 15; haengende_ben 3 8 15
+over_a|Overkrop A|Over- og underkrop|baenkpres 4 6 10; roning_kabel 4 8 12; skulderpres 3 8 12; pulldown 3 8 12; bicepscurl 3 10 15; triceps_kabel 3 10 15
+under_a|Underkrop A|Over- og underkrop|squat 4 6 10; rdl 3 8 10; benstraek 3 10 15; laegpres 4 10 15; kabel_crunch 3 10 15
+over_b|Overkrop B|Over- og underkrop|skraa_pres 4 8 12; roning_haandvaegt 4 8 12; sidehaev 4 12 15; face_pull 3 12 15; hammercurl 3 10 15; skullcrusher 3 10 15
+under_b|Underkrop B|Over- og underkrop|benpres 4 10 12; hip_thrust 3 8 12; bencurl 3 10 15; laegpres 4 10 15; haengende_ben 3 8 15; planke 3 30 60
+pres|Pres|Pres, træk, ben|baenkpres 4 6 10; skulderpres 3 8 12; skraa_pres 3 8 12; sidehaev 3 12 15; triceps_kabel 3 10 15
+traek|Træk|Pres, træk, ben|pulldown 4 8 12; roning_kabel 3 8 12; roning_haandvaegt 3 8 12; face_pull 3 12 15; bicepscurl 3 10 15
+ben|Ben og mave|Pres, træk, ben|squat 4 6 10; rdl 3 8 10; benpres 3 10 12; laegpres 4 10 15; kabel_crunch 3 10 15; planke 3 30 60
+styrke_a|Styrke A|Januar 27|+hack_squat 3 10 12!; rygstraek 3 10 15; roning_kabel 3 10 12; brystpres_maskine 3 12 15!; face_pull 3 12 15!; kabel_crunch 3 10 15; sideplanke 3 20 45; hofteboejer_straek 1 30 60; baglaar_straek 1 30 60; kat_ko 1 30 60; aaben_bog 1 30 60
+styrke_b|Styrke B|Januar 27|benpres 3 10 12!; hip_thrust 3 10 12; pulldown 3 10 12; haandvaegt_pres 3 12 15!; udadrotation 3 12 15!; pallof_press 3 10 12; farmers_walk 3 2 3!; hofte_9090 1 30 60; vaegglid 1 30 60; ankel_vaeg 1 30 60
+loebetur|Løb|Januar 27|loeb_ude 1 25 40
+styrke_c|Styrke C|Januar 27|+hack_squat 3 10 12!; bencurl 3 10 15; roning_haandvaegt 3 10 12; sidehaev 3 12 15!; face_pull 3 12 15!; pallof_press 3 10 12; sideplanke 3 20 45; slaedeskub 3 2 3!; verdens_straek 1 30 60; aaben_bog 1 30 60; barnets_stilling 1 30 60; ankel_vaeg 1 30 60
+bevaegelighed|Bevægelighed|Bevægelighed|kat_ko 2 30 45; hofteboejer_straek 2 30 45; baglaar_straek 2 30 45; hofte_9090 2 30 45; aaben_bog 2 30 45; vaegglid 2 30 45; ankel_vaeg 2 30 45; verdens_straek 1 30 45; barnets_stilling 2 30 45

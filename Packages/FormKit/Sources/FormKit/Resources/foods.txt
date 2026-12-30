@@ -1,0 +1,121 @@
+// id|navn|portion|kcal|protein|kulhydrat|fedt|genstande|type. Omtrentlige tal pr. portion.
+pilsner|Pilsner 4,6 %|33 cl flaske|140|1.3|11|0|1|alkohol
+fadoel50|Fadøl 4,6 %|50 cl|210|2|16|0|1.5|alkohol
+fadoel40|Fadøl 4,6 %|40 cl|170|1.6|13|0|1.2|alkohol
+classic|Classic 4,6 %|33 cl flaske|145|1.4|12|0|1|alkohol
+guld|Guldøl 5,7 %|33 cl flaske|165|1.6|12|0|1.25|alkohol
+ipa|IPA 6 %|33 cl|185|1.7|15|0|1.3|alkohol
+let_oel|Øl 0,5 %|33 cl|75|1|15|0|0.1|alkohol
+cider|Cider, sød 4,5 %|33 cl|195|0|28|0|1|alkohol
+roedvin|Rødvin 13 %|15 cl glas|125|0.1|4|0|1.3|alkohol
+hvidvin|Hvidvin 12 %|15 cl glas|115|0.1|4|0|1.2|alkohol
+bobler|Champagne eller cava|12 cl glas|90|0.2|2|0|1|alkohol
+shot|Vodka eller anden spiritus 40 %|4 cl|90|0|0|0|1.05|alkohol
+whisky|Whisky 40 %|4 cl|90|0|0|0|1.05|alkohol
+arrack|Arrack 40 %|4 cl|90|0|0|0|1.05|alkohol
+gin_tonic|Gin og tonic|4 cl gin, 20 cl tonic|165|0|18|0|1.05|alkohol
+gin_zero|Gin og tonic uden sukker|4 cl gin, 20 cl tonic|92|0|0|0|1.05|alkohol
+rom_cola|Rom og cola|4 cl rom, 20 cl cola|175|0|21|0|1.05|alkohol
+mojito|Mojito|1 glas|190|0|24|0|1.05|alkohol
+espresso_martini|Espresso martini|1 glas|220|0.5|19|0|1.7|alkohol
+cola1|Cola eller Pepsi|glas, 25 cl|105|0|26.5|0|0|drikke
+cola0|Cola eller Pepsi|lille glas, 20 cl|84|0|21.2|0|0|drikke
+cola2|Cola eller Pepsi|dåse, 33 cl|138.6|0|35|0|0|drikke
+cola3|Cola eller Pepsi|flaske, 50 cl|210|0|53|0|0|drikke
+colazero0|Cola eller Pepsi uden sukker|glas, 25 cl|1|0|0|0|0|drikke
+colazero1|Cola eller Pepsi uden sukker|dåse, 33 cl|1.3|0|0|0|0|drikke
+colazero2|Cola eller Pepsi uden sukker|flaske, 50 cl|2|0|0|0|0|drikke
+soda0|Sodavand (Fanta, Sprite, Faxe Kondi)|glas, 25 cl|100|0|24.5|0|0|drikke
+soda1|Sodavand (Fanta, Sprite, Faxe Kondi)|dåse, 33 cl|132|0|32.3|0|0|drikke
+soda2|Sodavand (Fanta, Sprite, Faxe Kondi)|flaske, 50 cl|200|0|49|0|0|drikke
+sodazero0|Sodavand uden sukker|glas, 25 cl|2.5|0|0|0|0|drikke
+sodazero1|Sodavand uden sukker|dåse, 33 cl|3.3|0|0|0|0|drikke
+sodazero2|Sodavand uden sukker|flaske, 50 cl|5|0|0|0|0|drikke
+energi0|Energidrik|dåse, 25 cl|115|0|27.5|0|0|drikke
+energi1|Energidrik|dåse, 50 cl|230|0|55|0|0|drikke
+energizero0|Energidrik uden sukker|dåse, 25 cl|7.5|0|0|0|0|drikke
+energizero1|Energidrik uden sukker|dåse, 50 cl|15|0|0|0|0|drikke
+ojuice0|Appelsinjuice|glas, 20 cl|88|1.4|19|0.4|0|drikke
+ojuice1|Appelsinjuice|stort glas, 30 cl|132|2.1|28.5|0.6|0|drikke
+ajuice0|Æblejuice|glas, 20 cl|92|0.2|22|0.2|0|drikke
+ajuice1|Æblejuice|stort glas, 30 cl|138|0.3|33|0.3|0|drikke
+saft0|Saftevand|glas, 25 cl|75|0|18.2|0|0|drikke
+smoothie0|Frugtsmoothie|glas, 25 cl|137.5|1.5|31.2|0.5|0|drikke
+smoothie1|Frugtsmoothie|flaske, 33 cl|181.5|2|41.2|0.7|0|drikke
+sodmaelk0|Sødmælk|glas, 20 cl|128|6.8|9.4|7|0|drikke
+sodmaelk1|Sødmælk|stort glas, 30 cl|192|10.2|14.1|10.5|0|drikke
+letmaelk0|Letmælk|glas, 20 cl|94|7|9.6|3|0|drikke
+letmaelk1|Letmælk|stort glas, 30 cl|141|10.5|14.4|4.5|0|drikke
+skummetmaelk0|Skummetmælk|glas, 20 cl|68|7|9.6|0.2|0|drikke
+skummetmaelk1|Skummetmælk|stort glas, 30 cl|102|10.5|14.4|0.3|0|drikke
+kakao0|Kakaomælk|glas, 20 cl|124|6.8|19.2|2.2|0|drikke
+kakao1|Kakaomælk|karton, 50 cl|310|17|48|5.5|0|drikke
+isthe0|Iste|glas, 25 cl|70|0|17|0|0|drikke
+isthe1|Iste|flaske, 50 cl|140|0|34|0|0|drikke
+vand0|Vand|glas, 25 cl|0|0|0|0|0|drikke
+vand1|Vand|flaske, 50 cl|0|0|0|0|0|drikke
+kaffe0|Kaffe, sort|kop, 20 cl|4|0.2|0.4|0|0|drikke
+kaffe1|Kaffe, sort|krus, 30 cl|6|0.3|0.6|0|0|drikke
+te0|Te uden mælk og sukker|kop, 20 cl|2|0|0.4|0|0|drikke
+te1|Te uden mælk og sukker|krus, 30 cl|3|0|0.6|0|0|drikke
+kaffe_maelk|Kaffe med mælk|1 kop|20|1.5|2|0.5|0|drikke
+caffelatte|Caffe latte|3 dl|135|8.5|12|5|0|drikke
+te_tamil|Tamilsk te med mælk og sukker|2 dl|95|3|14|3|0|drikke
+pizza|Pizza, hel|1 stk ca. 450 g|1150|48|135|45|0|takeaway
+pizza_slice|Pizza|1 slice ca. 110 g|285|12|33|11|0|takeaway
+shawarma|Shawarma i pita|1 stk|600|32|52|29|0|takeaway
+durum|Durum kebab|1 stk|780|38|70|37|0|takeaway
+burger_menu|Burger, stor|1 stk|650|32|48|36|0|takeaway
+cheeseburger|Cheeseburger, lille|1 stk|300|15|31|13|0|takeaway
+pommes_m|Pommes frites|mellem|340|4|42|17|0|takeaway
+pommes_s|Pommes frites|lille|235|3|29|12|0|takeaway
+nuggets|Kyllingenuggets|6 stk|260|15|17|15|0|takeaway
+hotdog|Ristet hotdog|1 stk|430|13|38|25|0|takeaway
+sushi|Sushi|10 stk|450|18|70|10|0|takeaway
+smoerrebroed|Smørrebrød|1 stk|280|13|24|15|0|takeaway
+kylling_ris_ude|Kylling med ris, restaurant|1 portion|750|40|85|27|0|takeaway
+kothu|Kothu roti med kylling|1 portion ca. 450 g|900|40|95|40|0|tamilsk
+dosa|Dosa|1 stk|170|4|29|4|0|tamilsk
+masala_dosa|Masala dosa|1 stk|350|7|52|12|0|tamilsk
+idli|Idli|2 stk|120|4|24|0.5|0|tamilsk
+vadai|Ulundu vadai|1 stk|130|4.5|12|7|0|tamilsk
+paratha|Paratha|1 stk|260|5|35|11|0|tamilsk
+biryani|Kyllingebiryani|1 portion ca. 400 g|680|33|78|25|0|tamilsk
+fishroll|Fish roll|1 stk|210|8|22|10|0|tamilsk
+pattis|Pattis|1 stk|230|6|24|12|0|tamilsk
+samosa|Samosa|1 stk|180|4|20|9.5|0|tamilsk
+sambar|Sambar|2 dl|110|5|15|3|0|tamilsk
+pol_sambol|Pol sambol|2 spsk|85|1|3|8|0|tamilsk
+payasam|Payasam|1,5 dl|240|5|38|8|0|tamilsk
+laddu|Laddu|1 stk|185|3|23|9|0|tamilsk
+banan|Banan|1 stk|99|1.2|23|0.2|0|frugt
+aeble|Æble|1 stk|74|0.4|17|0.3|0|frugt
+appelsin|Appelsin|1 stk|70|1.3|14|0.2|0|frugt
+druer|Vindruer|1 håndfuld, 100 g|72|0.6|17|0.2|0|frugt
+aeg|Kogt æg|1 stk|77|6.9|0.4|5.4|0|hverdag
+rugbroed|Rugbrød|1 skive, 50 g|108|3.3|19|1.3|0|hverdag
+toast|Toastbrød|1 skive, 30 g|80|2.5|15|1|0|hverdag
+bolle|Rundstykke|1 stk|160|5|31|1.5|0|hverdag
+bolle_ost|Bolle med ost og smør|1 stk|310|13|31|15|0|hverdag
+ris_kogt|Kogte ris|150 g|195|4|43|0.4|0|hverdag
+pasta_kogt|Kogt pasta|200 g|300|11|60|2|0|hverdag
+kartofler|Kogte kartofler|200 g|160|4|34|0.2|0|hverdag
+kylling_stegt|Stegt kyllingebryst|125 g|195|37|0|5|0|hverdag
+laks_stegt|Stegt laks|125 g|275|27|0|18|0|hverdag
+skyr|Skyr naturel|200 g|124|22|8|0.4|0|hverdag
+surdejsbolle|Surdejsbolle|1 stk, 80 g|196|7.2|38.4|1.2|0|hverdag
+surdejsbolle_ost|Surdejsbolle med smør og ost|1 stk, 80 g bolle, 7 g smør, 25 g ost|309|15|38.6|10.2|0|hverdag
+surdejsbolle_choko|Surdejsbolle med smør og mørk pålægschokolade|1 stk, 80 g bolle, 7 g smør, 2 skiver (skøn)|306|8|42|11.2|0|hverdag
+kernebolle_hjemme|FW - Koldhævede sesamboller|1 stk, ca. 125 g|297|9|51.7|5.2|0|hverdag
+smoer|Smør|1 tsk, 5 g|37|0|0|4.1|0|hverdag
+ost|Skiveost 20+|1 skive, 20 g|49|6.2|0.1|2.6|0|hverdag
+moerk_paalaeg|Mørk pålægschokolade 73 %|1 skive, ca. 5 g (skøn)|29|0.4|1.8|2.2|0|hverdag
+protein_bar|Proteinbar|1 stk, 55 g|200|20|18|7|0|snack
+whey|Proteinpulver i vand|1 måleske, 30 g|116|23|2|1.7|0|snack
+chips|Chips|50 g|265|3|26|16|0|snack
+chokolade|Mælkechokolade|25 g|135|1.9|14|7.7|0|snack
+slik|Blandet slik|100 g|345|2|82|1|0|snack
+is|Isvaffel|1 stk|270|4|32|14|0|snack
+kage|Kage|1 stykke|350|4|45|17|0|snack
+wienerbroed|Wienerbrød|1 stk|330|5|38|17|0|snack
+noedder|Blandede nødder|30 g|185|5.5|5|16|0|snack

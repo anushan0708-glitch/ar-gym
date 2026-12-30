@@ -1,0 +1,60 @@
+// id|navn|muskel|type|teknik
+baenkpres|Bænkpres med stang|Bryst|weight|Skulderbladene samlet og fødderne i gulvet. Sænk stangen til midt på brystet.
+haandvaegt_pres|Bænkpres med håndvægte|Bryst|weight|Sænk vægtene kontrolleret, til albuerne er lige under bænken. Skåner du skulderen: håndfladerne mod hinanden og albuerne tæt på kroppen.
+skraa_pres|Skråt pres med håndvægte|Bryst|weight|Sæt bænken på ca. 30 grader.
+brystpres_maskine|Brystpres i maskine|Bryst|weight|Indstil sædet, så håndtagene er ud for brystet. Brug det neutrale greb, hvis skulderen driller.
+flyes|Flyes i kabel|Bryst|weight|Let bøj i albuerne hele vejen.
+armboejning|Armbøjninger|Bryst|body|Hold kroppen helt lige fra hoved til hæl.
+dips|Dips|Bryst|body|Stop, når overarmene er vandrette.
+doedloeft|Dødløft|Ryg|weight|Stangen tæt på benene og ryggen neutral. Pres gulvet væk.
+pullups|Pull-ups|Ryg|body|Start fra strakte arme, og træk brystet mod stangen.
+pulldown|Lat pulldown|Ryg|weight|Træk albuerne ned mod siderne, ikke bag nakken.
+roning_kabel|Siddende roning i kabel|Ryg|weight|Rank ryg. Saml skulderbladene til sidst.
+roning_stang|Foroverbøjet roning|Ryg|weight|Bøj i hoften, og hold ryggen stille.
+roning_haandvaegt|Roning med håndvægt|Ryg|weight|Støt på bænken, og træk albuen mod hoften.
+rygstraek|Rygstræk|Ryg|body|Stop, når kroppen er lige. Svaj ikke bagover.
+face_pull|Face pull|Skuldre|weight|Træk rebet mod panden med høje albuer.
+udadrotation|Udadrotation i kabel|Skuldre|weight|Albuen tæt ind til siden og bøjet 90 grader. Før hånden roligt udad. Tæl pr. side.
+squat|Squat med stang|Ben|weight|Knæene følger tæerne. Gå så dybt, du kan med rank ryg.
+goblet|Goblet squat|Ben|weight|Hold vægten tæt på brystet.
+benpres|Benpres|Ben|weight|Lænden bliver i sædet. Lås ikke knæene.
+hack_squat|Hack squat|Ben|weight|Ryggen fladt mod puden og hele foden på pladen. Gå kun så dybt, som knæet er smertefrit.
+rdl|Rumænsk dødløft|Ben|weight|Skub hoften bagud, til det strækker på bagsiden af låret.
+slaedeskub|Slædeskub (sled push)|Ben|weight|Strakte arme og flad ryg. Skub med benene i korte skridt, let til moderat vægt. Skriv den vægt, du lægger på slæden. Tæl længder på ca. 20 m. Stop, hvis skulderen gør ondt.
+lunges|Lunges med håndvægte|Ben|weight|Tag et langt skridt, og sænk bagerste knæ mod gulvet. Tæl pr. ben.
+bencurl|Leg curl|Ben|weight|Sænk langsomt på vej tilbage.
+benstraek|Leg extension|Ben|weight|Hold et sekund i toppen.
+hip_thrust|Hip thrust|Ben|weight|Hagen mod brystet, og klem balderne i toppen.
+laegpres|Lægpres|Ben|weight|Hele bevægelsen, og hold et sekund i toppen.
+militaer|Skulderpres med stang|Skuldre|weight|Spænd mave og balder, så lænden ikke svajer.
+skulderpres|Skulderpres med håndvægte|Skuldre|weight|Pres op over hovedet uden at svaje.
+sidehaev|Sidehævninger|Skuldre|weight|Løft til skulderhøjde med let bøjede albuer.
+bicepscurl|Biceps curl|Arme|weight|Albuerne bliver ved siden af kroppen.
+hammercurl|Hammer curl|Arme|weight|Tommelfingrene opad hele vejen.
+triceps_kabel|Triceps pushdown|Arme|weight|Kun underarmene bevæger sig.
+skullcrusher|Fransk pres|Arme|weight|Hold overarmene stille.
+farmers_walk|Farmer's walk med kettlebells|Mave|weight|Én kettlebell i hver hånd, og skriv vægten pr. hånd. Rank ryg og skuldrene nede. Gå roligt med korte skridt. Tæl længder på ca. 20 m. Stop, hvis skulderen gør ondt.
+planke|Planke|Mave|seconds|Spænd mave og balder. Hoften må ikke synke.
+sideplanke|Sideplanke|Mave|seconds|Tid pr. side.
+haengende_ben|Hængende benløft|Mave|body|Rul bækkenet op. Undgå at svinge.
+kabel_crunch|Crunch i kabel|Mave|weight|Krum ryggen, og før ribben mod hofte.
+crunch|Crunches|Mave|body|Løft skulderbladene, og hold nakken afslappet.
+ab_wheel|Mavehjul|Mave|body|Gå kun så langt ud, at lænden ikke svajer.
+dead_bug|Dead bug|Mave|body|Lænden i gulvet hele tiden. Tæl pr. side.
+pallof_press|Pallof press|Mave|weight|Stå med siden til kablet. Pres hænderne lige frem fra brystet, og lad ikke kroppen dreje. Tæl pr. side.
+loeb|Løbebånd|Kondi|minutes|Et tempo, hvor du lige kan tale.
+loeb_ude|Løb ude|Kondi|minutes|Et roligt tempo, hvor du kan tale i hele sætninger. Hver anden uge kan du lægge 6 x 1 minut hurtigere ind.
+gang|Gang med stigning|Kondi|minutes|Uden at holde fast i håndtagene.
+cykel|Motionscykel|Kondi|minutes|Sadlen i hoftehøjde.
+romaskine|Romaskine|Kondi|minutes|Ben, krop, arme, og den modsatte vej tilbage.
+crosstrainer|Crosstrainer|Kondi|minutes|Jævnt tempo.
+badminton|Badminton|Kondi|minutes|Varm op, før du smasher. Tag de lange skridt roligt, hvis knæet strammer.
+hofteboejer_straek|Hoftebøjerstræk, halvt knælende|Bevægelighed|seconds|Pude under bagerste knæ. Klem balden, og skub hoften frem uden at svaje. Tid pr. side.
+baglaar_straek|Baglårsstræk med hælen på bænk|Bevægelighed|seconds|Bøj frem fra hoften med rank ryg og næsten strakt ben. Tid pr. side.
+hofte_9090|90/90 hofteskift|Bevægelighed|seconds|Sid med brede fødder, og læg roligt begge knæ fra side til side. Støt med hænderne, og stop, hvis knæet gør ondt.
+aaben_bog|Åben bog|Bevægelighed|seconds|Lig på siden med bøjede knæ. Åbn øverste arm bagud, og følg hånden med øjnene. Tid pr. side.
+kat_ko|Kat og ko|Bevægelighed|seconds|Rund og svaj ryggen skiftevis i takt med vejrtrækningen.
+vaegglid|Armglid mod væg|Bevægelighed|seconds|Stå med front mod væggen og underarmene på den. Glid armene op, så langt skulderen er smertefri.
+ankel_vaeg|Ankelstræk, knæ mod væg|Bevægelighed|seconds|Før knæet frem mod væggen, og hold hælen i gulvet. Tid pr. side.
+barnets_stilling|Barnets stilling|Bevægelighed|seconds|Sæt dig tilbage mod hælene, og stræk armene frem. Læg en pude mellem lår og læg, hvis knæet strammer.
+verdens_straek|Verdens bedste stræk|Bevægelighed|seconds|Langt udfald med hænderne i gulvet. Drej brystet op mod forreste ben, og ræk armen mod loftet. Tid pr. side.

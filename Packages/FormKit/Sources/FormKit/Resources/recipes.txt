@@ -1,0 +1,391 @@
+// = id|navn|køkken|måltider|minutter|dage på køl.  + råvare gram (? = kan udelades).  - trin. Mængder er til én grundportion.
+
+= skyr_baer|Skyr med blåbær, havre og mandler|danish|breakfast|5|0
++ skyr 300; blaabaer 80; havregryn 40; mandler 10?; honning 8?
+- Kom skyr i en skål.
+- Top med blåbær, havregryn og hakkede mandler. Slut med lidt honning.
+
+= havregroed_protein|Proteingrød med æble og kanel|danish|breakfast|8|0
++ havregryn 55; minimaelk 250; proteinpulver 25; aeble 100; kanel 1
+- Kog havregryn og mælk under omrøring i 4-5 minutter.
+- Tag gryden af varmen, vent et minut, og rør proteinpulveret i. Tilsæt lidt vand, hvis grøden er tyk.
+- Top med æble i tern og kanel.
+
+= rugbroed_aeg_hytteost|Rugbrød med æg og hytteost|danish|breakfast,lunch|10|0
++ rugbroed 100; aeg 110; hytteost 120; tomat 80; persille 3?
+- Kog æggene i 8 minutter, og køl dem af i koldt vand.
+- Fordel hytteost på rugbrødet, og læg æg og tomat i skiver på.
+- Drys med persille, salt og peber.
+
+= skinkeomelet|Omelet med skinke og ost|danish|breakfast|10|0
++ aeg 165; skinke 60; ost 25; spinat 40; rugbroed 50; olie 3
+- Pisk æggene med salt og peber.
+- Svits spinaten i olien, og hæld æggene over. Steg ved middel varme i 3-4 minutter.
+- Fordel skinke og ost på den ene halvdel, fold sammen, og server med rugbrød.
+
+= rugbroed_laks_skyr|Rugbrød med røget laks og skyr|danish|breakfast,lunch|7|0
++ rugbroed 100; roeget_laks 100; skyr 80; agurk 60; citron 10?
+- Rør skyr med salt, peber og lidt citron.
+- Smør på rugbrødet, og læg laks og agurk på.
+
+= frikadeller_kartofler|Lette frikadeller med kartofler og grønkål|danish|lunch,dinner|35|3
++ hk_svin 150; aeg 25; havregryn 15; loeg 40; kartofler 220; groenkaal 70; skyr 50; sennep 5?; olie 7
+- Kog kartoflerne møre i ca. 20 minutter.
+- Rør kødet sejt med salt. Tilsæt revet løg, æg, havregryn og peber, og form frikadeller.
+- Steg dem i olien 5-6 minutter på hver side, til de er gennemstegte.
+- Snit grønkålen fint, og vend den med skyr og sennep.
+
+= torsk_sennep|Dampet torsk med kartofler og sennepssauce|danish|dinner|25|0
++ torsk 230; kartofler 250; broccoli 150; floede 60; sennep 12; aeg 55?
+- Kog kartoflerne. Kog ægget i 9 minutter.
+- Damp torsken i lidt saltet vand under låg i 6-8 minutter, til den let deler sig.
+- Varm fløden op, og rør sennep i. Smag til med salt og peber.
+- Damp broccoli i 3 minutter, og server med hakket æg på toppen.
+
+= kylling_karry_dansk|Kylling i karry med ris og æble|danish|lunch,dinner|30|3
++ kyllingebryst 170; ris 65; aeble 70; porre 80; floede 70; karrypulver 5; bouillon 3; olie 4
+- Kog risene.
+- Brun kyllingen i tern i olien. Tilsæt porre, æble og karry, og svits i 2 minutter.
+- Tilsæt fløde, bouillon og 1 dl vand. Lad det simre i 10 minutter, til kyllingen er gennemstegt.
+
+= laks_ovn|Ovnbagt laks med kartofler og asparges|danish|dinner|30|1
++ laks 160; kartofler 230; asparges 130; skyr 60; citron 20?; persille 4?; olivenolie 3
+- Bag små kartofler med olie og salt ved 210 °C i 15 minutter.
+- Læg laks og asparges på pladen, og bag i 12 minutter mere.
+- Rør skyr med citron og persille, og server til.
+
+= moerbrad_flaesk|Mørbradgryde med champignon og kartofler|danish|dinner,lunch|35|3
++ moerbrad 180; champignon 130; loeg 50; floede 80; kartofler 220; paprika 3; tomatpure 15; olie 5
+- Kog kartoflerne.
+- Brun mørbraden i tern i olien, og tag den op.
+- Svits løg, champignon, paprika og tomatpuré. Tilsæt fløde og 1 dl vand.
+- Kom kødet tilbage, og lad det simre i 8-10 minutter.
+
+= hakkeboef|Hakkebøf med bløde løg og rødbeder|danish|dinner|30|1
++ hk_okse 180; loeg 120; kartofler 230; roedbede 50?; bouillon 3; olie 7
+- Kog kartoflerne.
+- Steg løgene langsomt i halvdelen af olien i 12-15 minutter.
+- Form en bøf, krydr den, og steg den i resten af olien i 4-5 minutter på hver side, til den er gennemstegt.
+- Kog bouillon og 1 dl vand op på panden, og hæld det over løgene.
+
+= roedspaette|Rødspætte med kartofler og grønt|danish|dinner|25|0
++ roedspaette 210; rasp 25; aeg 25; kartofler 220; aerter 100; remoulade 20?; olie 10
+- Kog kartoflerne.
+- Vend fisken i pisket æg og derefter i rasp med salt og peber.
+- Steg i olien 2-3 minutter på hver side. Varm ærterne, og server.
+
+= biksemad_let|Let biksemad med spejlæg|danish|lunch,dinner|25|2
++ hk_okse 130; kartofler 250; loeg 70; peberfrugt 80; aeg 55; worcester 6?; olie 7
+- Kog kartofler i tern i 8 minutter, og lad dem dampe af.
+- Steg kødet gennem, og tag det op. Steg kartofler og løg sprøde i olien.
+- Vend kød og peberfrugt i, og smag til med worcestersauce. Server med spejlæg.
+
+= hoensesalat_rugbroed|Hønsesalat med skyr på rugbrød|danish|lunch|15|2
++ kyllingebryst 150; skyr 70; asparges 60; champignon 40; karrypulver 1?; rugbroed 125; salat 30
+- Kog kyllingen i letsaltet vand i ca. 15 minutter, til den er gennemkogt, og skær den i tern.
+- Rør skyr med karry, salt og peber, og vend kylling, asparges og champignon i.
+- Server på rugbrød med salat.
+
+= makrelmad|Makrel i tomat på rugbrød med æg|danish|lunch|10|0
++ makrel 100; rugbroed 100; aeg 55; hytteost 100; agurk 80
+- Kog ægget i 9 minutter.
+- Læg makrel og æg på rugbrødet, og server med hytteost og agurk.
+
+= gulerod_hytteost|Gulerødder med hytteost-dip|danish|snack|5|2
++ hytteost 180; gulerod 120; persille 4?
+- Blend eller rør hytteosten med persille, salt og peber.
+- Skær gulerødderne i stave, og dyp.
+
+= skyr_banan|Skyr med banan|danish|snack|3|0
++ skyr 220; banan 100; kanel 0.5?
+- Skær bananen i skiver, og vend den i skyr med kanel.
+
+= rugbroed_kalkun|Rugbrødsmad med kalkun|danish|snack|4|0
++ rugbroed 50; kalkun 70; agurk 60; sennep 5?
+- Smør rugbrødet med sennep, og læg kalkun og agurk på.
+
+= idli_sambar|Idli med protein-sambar|tamil|breakfast|40|3
++ urad 25; ris 45; roede_linser 45; gulerod 50; tomat 60; tamarind 4; karrypulver 4; sennepsfroe 1?; karryblade 1?; olie 3; skyr 120?
+- Dagen før: sæt ris og urad dal i blød i 6 timer hver for sig. Blend til en tyk dej, og lad den gære natten over.
+- Damp dejen i idli-forme i 10-12 minutter.
+- Kog linser, gulerod og tomat møre med karrypulver. Rør tamarind i, og smag til med salt.
+- Svits sennepsfrø og karryblade i olien, og hæld det over. Server med skyr rørt med salt.
+
+= aeg_pol_roti|Kokosroti med æggekarry|tamil|breakfast|30|1
++ atta 45; revet_kokos 8; aeg 110; tomat 100; loeg 50; chili 4?; karrypulver 4; olie 3; skyr 120?
+- Ælt atta, kokos, salt og 25-30 ml vand til en dej. Rul den ud, og steg den på en tør pande 2-3 minutter på hver side.
+- Kog æggene i 9 minutter.
+- Svits løg og chili i olien, tilsæt karrypulver og tomat, og lad det simre i 8 minutter. Læg æggene i.
+- Server med skyr til.
+
+= aeg_masala|Æggescramble med masala og roti|tamil|breakfast|15|0
++ aeg 165; loeg 50; tomat 80; chili 4?; gurkemeje 1; koriander 5?; atta 40; olie 4; hytteost 80?
+- Ælt atta med 25 ml vand og salt. Rul den tyndt ud, og steg den på en tør pande.
+- Svits løg og chili i olien. Tilsæt tomat og gurkemeje.
+- Rør æggene i, og steg, til de er stivnet. Vend hytteost og koriander i.
+
+= rava_upma|Upma med grønt og rejer|tamil|breakfast,lunch|25|1
++ semulje 60; rejer 150; gulerod 50; aerter 50; loeg 40; ingefaer 4; sennepsfroe 1?; karryblade 1?; olie 5
+- Rist semuljen på en tør pande i 4 minutter, og stil den til side.
+- Svits sennepsfrø, karryblade, løg og ingefær i olien. Tilsæt grønt og rejer, og steg i 3-4 minutter.
+- Tilsæt 2,5 dl kogende vand og salt. Drys semuljen i under omrøring, og lad den trække i 3 minutter.
+
+= jaffna_kylling|Jaffna-kyllingekarry med ris|tamil|lunch,dinner|40|3
++ kyllingelaar 190; ris 65; loeg 60; tomat 80; hvidloeg 6; ingefaer 5; karrypulver 9; kokosmaelk 50; karryblade 1?; olie 4
+- Svits løg, hvidløg, ingefær og karryblade i olien, til løget er gyldent.
+- Tilsæt karrypulver og kylling i tern, og brun i 4 minutter.
+- Kom tomat og 1 dl vand i, og lad det simre under låg i 20 minutter.
+- Rør kokosmælk i, og kog 5 minutter mere. Server med ris.
+
+= raal_poriyal|Rejeporiyal med ris og bønner|tamil|lunch,dinner|25|1
++ rejer 230; ris 70; groenne_boenner 120; loeg 60; revet_kokos 10; karrypulver 5; sennepsfroe 1?; karryblade 1?; olie 6
+- Kog risene.
+- Svits sennepsfrø, karryblade og løg i olien. Tilsæt snittede bønner, og steg i 5 minutter.
+- Tilsæt karrypulver og rejer, og steg i 4 minutter, til de er lyserøde hele vejen igennem.
+- Vend kokos i, og server med ris.
+
+= meen_kulambu|Meen kulambu, fiskekarry med tamarind|tamil|dinner,lunch|35|1
++ torsk 240; ris 70; loeg 60; tomat 100; tamarind 8; karrypulver 8; kokosmaelk 60; hvidloeg 6; karryblade 1?; olie 6
+- Svits løg, hvidløg og karryblade i olien. Tilsæt karrypulver og tomat, og lad det koge ind.
+- Rør tamarind og 2 dl vand i, og lad det simre i 10 minutter.
+- Læg fisken i, og lad den trække i 7-8 minutter uden at røre for meget. Rør kokosmælk i. Server med ris.
+
+= paruppu_kylling|Dal med spinat og krydret kylling|tamil|lunch,dinner|35|3
++ kyllingebryst 140; roede_linser 55; spinat 80; ris 35; tomat 60; gurkemeje 1; chilipulver 1; hvidloeg 5; spidskommen 2; olie 6
+- Kog linser med gurkemeje, tomat og 3 dl vand i 15-18 minutter. Vend spinaten i.
+- Gnid kyllingen med chilipulver, salt og halvdelen af spidskommen, og steg den gennem i halvdelen af olien.
+- Svits hvidløg og resten af spidskommen i resten af olien, og hæld det over dalen. Server med ris.
+
+= lamme_varuval|Tør lammekarry med ris og hvidkål|tamil|dinner|45|3
++ lam 180; ris 60; loeg 60; hvidkaal 120; karrypulver 7; sort_peber 1; ingefaer 5; hvidloeg 5; karryblade 1?; olie 5
+- Brun lam i små tern med løg, ingefær og hvidløg i olien.
+- Tilsæt karrypulver og 1,5 dl vand. Lad det simre under låg i 30 minutter, og kog det næsten tørt.
+- Svits snittet hvidkål kort på en anden pande. Vend sort peber i kødet, og server med ris.
+
+= kothu_kylling|Kothu roti med kylling, let udgave|tamil|dinner,lunch|30|2
++ kyllingebryst 150; atta 60; aeg 55; hvidkaal 100; gulerod 50; loeg 50; chili 4?; karrypulver 5; karryblade 1?; olie 7
+- Ælt atta med 40 ml vand og salt. Rul den ud, steg den på en tør pande, og skær den i strimler.
+- Steg kyllingen i tern gennem i olien med karrypulver.
+- Tilsæt grønt og chili, og steg i 4 minutter. Rør ægget i, og vend til sidst rotien i.
+
+= sodhi_fisk_idiyappam|Idiyappam med fiskesodhi|tamil|dinner|40|0
++ idiyappam_mel 65; torsk 220; kokosmaelk 100; tomat 60; loeg 40; gurkemeje 1; chili 4?; karryblade 1?; lime 10; olie 3
+- Rør rismel med salt og ca. 85 ml kogende vand til en blød dej. Pres den til nudler, og damp dem i 8 minutter.
+- Kog løg, chili, tomat, gurkemeje og karryblade i 2 dl vand i 8 minutter.
+- Læg fisken i, og lad den trække i 6 minutter. Rør kokosmælk og olie i, og smag til med lime og salt.
+
+= paneer_kikaert|Paneer- og kikærtekarry|tamil|lunch,dinner|25|3
++ paneer 80; kikaerter 130; skyr 120; hk_tomat 150; spinat 80; loeg 50; karrypulver 5; ris 25; olie 2
+- Steg paneer i tern gyldne i olien, og tag dem op.
+- Svits løg og karrypulver. Tilsæt tomat og kikærter, og lad det simre i 10 minutter.
+- Vend spinat og paneer i. Server med ris og skyr rørt med salt.
+
+= tun_sambal_ris|Tunkarry med røde ris|tamil|lunch|25|2
++ tun 160; roede_ris 75; loeg 60; tomat 70; groenne_boenner 100; chili 4?; karrypulver 4; sennepsfroe 1?; lime 10?; olie 8
+- Kog risene i 25 minutter.
+- Svits sennepsfrø, løg og chili i olien. Tilsæt karrypulver, tomat og bønner, og steg i 6 minutter.
+- Vend den drænede tun i, og varm igennem. Smag til med lime.
+
+= sundal|Sundal med kikærter og kokos|tamil|snack|10|3
++ kikaerter 120; revet_kokos 5; sennepsfroe 1?; karryblade 1?; chili 3?; lime 8?; olie 1; skyr 60?
+- Svits sennepsfrø, karryblade og chili i olien.
+- Tilsæt kikærterne, og varm dem i 3 minutter. Vend kokos og lime i, og server med skyr.
+
+= mango_lassi|Protein-lassi med mango|tamil|snack,breakfast|4|0
++ skyr 180; mango 100; minimaelk 80; proteinpulver 10?; kardemomme 0.5
+- Blend det hele med lidt is, til det er glat.
+
+= masala_aeg|Peberæg med karryblade|tamil|snack|12|2
++ aeg 110; loeg 20; sort_peber 1; karryblade 1?; olie 1; agurk 80
+- Kog æggene i 9 minutter, og halver dem.
+- Svits løg, karryblade og peber i olien, og vend æggene i. Server med agurk.
+
+= overnight_oats|Overnight oats med proteinpulver og bær|english|breakfast|5|3
++ havregryn 50; skyr 120; minimaelk 150; proteinpulver 20; chiafroe 6?; baer 80
+- Rør alt undtagen bærrene sammen i et glas med låg.
+- Stil på køl natten over, og top med bær.
+
+= full_english_let|Let full English|english|breakfast|20|0
++ aeg 110; bacon 40; hvide_boenner 130; champignon 80; tomat 80; fuldkornsbroed 40; hytteost 60?
+- Steg bacon sprødt på en tør pande, og steg champignon og tomat i fedtet.
+- Varm bønnerne. Steg eller pocher æggene.
+- Server med ristet brød og hytteost.
+
+= scrambled_toast|Scrambled eggs på toast med hytteost|english|breakfast|10|0
++ aeg 165; hytteost 100; fuldkornsbroed 80; spinat 30?; smoer 3
+- Pisk æggene, og steg dem i smørret ved svag varme under omrøring.
+- Vend hytteost og spinat i til sidst, og server på ristet brød.
+
+= protein_pancakes|Proteinpandekager med banan|english|breakfast|15|1
++ banan 100; aeg 110; havregryn 40; proteinpulver 20; skyr 100; olie 3
+- Blend banan, æg, havregryn og proteinpulver til en dej.
+- Steg små pandekager i olien i 1-2 minutter på hver side. Server med skyr.
+
+= cottage_pie|Cottage pie|english|lunch,dinner|50|3
++ hk_okse 170; kartofler 250; gulerod 60; loeg 50; aerter 50; tomatpure 15; worcester 8?; bouillon 3; minimaelk 40; olie 3
+- Kog kartoflerne møre, og mos dem med mælk og salt.
+- Brun kød, løg og gulerod i olien. Tilsæt tomatpuré, worcestersauce, bouillon og 1,5 dl vand, og lad det simre i 10 minutter. Vend ærter i.
+- Kom kødet i et fad, fordel mosen over, og bag ved 210 °C i 20 minutter.
+
+= fish_chips_ovn|Fish and chips i ovn|english|dinner|40|0
++ torsk 220; kartofler 250; rasp 25; aeg 30; aerter 100; skyr 50; citron 15?; olie 7
+- Skær kartoflerne i stave, vend dem i halvdelen af olien, og bag ved 220 °C i 30 minutter.
+- Vend fisken i æg og rasp. Dryp med resten af olien, og bag den med de sidste 14 minutter.
+- Mos ærterne let. Rør skyr med citron og salt.
+
+= chicken_tikka|Chicken tikka masala, let|english|lunch,dinner|35|3
++ kyllingebryst 180; skyr 60; hk_tomat 170; loeg 50; floede 40; ris 60; hvidloeg 5; ingefaer 5; paprika 3; spidskommen 2; olie 5
+- Vend kyllingen med skyr, paprika, spidskommen og salt.
+- Steg den i olien i 6 minutter. Tag den op, og svits løg, hvidløg og ingefær.
+- Tilsæt tomat, og lad det simre i 10 minutter. Rør fløde og kylling i, og lad det simre 5 minutter mere. Server med ris.
+
+= jacket_potato|Bagt kartoffel med tun og cheddar|english|lunch|50|0
++ kartofler 330; tun 130; skyr 60; cheddar 25; salat 50; agurk 60
+- Prik kartoflen, og bag den ved 210 °C i 45 minutter, eller giv den 9-10 minutter i mikroovn.
+- Rør tun med skyr, salt og peber.
+- Fyld kartoflen, drys med ost, og server med salat.
+
+= chicken_leek_pasta|Pasta med kylling og porre|english|lunch,dinner|25|3
++ kyllingebryst 160; pasta 70; porre 100; floede 60; parmesan 10; sennep 6?; olivenolie 3
+- Kog pastaen.
+- Steg kyllingen i tern gennem i olien. Tilsæt porre, og steg i 4 minutter.
+- Rør fløde og sennep i, vend pastaen i, og drys med parmesan.
+
+= burger_let|Hjemmelavet burger med kålsalat|english|dinner|25|0
++ hk_okse 160; burgerbolle 60; ost 20; hvidkaal 100; gulerod 40; skyr 50; salat 20; tomat 50; agurkesalat 20?; sennep 5?; soed_kartoffel 120; olie 4
+- Skær sød kartoffel i tynde stave, vend dem i olien, og bag ved 220 °C i 20-25 minutter.
+- Snit hvidkål og gulerod, og vend med skyr og salt.
+- Form en bøf, og steg den gennem, ca. 4 minutter på hver side. Læg osten på til sidst, og saml burgeren.
+
+= turkey_club|Wrap med kalkun, bacon og avocado|english|lunch|10|1
++ wrap 60; kalkun 120; bacon 20?; avocado 40; salat 40; tomat 60; hytteost 100
+- Steg bacon sprødt.
+- Fordel hytteost på wrappen, læg resten på, og rul stramt sammen.
+
+= chilli_con_carne|Chilli con carne|english|lunch,dinner|40|3
++ hk_okse 160; kidney 110; hk_tomat 200; loeg 50; peberfrugt 70; ris 45; hvidloeg 5; spidskommen 2; chilipulver 2; olie 3
+- Brun kød, løg og hvidløg i olien. Tilsæt krydderierne.
+- Kom tomat, peberfrugt og bønner i, og lad det simre i 25 minutter. Server med ris.
+
+= pita_kylling|Pita med kylling og yoghurtdressing|english|lunch|20|1
++ pita 105; kyllingebryst 150; graesk 80; agurk 80; salat 40; tomat 60; paprika 2; hvidloeg 3; olivenolie 4
+- Vend kyllingen i paprika og salt, og steg den gennem i olien.
+- Rør yoghurt med revet agurk, hvidløg og salt.
+- Varm pitabrødene, og fyld dem.
+
+= quinoa_edamame|Quinoasalat med kylling og edamame|english|lunch|25|3
++ kyllingebryst 140; quinoa 55; edamame 80; peberfrugt 80; agurk 80; sojasauce 8?; lime 15; olivenolie 5
+- Kog quinoaen i 15 minutter, og lad den køle af.
+- Steg kyllingen gennem i halvdelen af olien.
+- Vend alt sammen med lime, soja og resten af olien.
+
+= banan_peanut|Toast med peanutbutter og banan|english|snack|4|0
++ fuldkornsbroed 40; peanutbutter 12; banan 50; skyr 100
+- Rist brødet, smør det med peanutbutter, og læg banan på. Spis skyr til.
+
+= protein_shake|Proteinshake med bær|english|snack|3|0
++ proteinpulver 30; minimaelk 250; blaabaer 60
+- Blend det hele i 30 sekunder.
+
+= edamame_salt|Edamame med salt og lime|english|snack|6|1
++ edamame 160; lime 10?
+- Kog bønnerne i 4 minutter, og hæld vandet fra.
+- Vend med salt og lime.
+
+= aeble_ost|Æble med ost|english|snack|3|0
++ aeble 140; ost 50
+- Skær æble og ost i skiver.
+
+= egg_fried_rice|Stegte ris med æg, ærter og edamame|english|lunch|15|2
++ ris 60; aeg 165; aerter 80; edamame 80; loeg 40; sojasauce 10?; olie 5
+- Kog risene, eller brug kolde ris fra dagen før.
+- Svits løget i olien i 2 minutter. Tilsæt ærter og edamame, og steg i 3 minutter.
+- Skub det hele til side, og rør æggene på panden, til de er stivnet. Vend ris og sojasauce i, og varm igennem.
+
+= omelette_wrap|Omeletwrap med skinke og ost|english|lunch|10|0
++ wrap 60; aeg 165; skinke 60; ost 20; spinat 30?; olie 3
+- Pisk æggene med salt og peber, og steg dem i olien som en flad omelet, til de er stivnet.
+- Læg omeletten på wrappen med skinke, ost og spinat, og rul sammen.
+
+= egg_salad_rye|Æggesalat med skyr på rugbrød|danish|lunch|12|2
++ aeg 165; skyr 80; rugbroed 100; agurk 80; salat 30; sennep 5?; karrypulver 1?
+- Kog æggene i 9 minutter, køl dem af i koldt vand, og hak dem.
+- Rør skyr med sennep, karry, salt og peber, og vend æggene i.
+- Server på rugbrød med salat og agurk.
+
+= muttai_kulambu|Hurtig æggekarry (muttai kulambu) med ris|tamil|lunch,dinner|20|2
++ aeg 165; ris 60; hk_tomat 150; loeg 50; kokosmaelk 40; karrypulver 5; skyr 100?; karryblade 1?; olie 4
+- Kog risene. Kog æggene i 9 minutter, og pil dem.
+- Svits løg og karryblade i olien, tilsæt karrypulver og tomat, og lad det simre i 8 minutter.
+- Rør kokosmælk i, halver æggene ned i saucen, og varm igennem. Server med ris og skyr rørt med salt.
+
+= surdejsbolle_ost|Surdejsbolle med smør og ost|danish|breakfast,snack|5|0
++ surdejsbolle 80; smoer 7; ost 25
+- Lun eventuelt bollen, og skær den over.
+- Smør med smør, og læg ost på.
+
+= surdejsbolle_choko|Surdejsbolle med mørk pålægschokolade|danish|breakfast,snack|5|0
++ surdejsbolle 80; smoer 3; moerk_paalaeg 10; skyr 65
+- Skær bollen over, og smør et tyndt lag smør på.
+- Læg pålægschokoladen på, og spis skyr til for proteinets skyld.
+
+= soed_kylling_fad|Kyllingefad med søde kartofler og peberfrugt|danish|lunch,dinner|45|3
++ kyllingebryst 190; soed_kartoffel 250; peberfrugt 80; loeg 50; paprika 3; skyr 60; olivenolie 8
+- Skær søde kartofler i små tern, vend dem i halvdelen af olien, og bag dem ved 210 °C i 15 minutter.
+- Vend kyllingen med paprika, salt og resten af olien. Læg den på pladen med peberfrugt og løg, og bag i 18-20 minutter, til kyllingen er gennemstegt.
+- Server med skyr rørt med salt og peber. Hold skyren for sig, hvis resten skal på køl.
+
+= soed_chili|Chili med oksekød og søde kartofler|english|lunch,dinner|40|3
++ hk_okse 160; soed_kartoffel 200; kidney 80; hk_tomat 200; loeg 50; hvidloeg 5; spidskommen 2; chilipulver 2; skyr 60; olie 3
+- Brun kød, løg og hvidløg i olien. Tilsæt krydderierne.
+- Kom søde kartofler i små tern, tomat og 1 dl vand i, og lad det simre under låg i 20 minutter, til kartoflerne er møre.
+- Vend bønnerne i, og varm igennem. Server med skyr.
+
+= soed_kyllingefrikadeller|Kyllingefrikadeller med søde kartofler og råkost|danish|lunch,dinner|40|3
++ hk_kylling 180; aeg 25; havregryn 15; soed_kartoffel 230; hvidkaal 80; gulerod 50; skyr 50; citron 10?; olie 5
+- Skær søde kartofler i både, vend dem i halvdelen af olien, og bag ved 210 °C i 25-30 minutter.
+- Rør kødet med salt, æg, havregryn og peber, og form frikadeller.
+- Steg dem i resten af olien 5-6 minutter på hver side, til de er gennemstegte.
+- Snit hvidkål og gulerod fint, og vend med skyr og citron.
+
+= soed_kyllingesalat|Salat med kylling, søde kartofler og salatost|danish|lunch,dinner|35|3
++ kyllingebryst 160; soed_kartoffel 200; kikaerter 50; feta 30; spinat 50; citron 10?; olivenolie 5
+- Bag søde kartofler i tern med halvdelen af olien ved 210 °C i 25 minutter.
+- Steg kyllingen gennem i resten af olien, og skær den i skiver.
+- Vend søde kartofler, kikærter og kylling sammen, og smag til med citron, salt og peber. Kom spinat og salatost i lige før servering.
+
+= laks_soed_spinat|Laks med søde kartofler, spinat og græskarkerner|danish|lunch,dinner|35|2
++ laks 140; soed_kartoffel 200; spinat 100; skyr 60; graeskarkerner 10; citron 10?; olivenolie 3
+- Skær søde kartofler i små tern, vend dem i olien, og bag dem ved 210 °C i 15 minutter.
+- Læg laksen på pladen, og bag i 12-14 minutter mere, til den let deler sig.
+- Damp spinaten kort på en varm pande. Rør skyr med citron, salt og peber.
+- Drys med græskarkerner, og server. Resten holder til dagen efter på køl.
+
+= linse_spinat_aeg|Linsedal med spinat og æg|tamil|lunch,dinner|30|3
++ roede_linser 75; aeg 110; spinat 100; hk_tomat 150; loeg 50; hvidloeg 5; ingefaer 5; karrypulver 5; skyr 100; olie 4
+- Svits løg, hvidløg og ingefær i olien. Tilsæt karrypulver, og rør i et halvt minut.
+- Kom linser, tomat og 3 dl vand i, og lad det simre i 18 minutter. Kog imens æggene i 9 minutter.
+- Vend spinaten i, og smag til med salt. Server med halve æg og skyr.
+
+= koedsovs_linser|Kødsovs med linser og fuldkornspasta|danish|lunch,dinner|35|3
++ hk_okse 130; roede_linser 30; pasta 45; hk_tomat 200; gulerod 60; loeg 50; tomatpure 15; hvidloeg 5; olie 3
+- Brun kød, løg og hvidløg i olien.
+- Tilsæt revet gulerod, tomatpuré, tomat, linser og 1,5 dl vand. Lad det simre i 20 minutter, til linserne er møre.
+- Kog pastaen, og server. Smag til med salt og peber.
+
+= boennesalat_laks|Bønnesalat med røget laks og æg|danish|lunch|15|2
++ kidney 120; roeget_laks 80; aeg 55; spinat 50; agurk 80; skyr 60; rugbroed 50; citron 10?; olivenolie 5
+- Kog ægget i 9 minutter. Skyl bønnerne, og lad dem dryppe af.
+- Rør skyr med olie, citron, salt og peber, og vend bønner og agurk i.
+- Læg spinat, laks og æg på, og server med rugbrød. Hold spinat og brød for sig, hvis resten skal på køl.
+
+= spinatomelet|Omelet med spinat og rugbrød|danish|breakfast,lunch|12|0
++ aeg 165; spinat 80; hytteost 100; tomat 80; rugbroed 50; olie 3
+- Svits spinaten i olien, til den falder sammen.
+- Pisk æggene med salt og peber, hæld dem over, og steg ved middel varme i 3-4 minutter.
+- Kom hytteost og tomat på den ene halvdel, fold sammen, og server med rugbrød.
+
+= skyr_kerner|Skyr med havre, græskarkerner og valnødder|danish|breakfast|5|0
++ skyr 300; havregryn 40; graeskarkerner 15; valnoedder 10; baer 80
+- Kom skyr i en skål.
+- Top med havregryn, bær, græskarkerner og hakkede valnødder.
