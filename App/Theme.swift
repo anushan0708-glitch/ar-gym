@@ -87,15 +87,35 @@ extension View {
     func keyboardDone() -> some View { scrollDismissesKeyboard(.immediately) }
     /// "Næste" og "Færdig" over taltastaturet. Felterne står i den rækkefølge, de har på skærmen.
     func numberKeyboard(_ focus: FocusState<InputField?>.Binding, order: [InputField]) -> some View {
-        toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                if let now = focus.wrappedValue, let i = order.firstIndex(of: now), i + 1 < order.count {
-                    Button("Næste") { focus.wrappedValue = order[i + 1] }
-                }
-                Spacer()
-                Button("Færdig") { hideKeyboard() }.fontWeight(.semibold)
+        safeAreaInset(edge: .bottom, spacing: 0) {
+            if let now = focus.wrappedValue {
+                let i = order.firstIndex(of: now)
+                KeyboardBar(next: i.flatMap { $0 + 1 < order.count ? order[$0 + 1] : nil }.map { n in { focus.wrappedValue = n } })
             }
         }
+    }
+}
+
+/// Fast bjælke lige over taltastaturet. Den er en del af skærmen, så feltet, man skriver i, bliver stående over den.
+struct KeyboardBar: View {
+    var next: (() -> Void)?
+    var body: some View {
+        HStack(spacing: 12) {
+            if let next {
+                Button("Næste felt", action: next)
+                    .font(.headline).foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Theme.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            Button("Færdig") { hideKeyboard() }
+                .font(.headline).foregroundStyle(Theme.onSignal)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(Theme.signal, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background(Theme.card)
+        .overlay(alignment: .top) { Rectangle().fill(Theme.rail).frame(height: 1) }
     }
 }
 

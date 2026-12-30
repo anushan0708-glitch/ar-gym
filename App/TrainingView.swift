@@ -328,12 +328,8 @@ struct ActiveWorkoutView: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) { Button("Afslut") { ending = true }.fontWeight(.bold) }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Færdig") { hideKeyboard() }.fontWeight(.semibold)
-                }
             }
-            .safeAreaInset(edge: .bottom) { restBar }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if focus != nil { KeyboardBar() } else { restBar } }
             .onChange(of: current) { _, new in if store.data.activeWorkout != nil { store.data.activeWorkout = new; showOnLockScreen() } }
             .onChange(of: restEnd) { showOnLockScreen() }
             .onAppear { showOnLockScreen() }
