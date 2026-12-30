@@ -109,16 +109,16 @@ import FormKit
     }
 
     func start(_ w: Workout) { data.activeWorkout = w }
-    /// Gemmer træningen med de sæt, der er sat flueben ved. Returnerer false, hvis der ikke er nogen.
-    func finishWorkout() -> Bool {
-        guard var w = data.activeWorkout else { return false }
+    /// Gemmer træningen med de sæt, der er sat flueben ved, og returnerer den. Nil, hvis der ikke er nogen.
+    func finishWorkout() -> Workout? {
+        guard var w = data.activeWorkout else { return nil }
         for i in w.exercises.indices { w.exercises[i].sets.removeAll { !$0.done } }
         w.exercises.removeAll { $0.sets.isEmpty }
-        guard !w.exercises.isEmpty else { return false }
+        guard !w.exercises.isEmpty else { return nil }
         w.end = .now
         data.workouts.append(w)
         data.activeWorkout = nil
-        return true
+        return w
     }
 
     /// Beder om adgang til Apple Health og henter data første gang.

@@ -40,6 +40,13 @@ public enum Training {
         return logged ? nil : c
     }
 
+    /// Ens færdige sæt lige efter hinanden samles, så fire gange 65 kg x 8 bliver til én linje.
+    public static func grouped(_ sets: [SetLog]) -> [(count: Int, set: SetLog)] {
+        sets.filter(\.done).reduce(into: []) { out, s in
+            if let l = out.last, l.set.weight == s.weight, l.set.reps == s.reps { out[out.count - 1].count += 1 } else { out.append((1, s)) }
+        }
+    }
+
     /// Sæt til næste træning. Ramte han øverste antal gentagelser i alle sæt, lægges der vægt på.
     /// Forsigtige øvelser venter til mindst 4 træninger og stiger kun 1 kg ad gangen.
     public static func nextSets(_ item: TemplateItem, kind: Exercise.Kind, workouts: [Workout], coach: [CoachWeight] = coachWeights) -> (sets: [SetLog], progressed: Bool) {

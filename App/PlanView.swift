@@ -103,14 +103,18 @@ struct PlanView: View {
             if (i - first) % cap == 0 { batch = min(cap, lunches[i...].prefix { $0.recipeID == m.recipeID }.count) }
         }
         return HStack(spacing: 12) {
-            RoundedRectangle(cornerRadius: 3).fill(Theme.plate(m.slot)).frame(width: 6, height: 40)
             VStack(alignment: .leading, spacing: 2) {
                 Text(m.slot.title).font(.caption).foregroundStyle(Theme.steel)
                 Text(r.name)
-                Text("\(num(mac.kcal)) kcal · \(num(mac.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel).monospacedDigit()
-                if batch > 1 { Text("Lav \(batch) portioner på én gang").font(.caption.weight(.semibold)).foregroundStyle(Theme.blue) }
+                Text("\(num(mac.protein)) g protein, \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel).monospacedDigit()
+                if batch > 1 { Text("Lav \(batch) portioner på én gang").font(.caption).foregroundStyle(Theme.steel) }
             }
-            if store.isLogged(m) { Spacer(); Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green).accessibilityLabel("Spist") }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("\(num(mac.kcal)) kcal").monospacedDigit()
+                Text("din portion").font(.caption).foregroundStyle(Theme.steel)
+            }
+            if store.isLogged(m) { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green).accessibilityLabel("Spist") }
         }
     }
 }
@@ -135,16 +139,16 @@ struct RecipeView: View {
             if fitting == nil {
                 Section {
                     Label("Retten indeholder noget, du har valgt fra eller er allergisk over for.", systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(Theme.red)
+                        .foregroundStyle(Theme.ink)
                 }
             }
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(recipe.name).font(.wide(.title2)).foregroundStyle(Theme.ink)
-                    Text("\(recipe.cuisine.title) · \(recipe.minutes) min" + (recipe.keepsDays > 0 ? " · holder \(recipe.keepsDays) \(recipe.keepsDays == 1 ? "dag" : "dage") på køl" : " · spises frisk"))
+                    Text("\(recipe.cuisine.title), \(recipe.minutes) min, " + (recipe.keepsDays > 0 ? "holder \(recipe.keepsDays) \(recipe.keepsDays == 1 ? "dag" : "dage") på køl" : "spises frisk"))
                         .font(.subheadline).foregroundStyle(Theme.steel)
-                    HStack {
-                        Stat(value: num(mac.kcal), label: "kcal")
+                    HStack(alignment: .top) {
+                        Stat(value: num(mac.kcal), label: "kcal", note: meal == nil ? nil : "din portion")
                         Stat(value: "\(num(mac.protein)) g", label: "Protein")
                         Stat(value: "\(num(mac.carbs)) g", label: "Kulhydrat")
                         Stat(value: "\(num(mac.fat)) g", label: "Fedt")
@@ -164,7 +168,7 @@ struct RecipeView: View {
             Section("Sådan gør du") {
                 ForEach(Array(recipe.steps.enumerated()), id: \.offset) { n, step in
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text("\(n + 1)").font(.wide(.headline)).foregroundStyle(Theme.red).frame(width: 22, alignment: .leading)
+                        Text("\(n + 1)").font(.wide(.headline)).foregroundStyle(Theme.accent).frame(width: 22, alignment: .leading)
                         Text(step)
                     }
                 }
@@ -175,12 +179,12 @@ struct RecipeView: View {
                         Label("Logget som spist", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.green)
                     } else {
                         Button("Spist") { store.log(m) }.buttonStyle(BigButton()).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
-                        Button("Skift til en anden ret") { swapping = true }
                     }
                 } else {
                     Button("Log som spist") { logging = .recipe(recipe) }.buttonStyle(BigButton()).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 }
             }
+            if let m = meal, !store.isLogged(m) { Section { Button("Skift til en anden ret") { swapping = true } } }
         }
         .screen().navigationBarTitleDisplayMode(.inline)
         .sheet(item: $logging) { pk in AmountSheet(pick: pk, slot: MealSlot.suggested(at: .now), day: store.today) {} }
@@ -194,10 +198,7 @@ struct RecipeView: View {
                             dismiss()
                         } label: {
                             let s = planner.swapped(m, to: r), mm = r.macros(for: store.data.profile, scale: s.scale)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(r.name).foregroundStyle(Theme.ink)
-                                Text("\(r.cuisine.title) · \(num(mm.kcal)) kcal · \(num(mm.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel)
-                            }
+                            FoodLine(name: r.name, detail: "\(r.cuisine.title), \(num(mm.protein)) g protein, \(r.minutes) min", kcal: mm.kcal)
                         }
                     }
                     .navigationTitle("Vælg en anden ret").navigationBarTitleDisplayMode(.inline)
@@ -298,10 +299,7 @@ struct RecipeBrowser: View {
                         ForEach(rs) { r in
                             NavigationLink { RecipeView(recipe: r) } label: {
                                 let m = r.macros(for: store.data.profile)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(r.name)
-                                    Text("\(num(m.kcal)) kcal · \(num(m.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel).monospacedDigit()
-                                }
+                                FoodLine(name: r.name, detail: "\(num(m.protein)) g protein, \(r.minutes) min", kcal: m.kcal)
                             }
                         }
                     }

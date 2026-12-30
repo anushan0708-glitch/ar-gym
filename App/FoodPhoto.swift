@@ -195,7 +195,7 @@ struct PhotoFoodView: View {
         Section {
             if let image {
                 Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 240).frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 12)).listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.radius)).listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
             }
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
                 Button { camera = true } label: { Label(image == nil ? "Tag billede" : "Tag et nyt billede", systemImage: "camera.fill") }
@@ -210,7 +210,7 @@ struct PhotoFoodView: View {
                 } else {
                     Button("Beregn et skøn") { run() }.buttonStyle(BigButton()).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 }
-                if let problem { Text(problem).font(.footnote).foregroundStyle(Theme.red) }
+                if let problem { Text(problem).font(.footnote).foregroundStyle(Theme.ink) }
             }
         }
     }
@@ -226,7 +226,7 @@ struct PhotoFoodView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(i.name)
-                                Text("ca. \(num(i.grams * portions)) g · \(num(i.protein * portions)) g protein").font(.caption).foregroundStyle(Theme.steel)
+                                Text("ca. \(num(i.grams * portions)) g, \(num(i.protein * portions)) g protein").font(.caption).foregroundStyle(Theme.steel)
                             }
                             Spacer()
                             Text("\(num(i.kcal * portions)) kcal").monospacedDigit().foregroundStyle(Theme.steel)

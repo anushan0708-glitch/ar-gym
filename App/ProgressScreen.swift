@@ -42,7 +42,15 @@ struct TrendChart: View {
                 PointMark(x: .value("Dato", p.date), y: .value(unit, p.value)).foregroundStyle(color).symbolSize(60)
             }
             .chartYScale(domain: (lo - pad)...(hi + pad))
-            .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine(); AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(da)) } }
+            .chartXAxis {
+                AxisMarks(values: .automatic(desiredCount: 4)) {
+                    AxisGridLine().foregroundStyle(Theme.steel.opacity(0.4))
+                    AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(da)).foregroundStyle(Theme.steel)
+                }
+            }
+            .chartYAxis {
+                AxisMarks { AxisGridLine().foregroundStyle(Theme.steel.opacity(0.4)); AxisValueLabel().foregroundStyle(Theme.steel) }
+            }
             .frame(height: 190)
             .accessibilityLabel("Graf fra \(num(vs.first!, 1)) til \(num(vs.last!, 1)) \(unit)")
         }
@@ -60,32 +68,40 @@ struct ProgressScreen: View {
         let vs = sorted.compactMap { x in m.value(x).map { (x.date, $0) } }
         guard vs.count > 1, let a = vs.first, let b = vs.last else { return nil }
         let d = b.1 - a.1
-        return "\(d > 0 ? "+" : "")\(num(d, 1)) \(m == .fat ? "procentpoint" : m.unit) siden \(shortDate(a.0))"
+        return "\(d > 0 ? "+" : "")\(num(d, 1)) \(m == .fat ? "point" : m.unit) siden \(shortDate(a.0))"
+    }
+
+    private func latestStats(_ m: Measurement) -> [(value: String, label: String, note: String?)] {
+        [("\(num(m.weight, 1)) kg", "Vægt", change(.weight)),
+         m.fatPercent.map { ("\(num($0, 1)) %", "Fedt", change(.fat)) },
+         m.muscleKg.map { ("\(num($0, 1)) kg", "Muskler", change(.muscle)) },
+         m.waistCm.map { ("\(num($0, 1)) cm", "Talje", change(.waist)) }].compactMap { $0 }
     }
 
     var body: some View {
         NavigationStack {
             List {
                 if let m = store.data.latest {
+                    let stats = latestStats(m)
                     Section {
-                        VStack(alignment: .leading, spacing: 14) {
-                            HStack {
-                                Stat(value: "\(num(m.weight, 1)) kg", label: change(.weight) ?? "Vægt")
-                                if let f = m.fatPercent { Stat(value: "\(num(f, 1)) %", label: change(.fat) ?? "Fedt") }
+                        Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 14) {
+                            ForEach(Array(stride(from: 0, to: stats.count, by: 2)), id: \.self) { i in
+                                GridRow {
+                                    ForEach(i..<min(i + 2, stats.count), id: \.self) { Stat(value: stats[$0].value, label: stats[$0].label, note: stats[$0].note) }
+                                }
                             }
-                            HStack {
-                                if let mu = m.muscleKg { Stat(value: "\(num(mu, 1)) kg", label: change(.muscle) ?? "Muskelmasse") }
-                                if let w = m.waistCm { Stat(value: "\(num(w, 1)) cm", label: change(.waist) ?? "Livvidde") }
-                            }
-                            Button("Ny måling") { adding = true }.buttonStyle(BigButton())
                         }
                         .padding(.vertical, 6)
                     } header: { Text("Seneste måling, \(shortDate(m.date))") }
+                    Section {
+                        Button("Ny måling") { adding = true }.buttonStyle(BigButton())
+                            .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
+                    }
                 }
                 Section {
                     NavigationLink { PhotoLock { PhotosScreen() } } label: {
                         HStack {
-                            Image(systemName: "camera.fill").foregroundStyle(Theme.accent)
+                            BadgeIcon(systemName: "camera.fill")
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Fremskridtsfotos")
                                 Text(PhotoStore.shared.latestDate.map { "Senest \(shortDate($0))" + (PhotoStore.shared.isDue ? ". Tid til nye billeder." : "") } ?? "Tag de første billeder")
@@ -96,16 +112,24 @@ struct ProgressScreen: View {
                 }
                 Section {
                     Picker("Vis", selection: $metric) { ForEach(Metric.allCases) { Text($0.title).tag($0) } }
+                }
+                Section {
                     TrendChart(points: sorted.compactMap { x in metric.value(x).map { Point(date: x.date, value: $0) } }, unit: metric.unit,
-                               color: metric == .muscle ? Theme.blue : Theme.red)
+                               color: Theme.accent)
+                        .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 }
                 if let m = store.data.energyBasis, let t = store.targets, let s = Energy.sixpack(m, store.data.profile, t) {
+                    let goal: Double = store.data.profile.sex == .male ? 12 : 20
+                    let now = m.fatPercent ?? goal
                     Section {
-                        Text("Ved ca. \(num(s.targetWeight, 1)) kg med samme muskelmasse er du på \(store.data.profile.sex == .male ? 12 : 20) % fedt. Det er \(num(s.fatToLose, 1)) kg fedt herfra."
-                             + (s.weeks.map { " Med dit nuværende kaloriemål tager det omkring \($0) \($0 == 1 ? "uge" : "uger")." } ?? " Dit nuværende mål giver ikke et underskud, så vælg et andet mål under Profil, når du vil tabe fedtet."))
-                    } header: { Text("Vejen til \(store.data.profile.sex == .male ? 12 : 20) % fedt") } footer: {
-                        Text("Et groft skøn. Hvornår mavemusklerne bliver synlige, er forskelligt fra person til person.")
-                    }
+                        VStack(alignment: .leading, spacing: 12) {
+                            GoalBar(start: sorted.compactMap(\.fatPercent).first ?? now, now: now, goal: goal, unit: "%")
+                            Text(s.weeks.map { "Groft skøn: \(num(s.fatToLose, 1)) kg fedt og \($0) \($0 == 1 ? "uge" : "uger") tilbage." }
+                                 ?? "\(num(s.fatToLose, 1)) kg fedt tilbage. Vælg et mål med underskud under Profil.")
+                                .font(.footnote).foregroundStyle(Theme.steel)
+                        }
+                        .padding(.vertical, 6)
+                    } header: { Text("Vejen til \(num(goal)) % fedt") }
                 }
                 if let a = Energy.adjustment(store.data) {
                     Section {
@@ -125,10 +149,15 @@ struct ProgressScreen: View {
                 Section("Alle målinger") {
                     let list = sorted.reversed() as [Measurement]
                     ForEach(list) { m in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(dayHeading(m.date))
-                            Text(["\(num(m.weight, 1)) kg", m.fatPercent.map { "\(num($0, 1)) % fedt" }, m.muscleKg.map { "\(num($0, 1)) kg muskler" }, m.waistCm.map { "\(num($0, 1)) cm liv" }]
-                                .compactMap { $0 }.joined(separator: " · ") + (m.fromHealth == true ? " · Apple Health" : "")).font(.caption).foregroundStyle(Theme.steel)
+                        let more = [m.fatPercent.map { "\(num($0, 1)) % fedt" }, m.muscleKg.map { "\(num($0, 1)) kg muskler" }, m.waistCm.map { "\(num($0, 1)) cm talje" },
+                                    m.fromHealth == true ? "fra Apple Health" : nil].compactMap { $0 }
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(dayHeading(m.date))
+                                if !more.isEmpty { Text(more.joined(separator: ", ")).font(.caption).foregroundStyle(Theme.steel) }
+                            }
+                            Spacer()
+                            Text("\(num(m.weight, 1)) kg").monospacedDigit()
                         }
                         .deleteDisabled(list.count < 2)
                     }
@@ -138,7 +167,7 @@ struct ProgressScreen: View {
                     }
                 }
             }
-            .screen().navigationTitle("Fremgang")
+            .screen().navigationTitle("Fremgang").navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $adding) { NewMeasurement() }
         }
     }
@@ -168,7 +197,7 @@ struct ProgressScreen: View {
                 Picker("Øvelse", selection: Binding(get: { current.id }, set: { exerciseID = $0 })) {
                     ForEach(options) { Text($0.name).tag($0.id) }
                 }
-                TrendChart(points: hist.map { Point(date: $0.date, value: Training.oneRepMax($0.best)) }, unit: "kg", color: Theme.blue)
+                TrendChart(points: hist.map { Point(date: $0.date, value: Training.oneRepMax($0.best)) }, unit: "kg", color: Theme.accent)
                 if let last = hist.last { LabeledContent("Bedste sæt sidst", value: setText(last.best, .weight)) }
             } header: { Text("Styrke") } footer: { Text("Grafen viser din anslåede maks. for én gentagelse, regnet ud fra dit bedste sæt.") }
         }
@@ -184,17 +213,19 @@ struct NewMeasurement: View {
     @State private var muscle: Double?
     @State private var waist: Double?
     @State private var visceral: Double?
+    @FocusState private var focus: InputField?
     var body: some View {
         let problem = MeasurementFields.problem(weight: weight, fat: fat, muscle: muscle)
         NavigationStack {
             Form {
                 Section {
-                    MeasurementFields(date: $date, weight: $weight, fat: $fat, muscle: $muscle, waist: $waist, visceral: $visceral)
+                    MeasurementFields(date: $date, weight: $weight, fat: $fat, muscle: $muscle, waist: $waist, visceral: $visceral, focus: $focus,
+                                      help: "Mål på samme vægt, på samme tidspunkt og fastende. Så kan tallene sammenlignes.", previous: store.data.measurements)
                 } footer: {
-                    Text(problem ?? "Mål på samme vægt, på samme tidspunkt og fastende. Så kan tallene sammenlignes.")
+                    Text("De grå tal er fra sidste måling. Dem, du ikke skriver, bliver ikke gemt.")
                 }
             }
-            .screen().keyboardDone()
+            .screen().keyboardDone().numberKeyboard($focus, order: MeasurementFields.order)
             .navigationTitle("Ny måling").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Annuller") { dismiss() } }

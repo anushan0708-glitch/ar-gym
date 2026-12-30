@@ -9,21 +9,54 @@ struct MeasurementFields: View {
     @Binding var muscle: Double?
     @Binding var waist: Double?
     @Binding var visceral: Double?
+    var focus: FocusState<InputField?>.Binding
+    /// Står under vægten, så længe der ikke er en fejl.
+    let help: String
+    /// Tidligere målinger. Det seneste tal vises gråt i feltet.
+    var previous: [Measurement] = []
+    static let order: [InputField] = [.weight, .fat, .muscle, .waist, .visceral]
+
+    private func last(_ value: (Measurement) -> Double?) -> String {
+        previous.sorted { $0.date > $1.date }.lazy.compactMap(value).first.map { plain($0, 1) } ?? "0"
+    }
     var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            NumberField(title: "Vægt", value: $weight, unit: "kg", prompt: last(\.weight), focus: focus, field: .weight)
+            if let e = Self.weightError(weight) { FieldError(text: e, typing: focus.wrappedValue == .weight) }
+            else { Text(weight == nil ? "Skriv vægten. " + help : help).font(.footnote).foregroundStyle(Theme.steel) }
+        }
+        VStack(alignment: .leading, spacing: 6) {
+            NumberField(title: "Fedtprocent", value: $fat, unit: "%", prompt: last(\.fatPercent), focus: focus, field: .fat)
+            if let e = Self.fatError(fat) { FieldError(text: e, typing: focus.wrappedValue == .fat) }
+        }
+        VStack(alignment: .leading, spacing: 6) {
+            NumberField(title: "Muskelmasse", value: $muscle, unit: "kg", prompt: last(\.muscleKg), focus: focus, field: .muscle)
+            if let e = Self.muscleError(muscle, weight: weight) { FieldError(text: e, typing: focus.wrappedValue == .muscle) }
+        }
+        NumberField(title: "Livvidde ved navlen", value: $waist, unit: "cm", prompt: last(\.waistCm), focus: focus, field: .waist)
+        NumberField(title: "Visceralt fedt", value: $visceral, unit: "niveau", prompt: last(\.visceralFat), focus: focus, field: .visceral)
         DatePicker("Dato", selection: $date, in: ...Date.now, displayedComponents: .date)
-        NumberField(title: "Vægt", value: $weight, unit: "kg")
-        NumberField(title: "Fedtprocent", value: $fat, unit: "%")
-        NumberField(title: "Muskelmasse", value: $muscle, unit: "kg")
-        NumberField(title: "Livvidde ved navlen", value: $waist, unit: "cm")
-        NumberField(title: "Visceralt fedt", value: $visceral, unit: "niveau")
+    }
+    private static func weightError(_ w: Double?) -> String? {
+        w.flatMap { (30...300).contains($0) ? nil : "Vægten skal være mellem 30 og 300 kg." }
+    }
+    private static func fatError(_ f: Double?) -> String? {
+        f.flatMap { (3...60).contains($0) ? nil : "Fedtprocenten skal være mellem 3 og 60." }
+    }
+    private static func muscleError(_ m: Double?, weight: Double?) -> String? {
+        guard let m, let w = weight, m >= w else { return nil }
+        return "Muskelmassen kan ikke være højere end vægten."
     }
     static func problem(weight: Double?, fat: Double?, muscle: Double?) -> String? {
-        guard let w = weight else { return "Skriv vægten." }
-        if !(30...300).contains(w) { return "Vægten skal være mellem 30 og 300 kg." }
-        if let f = fat, !(3...60).contains(f) { return "Fedtprocenten skal være mellem 3 og 60." }
-        if let m = muscle, m >= w { return "Muskelmassen kan ikke være højere end vægten." }
-        return nil
+        weight == nil ? "Skriv vægten." : weightError(weight) ?? fatError(fat) ?? muscleError(muscle, weight: weight)
     }
+}
+
+/// Fejl lige under feltet. Bliver først rød, når man er færdig med at skrive i feltet.
+struct FieldError: View {
+    let text: String
+    let typing: Bool
+    var body: some View { Text(text).font(.footnote).foregroundStyle(typing ? Theme.steel : Theme.red) }
 }
 
 struct OnboardingView: View {
@@ -38,12 +71,17 @@ struct OnboardingView: View {
     @State private var waist: Double?
     @State private var visceral: Double?
     @State private var showResult = false
+    @FocusState private var focus: InputField?
 
     private var year: Int { Calendar.current.component(.year, from: .now) }
+    private var heightError: String? {
+        if let h = height, (120...230).contains(h) { nil } else { "Skriv højden i cm." }
+    }
+    private var birthYearError: String? {
+        if let b = birthYear, (1930...Double(year - 13)).contains(b) { nil } else { "Skriv fødselsåret med fire cifre." }
+    }
     private var problem: String? {
-        guard let h = height, (120...230).contains(h) else { return "Skriv højden i cm." }
-        guard let b = birthYear, (1930...Double(year - 13)).contains(b) else { return "Skriv fødselsåret med fire cifre." }
-        return MeasurementFields.problem(weight: weight, fat: fat, muscle: muscle)
+        birthYearError ?? heightError ?? MeasurementFields.problem(weight: weight, fat: fat, muscle: muscle)
     }
     private var measurement: Measurement? {
         weight.map { Measurement(date: date, weight: $0, fatPercent: fat, muscleKg: muscle, waistCm: waist, visceralFat: visceral) }
@@ -58,18 +96,23 @@ struct OnboardingView: View {
                         Text("Skriv dagens måling ind. Så regner appen dit kaloriemål ud og laver en madplan.")
                             .foregroundStyle(Theme.steel)
                     }
-                    .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                    .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 12, trailing: 16))
                 }
                 Section("Om dig") {
                     TextField("Navn", text: $p.name)
                     Picker("Køn", selection: $p.sex) { ForEach(Sex.allCases, id: \.self) { Text($0.title).tag($0) } }
-                    NumberField(title: "Fødselsår", value: $birthYear, decimals: 0)
-                    NumberField(title: "Højde", value: $height, unit: "cm")
+                    VStack(alignment: .leading, spacing: 6) {
+                        NumberField(title: "Fødselsår", value: $birthYear, decimals: 0, focus: $focus, field: .birthYear)
+                        if let birthYearError { FieldError(text: birthYearError, typing: focus == .birthYear) }
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        NumberField(title: "Højde", value: $height, unit: "cm", focus: $focus, field: .height)
+                        if let heightError { FieldError(text: heightError, typing: focus == .height) }
+                    }
                 }
-                Section {
-                    MeasurementFields(date: $date, weight: $weight, fat: $fat, muscle: $muscle, waist: $waist, visceral: $visceral)
-                } header: { Text("Måling") } footer: {
-                    Text("Kun vægten er nødvendig. Med fedtprocent bliver kaloriemålet mere præcist.")
+                Section("Måling") {
+                    MeasurementFields(date: $date, weight: $weight, fat: $fat, muscle: $muscle, waist: $waist, visceral: $visceral, focus: $focus,
+                                      help: "Kun vægten er nødvendig. Med fedtprocent bliver kaloriemålet mere præcist.")
                 }
                 Section("Hverdag og træning") {
                     Picker("Arbejde", selection: $p.job) { ForEach(Job.allCases, id: \.self) { Text($0.title).tag($0) } }
@@ -84,7 +127,7 @@ struct OnboardingView: View {
                         .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 } footer: { if let problem { Text(problem) } }
             }
-            .screen().keyboardDone()
+            .screen().keyboardDone().numberKeyboard($focus, order: [.birthYear, .height] + MeasurementFields.order)
             .navigationTitle("Kom i gang").navigationBarTitleDisplayMode(.inline)
             .onChange(of: height) { _, h in if let h { p.heightCm = h } }
             .onChange(of: birthYear) { _, b in if let b { p.birthYear = Int(b) } }
@@ -148,7 +191,7 @@ struct TargetExplanation: View {
             if profile.useSteps ?? true, let s = profile.stepsPerDay {
                 Text("Din daglige aktivitet er regnet ud fra dit gennemsnit på \(num(s)) skridt om dagen i Apple Health.").font(.footnote).foregroundStyle(Theme.steel)
             }
-            if let note = t.safetyNote { Text(note).font(.footnote.weight(.semibold)).foregroundStyle(Theme.red) }
+            if let note = t.safetyNote { Text(note).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink) }
             if let w = profile.cheatWeekday, profile.cheatExtra > 0 {
                 Text("Cheat meal om \(weekdayName(w))en: \(num(Energy.dayKcal(t, profile, on: nextDate(weekday: w)))) kcal den dag og lidt mindre de andre dage. Ugen går op.")
                     .font(.footnote).foregroundStyle(Theme.steel)
@@ -207,7 +250,7 @@ struct FoodWishes: View {
                 Text("\(fitting) af \(store.catalog.recipes.count) retter passer til dig.")
             } else {
                 Text("Der er for få retter til \(thinSlots.map { $0.title.lowercased() }.joined(separator: " og ")). Fjern et fravalg, eller vælg flere køkkener.")
-                    .foregroundStyle(Theme.red)
+                    .foregroundStyle(Theme.ink)
             }
         }
     }

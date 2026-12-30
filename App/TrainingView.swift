@@ -10,6 +10,18 @@ func setText(_ s: SetLog, _ kind: Exercise.Kind) -> String {
     }
 }
 
+/// Sæt i kort form, fx "4 x 8, 65 kg". Sæt, der ikke er ens, står hver for sig.
+func groupText(_ g: (count: Int, set: SetLog), _ kind: Exercise.Kind) -> String {
+    guard g.count > 1 else { return setText(g.set, kind) }
+    return switch kind {
+    case .weight, .body: "\(g.count) x \(g.set.reps)" + (g.set.weight > 0 ? ", \(kind == .body ? "+" : "")\(num(g.set.weight, 2)) kg" : "")
+    case .seconds: "\(g.count) x \(g.set.reps) sek"
+    case .minutes: "\(g.count) x \(g.set.reps) min"
+    }
+}
+/// Hele minutter fra start til slut, mindst 1.
+func minutes(_ w: Workout) -> Int? { w.end.map { max(1, Int(($0.timeIntervalSince(w.start) / 60).rounded())) } }
+
 struct TrainingView: View {
     @Environment(Store.self) private var store
     @State private var showActive = false
@@ -29,8 +41,13 @@ struct TrainingView: View {
                     }
                 } else if let next {
                     Section {
+                        Text(next.name).font(.wide(.title2)).foregroundStyle(Theme.ink)
+                            .listRowBackground(Color.clear).listRowSeparator(.hidden)
+                        Button("Start træning") { begin(Training.workout(from: next, data: store.data)) }.buttonStyle(BigButton())
+                            .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
+                    } header: { Text("Næste i dit program") }
+                    Section {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(next.name).font(.wide(.title2)).foregroundStyle(Theme.ink)
                             ForEach(next.items, id: \.exerciseID) { i in
                                 let e = store.exercise(i.exerciseID)
                                 HStack {
@@ -40,10 +57,9 @@ struct TrainingView: View {
                                 }
                                 .font(.subheadline)
                             }
-                            Button("Start træning") { begin(Training.workout(from: next, data: store.data)) }.buttonStyle(BigButton())
                         }
                         .padding(.vertical, 6)
-                    } header: { Text("Næste i dit program") } footer: {
+                    } footer: {
                         Text("Vægtene er sat ud fra sidste gang. Når du rammer det højeste antal gentagelser i alle sæt, lægger appen lidt på næste gang.")
                     }
                 }
@@ -62,7 +78,7 @@ struct TrainingView: View {
                         ForEach(store.catalog.program(named: Training.mobilityProgram)) { t in
                             Button { begin(Training.workout(from: t, data: store.data)) } label: { Label(t.name, systemImage: "figure.flexibility") }
                         }
-                    } header: { Text("Bevægelighed") } footer: { Text("Ca. 15 minutter. God på hviledage og efter løb.") }
+                    } footer: { Text("Ca. 15 minutter. God på hviledage og efter løb.") }
                 }
                 Section {
                     NavigationLink { ExerciseGuide() } label: { Label("Øvelsesguide", systemImage: "figure.strengthtraining.traditional") }
@@ -72,10 +88,16 @@ struct TrainingView: View {
                     if done.isEmpty { Text("Dine træninger kommer her.").foregroundStyle(Theme.steel) }
                     ForEach(done) { w in
                         NavigationLink { WorkoutDetail(workout: w) } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(w.name)
-                                Text("\(dayHeading(w.start)) · \(w.doneSets) sæt" + (w.end.map { " · \(Int($0.timeIntervalSince(w.start) / 60)) min" } ?? ""))
-                                    .font(.caption).foregroundStyle(Theme.steel)
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(w.name)
+                                    Text(dayHeading(w.start)).font(.caption).foregroundStyle(Theme.steel)
+                                }
+                                Spacer()
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    Text("\(w.doneSets) sæt").monospacedDigit()
+                                    if let m = minutes(w) { Text("\(m) min").font(.caption).foregroundStyle(Theme.steel) }
+                                }
                             }
                         }
                     }
@@ -85,7 +107,7 @@ struct TrainingView: View {
                     }
                 }
             }
-            .screen().navigationTitle("Træning")
+            .screen().navigationTitle("Træning").navigationBarTitleDisplayMode(.inline)
             .fullScreenCover(isPresented: $showActive) { ActiveWorkoutView(initial: store.data.activeWorkout ?? Workout(name: "Egen træning")) }
         }
     }
@@ -97,8 +119,10 @@ struct VideoLink: View {
     @Environment(Store.self) private var store
     var body: some View {
         if let url = store.catalog.videos[exerciseID] {
-            Link(destination: url) { Label("Se video", systemImage: "play.rectangle.fill").font(.footnote.weight(.semibold)) }
-                .buttonStyle(.borderless).tint(Theme.red)
+            Link(destination: url) {
+                Label("Se video", systemImage: "play.rectangle.fill").font(.footnote.weight(.semibold)).frame(minHeight: 44).contentShape(Rectangle())
+            }
+                .buttonStyle(.borderless).tint(Theme.accent)
                 .accessibilityHint("Åbner YouTube")
         }
     }
@@ -138,16 +162,75 @@ struct WorkoutDetail: View {
     @Environment(Store.self) private var store
     var body: some View {
         List {
+            Section {
+                LabeledContent("Dato", value: dayHeading(workout.start))
+                if let m = minutes(workout) { LabeledContent("Varighed", value: "\(m) min") }
+            }
             ForEach(workout.exercises) { ex in
                 let e = store.exercise(ex.exerciseID)
+                let groups = Training.grouped(ex.sets)
                 Section(e.name) {
-                    ForEach(Array(ex.sets.enumerated()), id: \.element.id) { n, s in
-                        LabeledContent("Sæt \(n + 1)", value: setText(s, e.kind))
+                    ForEach(groups.indices, id: \.self) { i in
+                        let first = groups[..<i].reduce(1) { $0 + $1.count }, n = groups[i].count
+                        LabeledContent(n > 1 ? "Sæt \(first)-\(first + n - 1)" : "Sæt \(first)", value: groupText(groups[i], e.kind))
                     }
                 }
             }
         }
         .screen().navigationTitle(workout.name).navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Vises, når en træning er gemt: hvad der blev lavet, og hvor vægten stiger næste gang.
+struct WorkoutSummary: View {
+    let workout: Workout
+    @Environment(Store.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    /// Øvelser fra programmet, hvor vægten stiger næste gang. Den gemte træning er allerede med i loggen.
+    private var heavier: [(name: String, weight: Double)] {
+        (store.catalog.templates.first { $0.name == workout.name }?.items ?? []).compactMap { item in
+            let e = store.exercise(item.exerciseID)
+            let next = Training.nextSets(item, kind: e.kind, workouts: store.data.workouts)
+            guard next.progressed, let kg = next.sets.map(\.weight).max() else { return nil }
+            return (e.name, kg)
+        }
+    }
+
+    var body: some View {
+        let heavier = heavier
+        NavigationStack {
+            List {
+                Section {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(workout.name).font(.wide(.title2)).foregroundStyle(Theme.ink)
+                        HStack(alignment: .top) {
+                            Stat(value: "\(minutes(workout) ?? 1)", label: "min")
+                            Stat(value: "\(workout.exercises.count)", label: workout.exercises.count == 1 ? "øvelse" : "øvelser")
+                            Stat(value: "\(workout.doneSets)", label: "sæt")
+                        }
+                    }
+                    .padding(.vertical, 6)
+                }
+                Section("Næste gang") {
+                    if heavier.isEmpty { Text("Vægtene er de samme næste gang.").foregroundStyle(Theme.steel) }
+                    ForEach(heavier, id: \.name) { Text("\($0.name): \(num($0.weight, 2)) kg") }
+                }
+                Section("Det lavede du") {
+                    ForEach(workout.exercises) { ex in
+                        let kind = store.exercise(ex.exerciseID).kind
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(store.exercise(ex.exerciseID).name)
+                            Text(Training.grouped(ex.sets).map { groupText($0, kind) }.joined(separator: "\n")).font(.subheadline).foregroundStyle(Theme.steel).monospacedDigit()
+                        }
+                    }
+                }
+            }
+            .screen().navigationTitle("Træningen er gemt").navigationBarTitleDisplayMode(.inline)
+            .safeAreaInset(edge: .bottom) {
+                Button("Færdig") { dismiss() }.buttonStyle(BigButton()).padding(.horizontal, 16).padding(.vertical, 8).background(Theme.bg)
+            }
+        }
     }
 }
 
@@ -159,13 +242,18 @@ struct ActiveWorkoutView: View {
     @State private var picking = false
     @State private var ending = false
     @State private var nothingDone = false
+    @State private var finished: Workout?
+    @FocusState private var focus: InputField?
 
     /// Skærmen arbejder på sin egen kopi, så rækkerne ikke forsvinder under den, når træningen gemmes eller slettes.
     @State private var current: Workout
     init(initial: Workout) { _current = State(initialValue: initial) }
     private var workout: Binding<Workout> { $current }
-    private func hideKeyboard() {
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    /// Den øvelse, man er nået til: den første med sæt tilbage.
+    private var progress: String? {
+        guard !current.exercises.isEmpty else { return nil }
+        guard let i = current.exercises.firstIndex(where: { $0.sets.contains { !$0.done } }) else { return "Alle sæt lavet" }
+        return "Øvelse \(i + 1) af \(current.exercises.count)"
     }
     private func range(_ id: String) -> String? {
         store.catalog.templates.first { $0.name == workout.wrappedValue.name }?.items.first { $0.exerciseID == id }
@@ -188,7 +276,7 @@ struct ActiveWorkoutView: View {
                             }
                         }
                         ForEach($ex.sets) { $set in
-                            SetRow(number: (ex.sets.firstIndex { $0.id == set.id } ?? 0) + 1, set: $set, kind: e.kind) {
+                            SetRow(number: (ex.sets.firstIndex { $0.id == set.id } ?? 0) + 1, set: $set, kind: e.kind, focus: $focus) {
                                 // Samme vægt i de næste sæt, så den kun skal skrives én gang.
                                 if let i = ex.sets.firstIndex(where: { $0.id == set.id }) {
                                     for j in ex.sets.indices where j > i && ex.sets[j].weight == 0 && !ex.sets[j].done { ex.sets[j].weight = set.weight }
@@ -205,7 +293,7 @@ struct ActiveWorkoutView: View {
                         HStack {
                             Text(e.name).font(.headline).foregroundStyle(Theme.ink).textCase(nil)
                             Spacer()
-                            Button(role: .destructive) { hideKeyboard(); let id = ex.id; current.exercises.removeAll { $0.id == id } } label: { Image(systemName: "trash") }
+                            Button(role: .destructive) { hideKeyboard(); let id = ex.id; current.exercises.removeAll { $0.id == id } } label: { Image(systemName: "trash").foregroundStyle(Theme.steel) }
                                 .accessibilityLabel("Fjern \(e.name)")
                         }
                     } footer: {
@@ -232,10 +320,18 @@ struct ActiveWorkoutView: View {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 0) {
                         Text(workout.wrappedValue.name).font(.headline)
-                        Text(workout.wrappedValue.start, style: .timer).font(.caption).monospacedDigit().foregroundStyle(Theme.steel)
+                        HStack(spacing: 8) {
+                            if let progress { Text(progress) }
+                            TimelineView(.periodic(from: current.start, by: 1)) { ctx in Text(clockText(ctx.date.timeIntervalSince(current.start))) }
+                        }
+                        .font(.caption).monospacedDigit().foregroundStyle(Theme.steel).lineLimit(1)
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) { Button("Afslut") { ending = true }.fontWeight(.bold) }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Færdig") { hideKeyboard() }.fontWeight(.semibold)
+                }
             }
             .safeAreaInset(edge: .bottom) { restBar }
             .onChange(of: current) { _, new in if store.data.activeWorkout != nil { store.data.activeWorkout = new; showOnLockScreen() } }
@@ -247,11 +343,12 @@ struct ActiveWorkoutView: View {
                     picking = false
                 }
             }
+            .sheet(item: $finished, onDismiss: { dismiss() }) { WorkoutSummary(workout: $0) }
             .confirmationDialog("Afslut træningen?", isPresented: $ending, titleVisibility: .visible) {
                 Button("Gem træningen") {
                     hideKeyboard()
                     store.data.activeWorkout = current
-                    if store.finishWorkout() { LiveWorkout.end(); dismiss() } else { nothingDone = true }
+                    if let w = store.finishWorkout() { restEnd = nil; LiveWorkout.end(); finished = w } else { nothingDone = true }
                 }
                 Button("Slet træningen", role: .destructive) { store.data.activeWorkout = nil; LiveWorkout.end(); dismiss() }
                 Button("Fortsæt", role: .cancel) {}
@@ -272,7 +369,7 @@ struct ActiveWorkoutView: View {
         }
         let e = store.exercise(ex.exerciseID)
         LiveWorkout.show(workout: current.name, start: current.start, exercise: e.name,
-                         detail: "Sæt \(i + 1) af \(ex.sets.count) · " + setText(ex.sets[i], e.kind), restEnd: rest)
+                         detail: "Sæt \(i + 1) af \(ex.sets.count), " + setText(ex.sets[i], e.kind), restEnd: rest)
     }
 
     @ViewBuilder private var restBar: some View {
@@ -281,13 +378,17 @@ struct ActiveWorkoutView: View {
                 if end > ctx.date {
                     HStack {
                         Text("Pause").font(.headline)
-                        Text(timerInterval: ctx.date...end, countsDown: true).font(.wide(.title3)).monospacedDigit()
+                        Text(clockText(end.timeIntervalSince(ctx.date).rounded(.up))).font(.wide(.largeTitle)).monospacedDigit()
                         Spacer()
-                        Button("Spring over") { restEnd = nil }
+                        Button { restEnd = nil } label: {
+                            Text("Spring over").font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 44)
+                                .background(Theme.onSignal.opacity(0.12), in: Capsule()).contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .foregroundStyle(Theme.ink).tint(Theme.ink)
-                    .padding(.horizontal, 18).padding(.vertical, 12)
-                    .background(Theme.rail, in: RoundedRectangle(cornerRadius: 14)).padding(.horizontal, 14).padding(.bottom, 6)
+                    .lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Theme.onSignal)
+                    .padding(.leading, 18).padding(.trailing, 10).padding(.vertical, 8)
+                    .background(Theme.signal, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)).padding(.horizontal, 14).padding(.bottom, 6)
                 }
             }
         }
@@ -298,24 +399,25 @@ struct SetRow: View {
     let number: Int
     @Binding var set: SetLog
     let kind: Exercise.Kind
+    var focus: FocusState<InputField?>.Binding
     let onDone: () -> Void
     var body: some View {
         HStack(spacing: 8) {
-            Text("\(number)").font(.wide(.subheadline)).foregroundStyle(Theme.steel).frame(width: 22, alignment: .leading)
+            Text("\(number)").font(.wide(.subheadline)).foregroundStyle(Theme.steel).frame(minWidth: 22, alignment: .leading)
             if kind == .weight || kind == .body {
-                box(NumberInput(value: Binding(get: { set.weight == 0 ? nil : set.weight }, set: { set.weight = $0 ?? 0 }), decimals: 2), width: 72)
+                box(NumberInput(value: Binding(get: { set.weight == 0 ? nil : set.weight }, set: { set.weight = $0 ?? 0 }), decimals: 2, focus: focus, field: .setWeight(set.id)), width: 72, field: .setWeight(set.id))
                     .accessibilityLabel("Vægt i kilo, sæt \(number)")
                 Text(kind == .body ? "kg ekstra" : "kg").font(.footnote).foregroundStyle(Theme.steel)
                 Text("x").foregroundStyle(Theme.steel)
             }
-            box(NumberInput(value: Binding(get: { set.reps == 0 ? nil : Double(set.reps) }, set: { set.reps = Int($0 ?? 0) }), decimals: 0), width: 54)
+            box(NumberInput(value: Binding(get: { set.reps == 0 ? nil : Double(set.reps) }, set: { set.reps = Int($0 ?? 0) }), decimals: 0, focus: focus, field: .setReps(set.id)), width: 54, field: .setReps(set.id))
                 .accessibilityLabel("\(kind == .seconds ? "Sekunder" : kind == .minutes ? "Minutter" : "Gentagelser"), sæt \(number)")
             if kind == .seconds { Text("sek").font(.footnote).foregroundStyle(Theme.steel) }
             if kind == .minutes { Text("min").font(.footnote).foregroundStyle(Theme.steel) }
             Spacer()
             Button {
                 set.done.toggle()
-                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                hideKeyboard()
                 if set.done { UIImpactFeedbackGenerator(style: .medium).impactOccurred(); onDone() }
             } label: {
                 Image(systemName: set.done ? "checkmark.circle.fill" : "circle").font(.system(size: 30))
@@ -324,9 +426,12 @@ struct SetRow: View {
             .buttonStyle(.borderless).accessibilityLabel(set.done ? "Sæt \(number) er lavet" : "Markér sæt \(number) som lavet")
         }
     }
-    private func box(_ v: some View, width: CGFloat) -> some View {
-        v.font(.body.weight(.semibold)).monospacedDigit().padding(.horizontal, 8).frame(width: width, height: 40)
-            .background(Theme.bg, in: RoundedRectangle(cornerRadius: 8))
+    /// Feltet vokser med teksten, og hele kassen kan trykkes på.
+    private func box(_ v: some View, width: CGFloat, field: InputField) -> some View {
+        v.font(.body.weight(.semibold)).monospacedDigit().fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, 8).frame(minWidth: width, minHeight: 44, alignment: .trailing)
+            .background(Theme.bg, in: RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous))
+            .contentShape(Rectangle()).onTapGesture { focus.wrappedValue = field }
     }
 }
 

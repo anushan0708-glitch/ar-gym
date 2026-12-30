@@ -131,7 +131,7 @@ struct PhotoCaptureView: View {
                                            description: Text(access == .denied ? "Giv adgang i Indstillinger, eller vælg et billede, du allerede har." : "Vælg et billede, du allerede har."))
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
     }
 
     private var controls: some View {

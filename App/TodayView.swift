@@ -55,10 +55,9 @@ struct TodayView: View {
                                 Button("Spist") { store.log(m) }.buttonStyle(.bordered).tint(Theme.accent)
                             }
                         }
-                        Button { adding = slot } label: { Label("Tilføj mad", systemImage: "plus") }
+                        Button { adding = slot } label: { Label { Text("Tilføj mad") } icon: { BadgeIcon(systemName: "plus") } }
                     } header: {
                         HStack {
-                            Circle().fill(Theme.plate(slot)).frame(width: 9, height: 9)
                             Text(slot.title)
                             Spacer()
                             Text("\(num(mine.reduce(0) { $0 + $1.macros.kcal })) kcal").monospacedDigit()
@@ -103,10 +102,10 @@ struct TodayView: View {
             }
             .font(.footnote).foregroundStyle(Theme.steel).monospacedDigit()
             if let t {
-                HStack(spacing: 14) {
-                    MacroBar(title: "Protein", value: eaten.protein, goal: t.protein, color: Theme.blue)
-                    MacroBar(title: "Kulhydrat", value: eaten.carbs, goal: t.carbs, color: Theme.yellow)
-                    MacroBar(title: "Fedt", value: eaten.fat, goal: t.fat, color: Theme.green)
+                // Ved stor tekst står de tre under hinanden.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 14) { macroBars(eaten, t) }
+                    VStack(spacing: 12) { macroBars(eaten, t) }
                 }
             }
             if store.isCheatDay(day) {
@@ -125,13 +124,19 @@ struct TodayView: View {
         .card()
     }
 
+    @ViewBuilder private func macroBars(_ eaten: Macros, _ t: Targets) -> some View {
+        MacroBar(title: "Protein", value: eaten.protein, goal: t.protein, color: Theme.blue)
+        MacroBar(title: "Kulhydrat", value: eaten.carbs, goal: t.carbs, color: Theme.yellow)
+        MacroBar(title: "Fedt", value: eaten.fat, goal: t.fat, color: Theme.green)
+    }
+
     /// Vises kun, når der er gået 14 dage siden sidste billeder (eller der ingen er).
     @ViewBuilder private var photoRow: some View {
         if PhotoStore.shared.isDue {
             Section {
                 Button { takingPhotos = true } label: {
                     HStack {
-                        Image(systemName: "camera.fill").foregroundStyle(Theme.accent)
+                        BadgeIcon(systemName: "camera.fill")
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Tid til nye billeder").foregroundStyle(Theme.ink)
                             Text("Forfra, fra siden og bagfra. Samme lys og sted som sidst.").font(.caption).foregroundStyle(Theme.steel)
@@ -139,7 +144,7 @@ struct TodayView: View {
                     }
                 }
             }
-            .fullScreenCover(isPresented: $takingPhotos) { PhotoLock { PhotoCaptureFlow() } }
+            .fullScreenCover(isPresented: $takingPhotos) { PhotoLock(closable: true) { PhotoCaptureFlow() } }
         }
     }
 

@@ -22,6 +22,11 @@ func dayTitle(_ d: Date) -> String { d.formatted(.dateTime.weekday(.wide).day().
 /// Som dayTitle, men med stort begyndelsesbogstav.
 func dayHeading(_ d: Date) -> String { let s = dayTitle(d); return s.prefix(1).uppercased() + s.dropFirst() }
 func shortDate(_ d: Date) -> String { d.formatted(.dateTime.day().month(.abbreviated).locale(da)) }
+/// Minutter og sekunder med kolon, fx 1:59. Dansk opsætning giver ellers punktum, som ligner et decimaltal.
+func clockText(_ seconds: TimeInterval) -> String {
+    let s = max(0, Int(seconds))
+    return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)
+}
 func sameDay(_ a: Date, _ b: Date) -> Bool { Calendar.current.isDate(a, inSameDayAs: b) }
 func weekdayName(_ weekday: Int) -> String {
     var c = Calendar.current; c.locale = da
@@ -46,24 +51,23 @@ enum Theme {
     static let ink = Color(light: 0x151918, dark: 0xF3F1EA)
     static let steel = Color(light: 0x666D69, dark: 0x8B938E)
     static let rail = Color(light: 0xE2DFD7, dark: 0x2B302D)
+    /// Valgmulighed, der ikke er valgt.
+    static let chip = Color(light: 0xE2DFD7, dark: 0x3A403C)
     /// Gul flade: knapper og bjælker. Ens i lyst og mørkt.
     static let signal = Color(hex: 0xFFD23F)
     /// Tekst oven på signalfarven.
     static let onSignal = Color(hex: 0x0F1211)
-    /// Gul til tekst, ikoner og links. Mørkere i lyst udseende, så den kan læses på hvid.
-    static let accent = Color(light: 0x8A5F00, dark: 0xFFD23F)
+    /// Tekst, ikoner og links, der kan trykkes på. Sort i lyst udseende, fordi gul ikke kan læses på hvid.
+    static let accent = Color(light: 0x151918, dark: 0xFFD23F)
+    /// Kun til at slette og til "over målet".
     static let red = Color(light: 0xD4483B, dark: 0xFF6B5E)
     static let blue = Color(light: 0x2F7BD0, dark: 0x7DB7FF)
     static let yellow = signal
     static let green = Color(light: 0x2C9A60, dark: 0x6FD39A)
-    static func plate(_ s: MealSlot) -> Color {
-        switch s {
-        case .breakfast: yellow
-        case .lunch: blue
-        case .dinner: red
-        case .snack: green
-        }
-    }
+    /// Samme hjørne som systemets lister, så kort, knapper og lister passer sammen.
+    static let radius: CGFloat = if #available(iOS 26, *) { 26 } else { 10 }
+    /// Små flader inde i et kort: talfelter, billeder og tegninger.
+    static let smallRadius: CGFloat = 10
 }
 
 extension Font {
@@ -76,11 +80,53 @@ extension Font {
 extension View {
     func card() -> some View {
         padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
     }
     func screen() -> some View { scrollContentBackground(.hidden).background(Theme.bg) }
     /// Tastaturet til tal har ingen retur-tast, så det lukkes ved at rulle.
     func keyboardDone() -> some View { scrollDismissesKeyboard(.immediately) }
+    /// "Næste" og "Færdig" over taltastaturet. Felterne står i den rækkefølge, de har på skærmen.
+    func numberKeyboard(_ focus: FocusState<InputField?>.Binding, order: [InputField]) -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                if let now = focus.wrappedValue, let i = order.firstIndex(of: now), i + 1 < order.count {
+                    Button("Næste") { focus.wrappedValue = order[i + 1] }
+                }
+                Spacer()
+                Button("Færdig") { hideKeyboard() }.fontWeight(.semibold)
+            }
+        }
+    }
+}
+
+@MainActor func hideKeyboard() {
+    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+}
+
+/// Lille gult mærke bag ikonet i de vigtigste rækker.
+struct BadgeIcon: View {
+    let systemName: String
+    var body: some View {
+        Image(systemName: systemName).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.onSignal)
+            .frame(width: 30, height: 30).background(Theme.signal, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
+/// En række med navn og detaljer til venstre og kalorier til højre.
+struct FoodLine: View {
+    let name, detail: String
+    let kcal: Double
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).foregroundStyle(Theme.ink)
+                Text(detail).font(.caption).foregroundStyle(Theme.steel)
+            }
+            Spacer()
+            Text("\(num(kcal)) kcal").monospacedDigit().foregroundStyle(Theme.steel)
+        }
+    }
 }
 
 struct BigButton: ButtonStyle {
@@ -89,8 +135,14 @@ struct BigButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.headline).foregroundStyle(Theme.onSignal)
             .frame(maxWidth: .infinity, minHeight: 52)
-            .background(color.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(color.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
     }
+}
+
+/// Talfelter, der kan hoppes imellem med "Næste".
+enum InputField: Hashable {
+    case birthYear, height, weight, fat, muscle, waist, visceral
+    case setWeight(UUID), setReps(UUID)
 }
 
 /// Talfelt, der virker med både komma og punktum og opdaterer, mens man skriver.
@@ -98,9 +150,15 @@ struct NumberInput: View {
     @Binding var value: Double?
     var decimals = 1
     var prompt = "0"
+    /// Valgfri: lader skærmen styre, hvilket felt der skrives i.
+    var focus: FocusState<InputField?>.Binding?
+    var field: InputField?
     @State private var text = ""
     @FocusState private var focused: Bool
     var body: some View {
+        if let focus, let field { input.focused(focus, equals: field) } else { input }
+    }
+    private var input: some View {
         TextField("", text: $text, prompt: Text(prompt))
             .keyboardType(decimals == 0 ? .numberPad : .decimalPad)
             .multilineTextAlignment(.trailing)
@@ -119,10 +177,13 @@ struct NumberField: View {
     @Binding var value: Double?
     var unit = ""
     var decimals = 1
+    var prompt = "0"
+    var focus: FocusState<InputField?>.Binding?
+    var field: InputField?
     var body: some View {
         LabeledContent(title) {
             HStack(spacing: 6) {
-                NumberInput(value: $value, decimals: decimals).frame(maxWidth: 110)
+                NumberInput(value: $value, decimals: decimals, prompt: prompt, focus: focus, field: field).frame(maxWidth: 110)
                 if !unit.isEmpty { Text(unit).foregroundStyle(Theme.steel) }
             }
         }
@@ -149,14 +210,46 @@ struct Tape: View {
     }
 }
 
+/// Vejen fra start til mål, fx for fedtprocenten.
+struct GoalBar: View {
+    let start, now, goal: Double
+    let unit: String
+    var body: some View {
+        let done = start > goal ? min(1, max(0, (start - now) / (start - goal))) : 0
+        VStack(alignment: .leading, spacing: 8) {
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.rail)
+                    Capsule().fill(Theme.signal).frame(width: done > 0 ? max(16, geo.size.width * done) : 0)
+                }
+            }
+            .frame(height: 16)
+            HStack(alignment: .top) {
+                figure("Start", start, .leading)
+                figure("Nu", now, .center)
+                figure("Mål", goal, .trailing)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Start \(num(start, 1)) \(unit), nu \(num(now, 1)) \(unit), mål \(num(goal, 1)) \(unit)")
+    }
+    private func figure(_ title: String, _ v: Double, _ side: HorizontalAlignment) -> some View {
+        VStack(alignment: side, spacing: 2) {
+            Text("\(num(v, 1)) \(unit)").font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.ink)
+            Text(title).font(.caption).foregroundStyle(Theme.steel)
+        }
+        .frame(maxWidth: .infinity, alignment: Alignment(horizontal: side, vertical: .top))
+    }
+}
+
 struct MacroBar: View {
     let title: String
     let value, goal: Double
     let color: Color
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(.caption).foregroundStyle(Theme.steel)
-            Text("\(num(value)) / \(num(goal)) g").font(.subheadline.weight(.semibold)).monospacedDigit()
+            Text(title).font(.caption).foregroundStyle(Theme.steel).lineLimit(1).minimumScaleFactor(0.8)
+            Text("\(num(value)) / \(num(goal)) g").font(.subheadline.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
             GeometryReader { g in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Theme.rail)
@@ -173,10 +266,12 @@ struct MacroBar: View {
 
 struct Stat: View {
     let value, label: String
+    var note: String?
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value).font(.wide(.title3)).monospacedDigit().foregroundStyle(Theme.ink)
             Text(label).font(.caption).foregroundStyle(Theme.steel)
+            if let note { Text(note).font(.caption).foregroundStyle(Theme.steel) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

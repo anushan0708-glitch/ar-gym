@@ -351,6 +351,15 @@ func day(_ s: String) -> Date { let f = DateFormatter(); f.calendar = cal; f.tim
     }
 }
 
+@Suite struct GroupedSetsTests {
+    @Test func groupsOnlyConsecutiveDoneSets() {
+        func s(_ kg: Double, _ reps: Int, _ done: Bool = true) -> SetLog { SetLog(weight: kg, reps: reps, done: done) }
+        let g = Training.grouped([s(65, 8), s(65, 8), s(65, 8, false), s(65, 7), s(65, 8)])
+        #expect(g.map(\.count) == [2, 1, 1] && g.map(\.set.reps) == [8, 7, 8])
+        #expect(Training.grouped([]).isEmpty)
+    }
+}
+
 @Suite struct StorageTests {
     @Test func roundTripAndRecovery() throws {
         let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)

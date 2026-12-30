@@ -126,7 +126,7 @@ struct FigureCanvas: View {
                     let x = j.hand.x + 1.5
                     line([P(x, 34), P(x, 86)], gear, 3); line([P(x - 4, 87), P(x + 21, 87)], gear, 4)
                     line([P(x, 60), P(x + 17, 85)], gear, 2)
-                    for y in [82.0, 77.5, 73.0] { line([P(x + 6, y), P(x + 17, y)], Theme.red, 3.6) }
+                    for y in [82.0, 77.5, 73.0] { line([P(x + 6, y), P(x + 17, y)], Theme.signal, 3.6) }
                 default: break
                 }
             }
@@ -146,20 +146,20 @@ struct FigureCanvas: View {
             // Udstyr i hænderne tegnes sammen med armen, så det ligger rigtigt
             for p in move.props {
                 switch p {
-                case .barbellBack: disc(j.shoulder, 8, Theme.red); disc(j.shoulder, 2, Theme.card)
-                case .barbellHip: disc(j.hip, 8, Theme.red); disc(j.hip, 2, Theme.card)
+                case .barbellBack: disc(j.shoulder, 8, Theme.signal); disc(j.shoulder, 2, Theme.card)
+                case .barbellHip: disc(j.hip, 8, Theme.signal); disc(j.hip, 2, Theme.card)
                 case .roller: disc(j.ankle, 3.6, Theme.yellow)
                 case .footPlate:
                     let dx = j.ankle.x - j.knee.x, dy = j.ankle.y - j.knee.y, l = max(1, (dx * dx + dy * dy).squareRoot())
                     let c = P(j.ankle.x + dx / l * 3, j.ankle.y + dy / l * 3)
-                    line([P(c.x - dy / l * 11, c.y + dx / l * 11), P(c.x + dy / l * 11, c.y - dx / l * 11)], Theme.red, 4)
+                    line([P(c.x - dy / l * 11, c.y + dx / l * 11), P(c.x + dy / l * 11, c.y - dx / l * 11)], Theme.signal, 4)
                 default: break
                 }
             }
             line([j.nearShoulder, j.elbow, j.hand], ink, 4.6)
             for p in move.props {
                 switch p {
-                case .barbell: disc(j.hand, 8, Theme.red); disc(j.hand, 2, Theme.card)
+                case .barbell: disc(j.hand, 8, Theme.signal); disc(j.hand, 2, Theme.card)
                 case .dumbbell:
                     for h in [j.farHand, j.hand] { line([P(h.x - 4, h.y), P(h.x + 4, h.y)], Theme.blue, 5.5) }
                 case .kettlebell: bell(j.hand, Theme.blue)
@@ -197,7 +197,7 @@ struct FigureView: View {
                 }
             }
             .aspectRatio(reduceMotion || pair ? 2 / 1.1 : 1 / 1.1, contentMode: .fit)
-            .background(Theme.bg, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(Theme.bg, in: RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous))
             .accessibilityHidden(true)
         }
     }

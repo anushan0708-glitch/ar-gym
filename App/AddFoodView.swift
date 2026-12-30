@@ -63,7 +63,7 @@ struct AddFoodView: View {
                 if query.isEmpty { browse } else { results }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Søg mad, drikke eller ret")
-            .navigationTitle(slot.title).navigationBarTitleDisplayMode(.inline)
+            .screen().navigationTitle(slot.title).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Luk") { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
@@ -102,10 +102,10 @@ struct AddFoodView: View {
 
     @ViewBuilder private var browse: some View {
         Section {
-            Button { scanning = true } label: { Label("Scan stregkode", systemImage: "barcode.viewfinder") }
-            Button { photographing = true } label: { Label("Billede af maden", systemImage: "camera.fill") }
+            Button { scanning = true } label: { Label { Text("Scan stregkode") } icon: { BadgeIcon(systemName: "barcode.viewfinder") } }
+            Button { photographing = true } label: { Label { Text("Billede af maden") } icon: { BadgeIcon(systemName: "camera.fill") } }
             if !store.catalog.chains.isEmpty {
-                NavigationLink { FastFoodList { f in pick = .ready(f) } } label: { Label("Fastfoodkæder", systemImage: "takeoutbag.and.cup.and.straw") }
+                NavigationLink { FastFoodList { f in pick = .ready(f) } } label: { Label { Text("Fastfoodkæder") } icon: { BadgeIcon(systemName: "takeoutbag.and.cup.and.straw") } }
             }
         }
         if !recents.isEmpty {
@@ -116,12 +116,18 @@ struct AddFoodView: View {
             }
         }
         Section {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack {
-                    ForEach(kinds, id: \.0) { k in
-                        Button(k.1) { kind = k.0 }
-                            .buttonStyle(.borderedProminent).tint(kind == k.0 ? Theme.signal : Theme.rail)
-                            .foregroundStyle(kind == k.0 ? Theme.onSignal : Theme.ink)
+            ScrollViewReader { scroll in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        // Den valgte står først, så den altid kan ses.
+                        ForEach(kinds.filter { $0.0 == kind } + kinds.filter { $0.0 != kind }, id: \.0) { k in
+                            Button { withAnimation(.snappy) { kind = k.0; scroll.scrollTo(k.0, anchor: .leading) } } label: {
+                                Text(k.1).font(.subheadline.weight(.semibold)).foregroundStyle(kind == k.0 ? Theme.onSignal : Theme.ink)
+                                    .padding(.horizontal, 14).frame(minHeight: 44)
+                                    .background(kind == k.0 ? Theme.signal : Theme.chip, in: Capsule())
+                            }
+                            .buttonStyle(.plain).accessibilityAddTraits(kind == k.0 ? .isSelected : [])
+                        }
                     }
                 }
             }
@@ -136,7 +142,7 @@ struct AddFoodView: View {
         let recipes = store.catalog.recipes.filter { $0.name.localizedStandardContains(query) }
         let raw = store.catalog.ingredients.filter { $0.name.localizedStandardContains(query) }
         if !mine.isEmpty { Section("Dine egne") { ForEach(mine) { f in row(f.name, "pr. 100 g", f.per100) { pick = grams(f) } } } }
-        if !ready.isEmpty { Section("Mad og drikke") { ForEach(ready) { f in row(f.name, (f.chain.map { $0 + " · " } ?? "") + sizeText(f), f.macros) { pick = .ready(f) } } } }
+        if !ready.isEmpty { Section("Mad og drikke") { ForEach(ready) { f in row(f.name, (f.chain.map { $0 + ", " } ?? "") + sizeText(f), f.macros) { pick = .ready(f) } } } }
         if !recipes.isEmpty {
             Section("Retter") { ForEach(recipes) { r in row(r.name, "1 portion", r.macros(for: store.data.profile)) { pick = .recipe(r) } } }
         }
@@ -153,19 +159,10 @@ struct AddFoodView: View {
 
     private func sizeText(_ f: ReadyFood) -> String {
         let n = store.catalog.sizes(of: f).count
-        return n > 1 ? "\(f.portion) · \(n) størrelser" : f.portion
+        return n > 1 ? "\(f.portion), \(n) størrelser" : f.portion
     }
     private func row(_ name: String, _ detail: String, _ m: Macros, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(name).foregroundStyle(Theme.ink)
-                    Text(detail).font(.caption).foregroundStyle(Theme.steel)
-                }
-                Spacer()
-                Text("\(num(m.kcal)) kcal").monospacedDigit().foregroundStyle(Theme.steel)
-            }
-        }
+        Button(action: action) { FoodLine(name: name, detail: detail, kcal: m.kcal) }
     }
 }
 
@@ -181,7 +178,7 @@ struct FastFoodList: View {
                 if !items.isEmpty {
                     if query.isEmpty {
                         NavigationLink {
-                            List(items) { f in item(f) }.navigationTitle(chain).navigationBarTitleDisplayMode(.inline)
+                            List(items) { f in item(f) }.screen().navigationTitle(chain).navigationBarTitleDisplayMode(.inline)
                         } label: { LabeledContent(chain, value: "\(items.count) \(items.count == 1 ? "vare" : "varer")") }
                     } else {
                         Section(chain) { ForEach(items) { f in item(f) } }
@@ -190,19 +187,13 @@ struct FastFoodList: View {
             }
             Section {} footer: { Text("Tallene er kædernes egne næringstal for Danmark. Opskrifter og størrelser ændrer sig, så tjek kædens hjemmeside, hvis et tal ser forkert ud.") }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Søg kæde eller vare")
+        .screen().searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Søg kæde eller vare")
         .navigationTitle("Fastfood").navigationBarTitleDisplayMode(.inline)
     }
     private func item(_ f: ReadyFood) -> some View {
         Button { onPick(f) } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(f.name).foregroundStyle(Theme.ink)
-                    Text((store.catalog.sizes(of: f).count > 1 ? "\(store.catalog.sizes(of: f).count) størrelser" : f.portion) + " · \(num(f.macros.protein)) g protein").font(.caption).foregroundStyle(Theme.steel)
-                }
-                Spacer()
-                Text("\(num(f.macros.kcal)) kcal").monospacedDigit().foregroundStyle(Theme.steel)
-            }
+            FoodLine(name: f.name, detail: (store.catalog.sizes(of: f).count > 1 ? "\(store.catalog.sizes(of: f).count) størrelser" : f.portion) + ", \(num(f.macros.protein)) g protein",
+                     kcal: f.macros.kcal)
         }
     }
 }
@@ -427,7 +418,7 @@ struct BarcodeView: View {
         NavigationStack {
             VStack(spacing: 16) {
                 if canScan && !loading && message == nil {
-                    ScannerView { lookup($0) }.clipShape(RoundedRectangle(cornerRadius: 14)).frame(maxHeight: 340)
+                    ScannerView { lookup($0) }.clipShape(RoundedRectangle(cornerRadius: Theme.radius)).frame(maxHeight: 340)
                     Text("Hold stregkoden inden for billedet.").foregroundStyle(Theme.steel)
                 } else if loading {
                     ProgressView("Slår varen op").frame(maxHeight: 200)

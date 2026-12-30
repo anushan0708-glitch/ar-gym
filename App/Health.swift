@@ -192,13 +192,13 @@ struct HealthToday: View {
                     }
                     .padding(.vertical, 4)
                 }
-            } header: { Text("Aktivitet i dag · Apple Health") }
+            } header: { Text("Aktivitet i dag fra Apple Health") }
         } else if Health.available {
             Section {
                 Button {
                     connecting = true
                     Task { await store.connectHealth(); connecting = false }
-                } label: { Label("Forbind Apple Health", systemImage: "heart.fill") }
+                } label: { Label { Text("Forbind Apple Health") } icon: { BadgeIcon(systemName: "heart.fill") } }
                     .disabled(connecting)
             } footer: { Text("Viser dine skridt, din aktivitet og din søvn her, og bruger skridtene til et mere præcist kaloriemål.") }
         }
@@ -216,11 +216,12 @@ struct HealthProgress: View {
                     Chart(h.week) { d in
                         BarMark(x: .value("Dag", d.date, unit: .day), y: .value("Skridt", d.steps)).foregroundStyle(Theme.green).cornerRadius(4)
                     }
-                    .chartXAxis { AxisMarks(values: .stride(by: .day)) { AxisValueLabel(format: .dateTime.weekday(.narrow).locale(da)) } }
+                    .chartXAxis { AxisMarks(values: .stride(by: .day)) { AxisValueLabel(format: .dateTime.weekday(.narrow).locale(da)).foregroundStyle(Theme.steel) } }
+                    .chartYAxis { AxisMarks { AxisGridLine().foregroundStyle(Theme.steel.opacity(0.4)); AxisValueLabel().foregroundStyle(Theme.steel) } }
                     .frame(height: 150)
                     .accessibilityLabel("Skridt pr. dag den seneste uge")
                     if let avg = h.averageSteps { LabeledContent("Gennemsnit pr. dag", value: "\(num(avg)) skridt") }
-                } header: { Text("Skridt · Apple Health") }
+                } header: { Text("Skridt fra Apple Health") }
             }
             let facts: [(String, String)] = [
                 h.restingHR.map { ("Hvilepuls", "\(num($0)) slag/min") },
@@ -230,14 +231,21 @@ struct HealthProgress: View {
                 h.flights.map { ("Etager op i dag", num($0)) },
             ].compactMap { $0 }
             if !facts.isEmpty {
-                Section("Krop · Apple Health") { ForEach(facts, id: \.0) { f in LabeledContent(f.0, value: f.1) } }
+                Section("Krop fra Apple Health") { ForEach(facts, id: \.0) { f in LabeledContent(f.0, value: f.1) } }
             }
             if !h.workouts.isEmpty {
-                Section("Træninger · Apple Health") {
+                Section("Træninger fra Apple Health") {
                     ForEach(h.workouts) { w in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(w.name)
-                            Text("\(dayHeading(w.start)) · \(w.minutes) min" + (w.kcal.map { " · \(num($0)) kcal" } ?? "")).font(.caption).foregroundStyle(Theme.steel)
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(w.name)
+                                Text(dayHeading(w.start)).font(.caption).foregroundStyle(Theme.steel)
+                            }
+                            Spacer()
+                            VStack(alignment: .trailing, spacing: 2) {
+                                Text("\(w.minutes) min").monospacedDigit()
+                                if let k = w.kcal { Text("\(num(k)) kcal").font(.caption).foregroundStyle(Theme.steel) }
+                            }
                         }
                     }
                 }
@@ -265,7 +273,7 @@ struct HealthSettings: View {
                     Button {
                         connecting = true
                         Task { await store.connectHealth(); connecting = false }
-                    } label: { Label("Forbind Apple Health", systemImage: "heart.fill") }
+                    } label: { Label { Text("Forbind Apple Health") } icon: { BadgeIcon(systemName: "heart.fill") } }
                         .disabled(connecting)
                 }
             } header: { Text("Apple Health") } footer: {

@@ -165,7 +165,7 @@ struct PhotoTile: View {
                     }
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous))
         .contentShape(Rectangle())
         .accessibilityElement()
         .accessibilityLabel(session.poses.contains(pose) ? "\(pose.title), \(photoDate(session.date))" : "\(pose.title): intet billede")
