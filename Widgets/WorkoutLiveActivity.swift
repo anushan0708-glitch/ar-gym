@@ -11,14 +11,18 @@ private let signal = Color(red: 1, green: 0xD2 / 255, blue: 0x3F / 255)
 private let steel = Color(red: 0x8B / 255, green: 0x93 / 255, blue: 0x8E / 255)
 
 /// Tid som m:ss. Dansk opsætning skriver tiden med punktum, så tallene får en opsætning med kolon.
-/// Når skærmen er dæmpet, kan systemet skrive tiden med ord, og så skal det være på dansk.
+/// Tiden skrives altid med kolon (1:59). Dansk sprog på et ur giver punktum, så uret bruger britisk format.
+/// Når skærmen er dæmpet, skriver systemet den forløbne tid med engelske ord ("< 1 minute"), så den skjules dér.
 private struct Clock: View {
     let range: ClosedRange<Date>
     let down: Bool
+    var hideWhenDimmed = false
     @Environment(\.isLuminanceReduced) private var dimmed
     var body: some View {
-        Text(timerInterval: range, countsDown: down).monospacedDigit()
-            .environment(\.locale, Locale(identifier: dimmed ? "da_DK" : "en_GB"))
+        if !(dimmed && hideWhenDimmed) {
+            Text(timerInterval: range, countsDown: down).monospacedDigit()
+                .environment(\.locale, Locale(identifier: "en_GB"))
+        }
     }
 }
 private let danish = Locale(identifier: "da_DK")
@@ -38,7 +42,7 @@ struct WorkoutLiveActivity: Widget {
                     Text(c.state.detail).font(.subheadline).foregroundStyle(steel).lineLimit(1)
                     HStack(spacing: 4) {
                         Text(c.attributes.workoutName)
-                        Clock(range: c.attributes.start...c.attributes.start.addingTimeInterval(12 * 3600), down: false)
+                        Clock(range: c.attributes.start...c.attributes.start.addingTimeInterval(12 * 3600), down: false, hideWhenDimmed: true)
                     }
                     .font(.caption).foregroundStyle(steel).lineLimit(1)
                 }
