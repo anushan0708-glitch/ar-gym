@@ -22,6 +22,12 @@ struct TodayView: View {
                     summary(eaten: eaten, goal: goal, entries: entries)
                         .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                 }
+                if isToday, let steps = shownSteps {
+                    Section {
+                        StepsBar(steps: steps, goal: store.data.profile.stepGoal ?? 10_000)
+                            .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+                    }
+                }
                 if isToday { trainingRow; photoRow; HealthToday() }
                 ForEach(MealSlot.allCases) { slot in
                     let mine = entries.filter { $0.slot == slot }
@@ -65,7 +71,7 @@ struct TodayView: View {
                     }
                 }
             }
-            .screen()
+            .screen().refreshable { await store.refreshHealth() }
             .navigationTitle(isToday ? "I dag" : dayHeading(day)).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
@@ -85,6 +91,11 @@ struct TodayView: View {
         }
     }
 
+    /// Dagens skridt fra Apple Health. Med -demo vises et prøvetal, fordi simulatoren ingen skridt har.
+    private var shownSteps: Double? {
+        if ProcessInfo.processInfo.arguments.contains("-demo") { return 6420 }
+        return store.data.profile.healthConnected == true ? store.health.steps : nil
+    }
     private func summary(eaten: Macros, goal: Double, entries: [FoodEntry]) -> some View {
         let left = goal - eaten.kcal
         let t = store.targets

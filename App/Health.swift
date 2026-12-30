@@ -174,7 +174,6 @@ struct HealthToday: View {
         let h = store.health
         if store.data.profile.healthConnected == true {
             let stats: [(String, String)?] = [
-                h.steps.map { (num($0), "skridt") },
                 h.activeKcal.map { (num($0), "aktive kcal") },
                 h.distanceKm.map { ("\(num($0, 1)) km", "distance") },
                 h.sleepHours.map { ("\(num($0, 1)) t", "søvn") },
@@ -265,6 +264,8 @@ struct HealthSettings: View {
                 if store.data.profile.healthConnected == true {
                     Toggle("Brug mine skridt til kaloriemålet", isOn: Binding(get: { store.data.profile.useSteps ?? true }, set: { store.data.profile.useSteps = $0 }))
                     if let s = store.data.profile.stepsPerDay { LabeledContent("Skridt om dagen i snit", value: num(s)) }
+                    Stepper("Skridtmål: \(num(store.data.profile.stepGoal ?? 10_000)) om dagen",
+                            value: Binding(get: { store.data.profile.stepGoal ?? 10_000 }, set: { store.data.profile.stepGoal = $0 }), in: 2000...30000, step: 500)
                     Button("Stop med at bruge Apple Health") {
                         store.data.profile.healthConnected = false
                         store.data.profile.stepsPerDay = nil

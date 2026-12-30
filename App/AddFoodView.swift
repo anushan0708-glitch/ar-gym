@@ -124,7 +124,7 @@ struct AddFoodView: View {
                             Button { withAnimation(.snappy) { kind = k.0; scroll.scrollTo(k.0, anchor: .leading) } } label: {
                                 Text(k.1).font(.subheadline.weight(.semibold)).foregroundStyle(kind == k.0 ? Theme.onSignal : Theme.ink)
                                     .padding(.horizontal, 14).frame(minHeight: 44)
-                                    .background(kind == k.0 ? Theme.signal : Theme.chip, in: Capsule())
+                                    .glass(kind == k.0 ? Theme.signal : nil, fallback: kind == k.0 ? Theme.signal : Theme.chip, in: Capsule())
                             }
                             .buttonStyle(.plain).accessibilityAddTraits(kind == k.0 ? .isSelected : [])
                         }

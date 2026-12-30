@@ -97,6 +97,8 @@ public struct Profile: Codable, Hashable, Sendable {
     public var healthConnected: Bool?
     public var stepsPerDay: Double?
     public var useSteps: Bool?
+    /// Dagens mål for skridt. nil = 10.000.
+    public var stepGoal: Double?
     /// Drikker han alkohol? nil eller false = nej, og så skjuler appen alkohol. Valgfri, så ældre gemte data stadig kan læses.
     public var drinksAlcohol: Bool?
     /// Skal madplanen læne sig mod mad med næring til håret? nil eller true = ja.

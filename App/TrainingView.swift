@@ -384,7 +384,7 @@ struct ActiveWorkoutView: View {
                     }
                     .lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Theme.onSignal)
                     .padding(.leading, 18).padding(.trailing, 10).padding(.vertical, 8)
-                    .background(Theme.signal, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)).padding(.horizontal, 14).padding(.bottom, 6)
+                    .glass(Theme.signal, fallback: Theme.signal, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)).padding(.horizontal, 14).padding(.bottom, 6)
                 }
             }
         }

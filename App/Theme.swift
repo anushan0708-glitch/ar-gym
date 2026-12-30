@@ -105,17 +105,16 @@ struct KeyboardBar: View {
                 Button("Næste felt", action: next)
                     .font(.headline).foregroundStyle(Theme.ink)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(Theme.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .glass(nil, fallback: Theme.chip, in: Capsule())
             }
             Button("Færdig") { hideKeyboard() }
                 .font(.headline).foregroundStyle(Theme.onSignal)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(Theme.signal, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .glass(Theme.signal, fallback: Theme.signal, in: Capsule())
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 16).padding(.vertical, 8)
-        .background(Theme.card)
-        .overlay(alignment: .top) { Rectangle().fill(Theme.rail).frame(height: 1) }
+        .background { if #unavailable(iOS 26) { Theme.card } }
     }
 }
 
@@ -153,9 +152,54 @@ struct BigButton: ButtonStyle {
     var color = Theme.signal
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.headline).foregroundStyle(Theme.onSignal)
+        let fill = color.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35)
+        configuration.label.font(.headline).foregroundStyle(Theme.onSignal.opacity(enabled ? 1 : 0.5))
             .frame(maxWidth: .infinity, minHeight: 52)
-            .background(color.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+            .glass(fill, fallback: fill, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+    }
+}
+
+extension View {
+    /// Glas til det, der svæver over indholdet: knapper og bjælker. På iOS 26 og nyere er det systemets glas,
+    /// på ældre iOS en ensfarvet flade. tint = nil giver klart glas.
+    @ViewBuilder func glass(_ tint: Color?, fallback: Color, in shape: some Shape) -> some View {
+        if #available(iOS 26, *) {
+            glassEffect(.regular.tint(tint).interactive(), in: shape)
+        } else {
+            background(fallback, in: shape)
+        }
+    }
+}
+
+/// Dagens skridt mod målet, i samme stil som kalorie-bjælken.
+struct StepsBar: View {
+    let steps: Double
+    let goal: Double
+    var body: some View {
+        let left = goal - steps
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(num(steps)).font(.wide(.title2)).monospacedDigit().contentTransition(.numericText())
+                Text("skridt").font(.headline)
+                Spacer()
+                Text(left > 0 ? "\(num(left)) tilbage" : "Målet er nået").font(.subheadline.weight(.semibold))
+                    .monospacedDigit().foregroundStyle(left > 0 ? Theme.steel : Theme.green)
+            }
+            .lineLimit(1).minimumScaleFactor(0.7)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.rail)
+                    Capsule().fill(left > 0 ? Theme.signal : Theme.green)
+                        .frame(width: steps > 0 ? max(16, geo.size.width * min(1, steps / max(goal, 1))) : 0)
+                        .animation(.snappy(duration: 0.35), value: steps)
+                }
+            }
+            .frame(height: 16)
+            Text("Mål \(num(goal)) skridt om dagen").font(.footnote).foregroundStyle(Theme.steel).monospacedDigit()
+        }
+        .card()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(num(steps)) af \(num(goal)) skridt")
     }
 }
 
