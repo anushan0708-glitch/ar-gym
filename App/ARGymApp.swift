@@ -9,7 +9,7 @@ import FormKit
             RootView()
                 .environment(store)
                 .environment(\.locale, da)
-                .tint(Theme.signal).preferredColorScheme(.dark)
+                .tint(Theme.accent)
                 .onChange(of: phase) { _, p in
                     if p == .active { store.today = .now; Task { await store.refreshHealth() } } else { store.saveNow() }
                 }

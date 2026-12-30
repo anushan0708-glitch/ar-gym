@@ -54,7 +54,7 @@ struct PlanView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Ingen madplan endnu").font(.wide(.title3))
                         Text("Appen vælger retter, der passer til dit kaloriemål og det, du kan lide, og laver indkøbslisten.")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.steel)
                         Button("Lav madplan for 7 dage") { store.makePlan() }.buttonStyle(BigButton())
                     }
                     .padding(.vertical, 6)
@@ -105,9 +105,9 @@ struct PlanView: View {
         return HStack(spacing: 12) {
             RoundedRectangle(cornerRadius: 3).fill(Theme.plate(m.slot)).frame(width: 6, height: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(m.slot.title).font(.caption).foregroundStyle(.secondary)
+                Text(m.slot.title).font(.caption).foregroundStyle(Theme.steel)
                 Text(r.name)
-                Text("\(num(mac.kcal)) kcal · \(num(mac.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                Text("\(num(mac.kcal)) kcal · \(num(mac.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel).monospacedDigit()
                 if batch > 1 { Text("Lav \(batch) portioner på én gang").font(.caption.weight(.semibold)).foregroundStyle(Theme.blue) }
             }
             if store.isLogged(m) { Spacer(); Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green).accessibilityLabel("Spist") }
@@ -142,7 +142,7 @@ struct RecipeView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(recipe.name).font(.wide(.title2)).foregroundStyle(Theme.ink)
                     Text("\(recipe.cuisine.title) · \(recipe.minutes) min" + (recipe.keepsDays > 0 ? " · holder \(recipe.keepsDays) \(recipe.keepsDays == 1 ? "dag" : "dage") på køl" : " · spises frisk"))
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Theme.steel)
                     HStack {
                         Stat(value: num(mac.kcal), label: "kcal")
                         Stat(value: "\(num(mac.protein)) g", label: "Protein")
@@ -196,7 +196,7 @@ struct RecipeView: View {
                             let s = planner.swapped(m, to: r), mm = r.macros(for: store.data.profile, scale: s.scale)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(r.name).foregroundStyle(Theme.ink)
-                                Text("\(r.cuisine.title) · \(num(mm.kcal)) kcal · \(num(mm.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(.secondary)
+                                Text("\(r.cuisine.title) · \(num(mm.kcal)) kcal · \(num(mm.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel)
                             }
                         }
                     }
@@ -242,7 +242,7 @@ struct ShoppingList: View {
                 Image(systemName: on.wrappedValue ? "checkmark.circle.fill" : "circle").foregroundStyle(on.wrappedValue ? Theme.green : Theme.steel)
                 Text(title).strikethrough(on.wrappedValue).foregroundStyle(on.wrappedValue ? Color.secondary : Theme.ink)
                 Spacer()
-                Text(detail).foregroundStyle(.secondary).monospacedDigit()
+                Text(detail).foregroundStyle(Theme.steel).monospacedDigit()
             }
         }
         .accessibilityAddTraits(on.wrappedValue ? .isSelected : [])
@@ -253,7 +253,7 @@ struct ShoppingList: View {
         let pantry = lines.filter { $0.ingredient.pantry }
         List {
             if lines.isEmpty {
-                Section { Text("Lav en madplan først. Så kommer indkøbslisten her.").foregroundStyle(.secondary) }
+                Section { Text("Lav en madplan først. Så kommer indkøbslisten her.").foregroundStyle(Theme.steel) }
             } else {
                 Section {
                     ShareLink(item: text(lines)) { Label("Del listen", systemImage: "square.and.arrow.up") }
@@ -300,14 +300,14 @@ struct RecipeBrowser: View {
                                 let m = r.macros(for: store.data.profile)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(r.name)
-                                    Text("\(num(m.kcal)) kcal · \(num(m.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                                    Text("\(num(m.kcal)) kcal · \(num(m.protein)) g protein · \(r.minutes) min").font(.caption).foregroundStyle(Theme.steel).monospacedDigit()
                                 }
                             }
                         }
                     }
                 }
             }
-            if all.isEmpty { Text("Ingen retter passer. Fjern et fravalg under Profil.").foregroundStyle(.secondary) }
+            if all.isEmpty { Text("Ingen retter passer. Fjern et fravalg under Profil.").foregroundStyle(Theme.steel) }
         }
         .screen().searchable(text: $query, prompt: "Søg ret")
     }

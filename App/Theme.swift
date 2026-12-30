@@ -29,25 +29,33 @@ func weekdayName(_ weekday: Int) -> String {
 }
 
 extension Color {
+    /// Én farve til lyst udseende og én til mørkt. Appen følger telefonens indstilling.
+    init(light: UInt32, dark: UInt32) {
+        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
+    }
     init(hex: UInt32) {
         self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
 }
 
-/// Mørk bund og ét stærkt signal: det gule fra et målebånd. De øvrige farver er dæmpede og bruges kun til at skelne.
+/// Rolig bund og ét stærkt signal: det gule fra et målebånd. De øvrige farver er dæmpede og bruges kun til at skelne.
+/// Hver farve har en lys og en mørk udgave.
 enum Theme {
-    static let bg = Color(hex: 0x0F1211)
-    static let card = Color(hex: 0x1A1E1C)
-    static let ink = Color(hex: 0xF3F1EA)
-    static let steel = Color(hex: 0x8B938E)
-    static let rail = Color(hex: 0x2B302D)
+    static let bg = Color(light: 0xF4F2EC, dark: 0x0F1211)
+    static let card = Color(light: 0xFFFFFF, dark: 0x1A1E1C)
+    static let ink = Color(light: 0x151918, dark: 0xF3F1EA)
+    static let steel = Color(light: 0x666D69, dark: 0x8B938E)
+    static let rail = Color(light: 0xE2DFD7, dark: 0x2B302D)
+    /// Gul flade: knapper og bjælker. Ens i lyst og mørkt.
     static let signal = Color(hex: 0xFFD23F)
     /// Tekst oven på signalfarven.
     static let onSignal = Color(hex: 0x0F1211)
-    static let red = Color(hex: 0xFF6B5E)
-    static let blue = Color(hex: 0x7DB7FF)
+    /// Gul til tekst, ikoner og links. Mørkere i lyst udseende, så den kan læses på hvid.
+    static let accent = Color(light: 0x8A5F00, dark: 0xFFD23F)
+    static let red = Color(light: 0xD4483B, dark: 0xFF6B5E)
+    static let blue = Color(light: 0x2F7BD0, dark: 0x7DB7FF)
     static let yellow = signal
-    static let green = Color(hex: 0x6FD39A)
+    static let green = Color(light: 0x2C9A60, dark: 0x6FD39A)
     static func plate(_ s: MealSlot) -> Color {
         switch s {
         case .breakfast: yellow
@@ -115,7 +123,7 @@ struct NumberField: View {
         LabeledContent(title) {
             HStack(spacing: 6) {
                 NumberInput(value: $value, decimals: decimals).frame(maxWidth: 110)
-                if !unit.isEmpty { Text(unit).foregroundStyle(.secondary) }
+                if !unit.isEmpty { Text(unit).foregroundStyle(Theme.steel) }
             }
         }
     }
@@ -147,7 +155,7 @@ struct MacroBar: View {
     let color: Color
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(Theme.steel)
             Text("\(num(value)) / \(num(goal)) g").font(.subheadline.weight(.semibold)).monospacedDigit()
             GeometryReader { g in
                 ZStack(alignment: .leading) {
@@ -168,7 +176,7 @@ struct Stat: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value).font(.wide(.title3)).monospacedDigit().foregroundStyle(Theme.ink)
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(Theme.steel)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

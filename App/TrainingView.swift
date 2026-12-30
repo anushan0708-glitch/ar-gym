@@ -36,7 +36,7 @@ struct TrainingView: View {
                                 HStack {
                                     Text(e.name)
                                     Spacer()
-                                    Text("\(i.sets) x \(i.low)-\(i.high)" + (e.kind == .seconds ? " sek" : e.isDistance ? " længder" : "")).foregroundStyle(.secondary).monospacedDigit()
+                                    Text("\(i.sets) x \(i.low)-\(i.high)" + (e.kind == .seconds ? " sek" : e.isDistance ? " længder" : "")).foregroundStyle(Theme.steel).monospacedDigit()
                                 }
                                 .font(.subheadline)
                             }
@@ -69,13 +69,13 @@ struct TrainingView: View {
                 } footer: { Text("Animerede tegninger af alle øvelser med et teknikråd.") }
                 Section("Historik") {
                     let done = store.data.workouts.sorted { $0.start > $1.start }
-                    if done.isEmpty { Text("Dine træninger kommer her.").foregroundStyle(.secondary) }
+                    if done.isEmpty { Text("Dine træninger kommer her.").foregroundStyle(Theme.steel) }
                     ForEach(done) { w in
                         NavigationLink { WorkoutDetail(workout: w) } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(w.name)
                                 Text("\(dayHeading(w.start)) · \(w.doneSets) sæt" + (w.end.map { " · \(Int($0.timeIntervalSince(w.start) / 60)) min" } ?? ""))
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .font(.caption).foregroundStyle(Theme.steel)
                             }
                         }
                     }
@@ -119,7 +119,7 @@ struct ExerciseGuide: View {
                                 FigureView(exerciseID: e.id).frame(width: 104)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(e.name).font(.headline).foregroundStyle(Theme.ink)
-                                    Text(e.cue).font(.footnote).foregroundStyle(.secondary)
+                                    Text(e.cue).font(.footnote).foregroundStyle(Theme.steel)
                                     VideoLink(exerciseID: e.id)
                                 }
                             }
@@ -182,7 +182,7 @@ struct ActiveWorkoutView: View {
                             HStack(alignment: .center, spacing: 14) {
                                 FigureView(exerciseID: e.id).frame(width: 96)
                                 VStack(alignment: .leading, spacing: 8) {
-                                    Text(e.cue).font(.footnote).foregroundStyle(.secondary)
+                                    Text(e.cue).font(.footnote).foregroundStyle(Theme.steel)
                                     VideoLink(exerciseID: e.id)
                                 }
                             }
@@ -232,7 +232,7 @@ struct ActiveWorkoutView: View {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 0) {
                         Text(workout.wrappedValue.name).font(.headline)
-                        Text(workout.wrappedValue.start, style: .timer).font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                        Text(workout.wrappedValue.start, style: .timer).font(.caption).monospacedDigit().foregroundStyle(Theme.steel)
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) { Button("Afslut") { ending = true }.fontWeight(.bold) }
@@ -285,7 +285,7 @@ struct ActiveWorkoutView: View {
                         Spacer()
                         Button("Spring over") { restEnd = nil }
                     }
-                    .foregroundStyle(.white).tint(.white)
+                    .foregroundStyle(Theme.ink).tint(Theme.ink)
                     .padding(.horizontal, 18).padding(.vertical, 12)
                     .background(Theme.rail, in: RoundedRectangle(cornerRadius: 14)).padding(.horizontal, 14).padding(.bottom, 6)
                 }
@@ -301,17 +301,17 @@ struct SetRow: View {
     let onDone: () -> Void
     var body: some View {
         HStack(spacing: 8) {
-            Text("\(number)").font(.wide(.subheadline)).foregroundStyle(.secondary).frame(width: 22, alignment: .leading)
+            Text("\(number)").font(.wide(.subheadline)).foregroundStyle(Theme.steel).frame(width: 22, alignment: .leading)
             if kind == .weight || kind == .body {
                 box(NumberInput(value: Binding(get: { set.weight == 0 ? nil : set.weight }, set: { set.weight = $0 ?? 0 }), decimals: 2), width: 72)
                     .accessibilityLabel("Vægt i kilo, sæt \(number)")
-                Text(kind == .body ? "kg ekstra" : "kg").font(.footnote).foregroundStyle(.secondary)
-                Text("x").foregroundStyle(.secondary)
+                Text(kind == .body ? "kg ekstra" : "kg").font(.footnote).foregroundStyle(Theme.steel)
+                Text("x").foregroundStyle(Theme.steel)
             }
             box(NumberInput(value: Binding(get: { set.reps == 0 ? nil : Double(set.reps) }, set: { set.reps = Int($0 ?? 0) }), decimals: 0), width: 54)
                 .accessibilityLabel("\(kind == .seconds ? "Sekunder" : kind == .minutes ? "Minutter" : "Gentagelser"), sæt \(number)")
-            if kind == .seconds { Text("sek").font(.footnote).foregroundStyle(.secondary) }
-            if kind == .minutes { Text("min").font(.footnote).foregroundStyle(.secondary) }
+            if kind == .seconds { Text("sek").font(.footnote).foregroundStyle(Theme.steel) }
+            if kind == .minutes { Text("min").font(.footnote).foregroundStyle(Theme.steel) }
             Spacer()
             Button {
                 set.done.toggle()

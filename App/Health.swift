@@ -185,7 +185,7 @@ struct HealthToday: View {
             Section {
                 if shown.isEmpty {
                     Text(h.loaded ? "Ingen data fra Apple Health i dag. Tjek, at AR Gym har adgang under Indstillinger → Sundhed → Dataadgang og enheder."
-                                  : "Læser Apple Health…").font(.footnote).foregroundStyle(.secondary)
+                                  : "Læser Apple Health…").font(.footnote).foregroundStyle(Theme.steel)
                 } else {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: 3), alignment: .leading, spacing: 14) {
                         ForEach(shown, id: \.1) { s in Stat(value: s.0, label: s.1) }
@@ -237,7 +237,7 @@ struct HealthProgress: View {
                     ForEach(h.workouts) { w in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(w.name)
-                            Text("\(dayHeading(w.start)) · \(w.minutes) min" + (w.kcal.map { " · \(num($0)) kcal" } ?? "")).font(.caption).foregroundStyle(.secondary)
+                            Text("\(dayHeading(w.start)) · \(w.minutes) min" + (w.kcal.map { " · \(num($0)) kcal" } ?? "")).font(.caption).foregroundStyle(Theme.steel)
                         }
                     }
                 }

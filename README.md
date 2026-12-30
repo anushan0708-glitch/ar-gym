@@ -19,6 +19,7 @@ The app itself is in Danish.
 - **Photo of your meal:** take a picture and get a rough estimate. This part needs your own Claude API key (see below).
 - **Progress:** weight, body fat and waist over time, and progress photos behind Face ID.
 - **Apple Health:** reads steps, activity and sleep if you allow it.
+- **Light and dark:** follows the phone's appearance setting.
 
 Everything is stored on the phone. There is no account and no server.
 

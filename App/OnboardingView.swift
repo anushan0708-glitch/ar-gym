@@ -56,7 +56,7 @@ struct OnboardingView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("AR Gym").font(.wide(.largeTitle, .black)).foregroundStyle(Theme.ink)
                         Text("Skriv dagens måling ind. Så regner appen dit kaloriemål ud og laver en madplan.")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.steel)
                     }
                     .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
                 }
@@ -117,7 +117,7 @@ struct ResultView: View {
                 .card()
                 TargetExplanation(t: t, profile: profile, measurement: measurement).card()
                 Text("Tallene er vejledende og ikke lægelig rådgivning. Tal med din læge først, hvis du har en sygdom, tager medicin eller har haft en spiseforstyrrelse.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Theme.steel)
                 Button("Kom i gang", action: start).buttonStyle(BigButton())
             }
             .padding(16)
@@ -144,14 +144,14 @@ struct TargetExplanation: View {
             Text(t.usesFatPercent
                  ? "Regnet ud fra din fedtfri masse på \(num(measurement.leanKg ?? 0, 1)) kg."
                  : "Regnet ud fra vægt, højde og alder. Tilføj fedtprocent for et mere præcist tal.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Theme.steel)
             if profile.useSteps ?? true, let s = profile.stepsPerDay {
-                Text("Din daglige aktivitet er regnet ud fra dit gennemsnit på \(num(s)) skridt om dagen i Apple Health.").font(.footnote).foregroundStyle(.secondary)
+                Text("Din daglige aktivitet er regnet ud fra dit gennemsnit på \(num(s)) skridt om dagen i Apple Health.").font(.footnote).foregroundStyle(Theme.steel)
             }
             if let note = t.safetyNote { Text(note).font(.footnote.weight(.semibold)).foregroundStyle(Theme.red) }
             if let w = profile.cheatWeekday, profile.cheatExtra > 0 {
                 Text("Cheat meal om \(weekdayName(w))en: \(num(Energy.dayKcal(t, profile, on: nextDate(weekday: w)))) kcal den dag og lidt mindre de andre dage. Ugen går op.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Theme.steel)
             }
         }
     }

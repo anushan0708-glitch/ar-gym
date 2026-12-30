@@ -206,7 +206,7 @@ struct PhotoFoodView: View {
         if image != nil, estimate == nil {
             Section {
                 if loading {
-                    HStack { ProgressView(); Text("Claude kigger på billedet …").foregroundStyle(.secondary) }
+                    HStack { ProgressView(); Text("Claude kigger på billedet …").foregroundStyle(Theme.steel) }
                 } else {
                     Button("Beregn et skøn") { run() }.buttonStyle(BigButton()).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 }
@@ -226,10 +226,10 @@ struct PhotoFoodView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(i.name)
-                                Text("ca. \(num(i.grams * portions)) g · \(num(i.protein * portions)) g protein").font(.caption).foregroundStyle(.secondary)
+                                Text("ca. \(num(i.grams * portions)) g · \(num(i.protein * portions)) g protein").font(.caption).foregroundStyle(Theme.steel)
                             }
                             Spacer()
-                            Text("\(num(i.kcal * portions)) kcal").monospacedDigit().foregroundStyle(.secondary)
+                            Text("\(num(i.kcal * portions)) kcal").monospacedDigit().foregroundStyle(Theme.steel)
                         }
                     }
                 } header: { Text(e.name) } footer: {

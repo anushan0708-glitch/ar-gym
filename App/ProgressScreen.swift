@@ -34,7 +34,7 @@ struct TrendChart: View {
     let color: Color
     var body: some View {
         if points.count < 2 {
-            Text(points.isEmpty ? "Ingen tal endnu." : "Grafen kommer, når der er to målinger.").foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 80)
+            Text(points.isEmpty ? "Ingen tal endnu." : "Grafen kommer, når der er to målinger.").foregroundStyle(Theme.steel).frame(maxWidth: .infinity, minHeight: 80)
         } else {
             let vs = points.map(\.value), lo = vs.min()!, hi = vs.max()!, pad = max(0.5, (hi - lo) * 0.25)
             Chart(points) { p in
@@ -85,11 +85,11 @@ struct ProgressScreen: View {
                 Section {
                     NavigationLink { PhotoLock { PhotosScreen() } } label: {
                         HStack {
-                            Image(systemName: "camera.fill").foregroundStyle(Theme.signal)
+                            Image(systemName: "camera.fill").foregroundStyle(Theme.accent)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Fremskridtsfotos")
                                 Text(PhotoStore.shared.latestDate.map { "Senest \(shortDate($0))" + (PhotoStore.shared.isDue ? ". Tid til nye billeder." : "") } ?? "Tag de første billeder")
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .font(.caption).foregroundStyle(Theme.steel)
                             }
                         }
                     }
@@ -128,7 +128,7 @@ struct ProgressScreen: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(dayHeading(m.date))
                             Text(["\(num(m.weight, 1)) kg", m.fatPercent.map { "\(num($0, 1)) % fedt" }, m.muscleKg.map { "\(num($0, 1)) kg muskler" }, m.waistCm.map { "\(num($0, 1)) cm liv" }]
-                                .compactMap { $0 }.joined(separator: " · ") + (m.fromHealth == true ? " · Apple Health" : "")).font(.caption).foregroundStyle(.secondary)
+                                .compactMap { $0 }.joined(separator: " · ") + (m.fromHealth == true ? " · Apple Health" : "")).font(.caption).foregroundStyle(Theme.steel)
                         }
                         .deleteDisabled(list.count < 2)
                     }

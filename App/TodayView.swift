@@ -30,12 +30,12 @@ struct TodayView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(e.name)
-                                    if !e.amount.isEmpty { Text(e.amount).font(.caption).foregroundStyle(.secondary) }
+                                    if !e.amount.isEmpty { Text(e.amount).font(.caption).foregroundStyle(Theme.steel) }
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text("\(num(e.macros.kcal)) kcal").monospacedDigit()
-                                    Text("\(num(e.macros.protein)) g protein").font(.caption).foregroundStyle(.secondary)
+                                    Text("\(num(e.macros.protein)) g protein").font(.caption).foregroundStyle(Theme.steel)
                                 }
                             }
                             .accessibilityElement(children: .combine)
@@ -47,12 +47,12 @@ struct TodayView: View {
                         if let m = store.planned(on: day, slot), !store.isLogged(m), let r = store.catalog.recipe(m.recipeID) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("Fra madplanen").font(.caption).foregroundStyle(.secondary)
+                                    Text("Fra madplanen").font(.caption).foregroundStyle(Theme.steel)
                                     Text(r.name)
-                                    Text("\(num(r.macros(for: store.data.profile, scale: m.scale).kcal)) kcal").font(.caption).foregroundStyle(.secondary)
+                                    Text("\(num(r.macros(for: store.data.profile, scale: m.scale).kcal)) kcal").font(.caption).foregroundStyle(Theme.steel)
                                 }
                                 Spacer()
-                                Button("Spist") { store.log(m) }.buttonStyle(.bordered).tint(Theme.signal)
+                                Button("Spist") { store.log(m) }.buttonStyle(.bordered).tint(Theme.accent)
                             }
                         }
                         Button { adding = slot } label: { Label("Tilføj mad", systemImage: "plus") }
@@ -101,7 +101,7 @@ struct TodayView: View {
             HStack {
                 Text("Spist \(num(eaten.kcal)) kcal"); Spacer(); Text("Dagens mål \(num(goal)) kcal")
             }
-            .font(.footnote).foregroundStyle(.secondary).monospacedDigit()
+            .font(.footnote).foregroundStyle(Theme.steel).monospacedDigit()
             if let t {
                 HStack(spacing: 14) {
                     MacroBar(title: "Protein", value: eaten.protein, goal: t.protein, color: Theme.blue)
@@ -117,7 +117,7 @@ struct TodayView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Genstande: \(num(units, 1)) i dag, \(num(week, 1)) i denne uge").font(.footnote.weight(.semibold))
                     if week > 10 || units > 4 {
-                        Text("Sundhedsstyrelsen anbefaler højst 10 om ugen og højst 4 på samme dag (12 g alkohol pr. genstand).").font(.footnote).foregroundStyle(.secondary)
+                        Text("Sundhedsstyrelsen anbefaler højst 10 om ugen og højst 4 på samme dag (12 g alkohol pr. genstand).").font(.footnote).foregroundStyle(Theme.steel)
                     }
                 }
             }
@@ -131,10 +131,10 @@ struct TodayView: View {
             Section {
                 Button { takingPhotos = true } label: {
                     HStack {
-                        Image(systemName: "camera.fill").foregroundStyle(Theme.signal)
+                        Image(systemName: "camera.fill").foregroundStyle(Theme.accent)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Tid til nye billeder").foregroundStyle(Theme.ink)
-                            Text("Forfra, fra siden og bagfra. Samme lys og sted som sidst.").font(.caption).foregroundStyle(.secondary)
+                            Text("Forfra, fra siden og bagfra. Samme lys og sted som sidst.").font(.caption).foregroundStyle(Theme.steel)
                         }
                     }
                 }
@@ -153,13 +153,13 @@ struct TodayView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         if store.data.activeWorkout != nil {
                             Text("Træning i gang").foregroundStyle(Theme.ink)
-                            Text("Fortsæt, hvor du slap").font(.caption).foregroundStyle(.secondary)
+                            Text("Fortsæt, hvor du slap").font(.caption).foregroundStyle(Theme.steel)
                         } else if let done {
                             Text("Trænet i dag: \(done.name)").foregroundStyle(Theme.ink)
-                            Text("\(done.doneSets) sæt").font(.caption).foregroundStyle(.secondary)
+                            Text("\(done.doneSets) sæt").font(.caption).foregroundStyle(Theme.steel)
                         } else {
                             Text("Næste træning: \(next?.name ?? "Vælg selv")").foregroundStyle(Theme.ink)
-                            Text("Tryk for at starte").font(.caption).foregroundStyle(.secondary)
+                            Text("Tryk for at starte").font(.caption).foregroundStyle(Theme.steel)
                         }
                     }
                     Spacer()

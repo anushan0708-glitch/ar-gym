@@ -44,7 +44,7 @@ struct PhotoCaptureFlow: View {
             Image(systemName: icon).font(.title3).frame(width: 30).foregroundStyle(Theme.ink)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).foregroundStyle(Theme.ink)
-                Text(text).font(.subheadline).foregroundStyle(.secondary)
+                Text(text).font(.subheadline).foregroundStyle(Theme.steel)
             }
         }
         .accessibilityElement(children: .combine)

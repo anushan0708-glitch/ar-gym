@@ -21,7 +21,7 @@ struct PhotoLock<Content: View>: View {
         VStack(spacing: 16) {
             Image(systemName: "lock.fill").font(.system(size: 44)).foregroundStyle(Theme.steel)
             Text("Dine billeder er låst").font(.headline).foregroundStyle(Theme.ink)
-            if let problem { Text(problem).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center) }
+            if let problem { Text(problem).font(.subheadline).foregroundStyle(Theme.steel).multilineTextAlignment(.center) }
             Button("Lås op") { Task { await unlock() } }.buttonStyle(BigButton())
             Button("Tilbage") { dismiss() }
         }

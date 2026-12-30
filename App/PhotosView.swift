@@ -17,7 +17,7 @@ struct PhotosScreen: View {
             LazyVStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(status).font(.headline).foregroundStyle(Theme.ink)
-                    Text(PhotoStore.guide).font(.subheadline).foregroundStyle(.secondary)
+                    Text(PhotoStore.guide).font(.subheadline).foregroundStyle(Theme.steel)
                     Button("Tag billeder") { capturing = true }.buttonStyle(BigButton())
                     Button("Hent et billede, du allerede har") { importing = true }.tint(Theme.ink).frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -25,7 +25,7 @@ struct PhotosScreen: View {
                 if store.sessions.count > 1 { PhotoCompare() }
                 ForEach(store.sessions) { card($0) }
                 Text("Billederne ligger kun i appen på denne telefon. De er ikke med i backup, så de forsvinder, hvis du sletter appen.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Theme.steel)
             }
             .padding(16)
         }
@@ -64,7 +64,7 @@ struct PhotosScreen: View {
                         } else {
                             PhotoTile(session: s, pose: pose, maxPixel: 500)
                         }
-                        Text(pose.title).font(.caption).foregroundStyle(.secondary)
+                        Text(pose.title).font(.caption).foregroundStyle(Theme.steel)
                     }
                 }
             }
@@ -160,7 +160,7 @@ struct PhotoTile: View {
                         if let image {
                             Image(uiImage: image).resizable().scaledToFill()
                         } else if !session.poses.contains(pose) {
-                            Text("Intet billede").font(.caption).foregroundStyle(.secondary)
+                            Text("Intet billede").font(.caption).foregroundStyle(Theme.steel)
                         }
                     }
             }

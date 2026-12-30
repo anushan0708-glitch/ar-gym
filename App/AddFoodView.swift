@@ -143,7 +143,7 @@ struct AddFoodView: View {
         if !raw.isEmpty { Section("Råvarer") { ForEach(raw) { i in row(i.name, Self.isRaw(i) ? "pr. 100 g rå vare" : "pr. 100 g", i.per100) { pick = grams(i) } } } }
         if mine.isEmpty && ready.isEmpty && recipes.isEmpty && raw.isEmpty {
             Section {
-                Text("Ingen resultater for \"\(query)\".").foregroundStyle(.secondary)
+                Text("Ingen resultater for \"\(query)\".").foregroundStyle(Theme.steel)
                 Button("Scan stregkode") { scanning = true }
                 Button("Opret egen fødevare") { creating = true }
                 Button("Skriv kun kalorier") { pick = .quick }
@@ -160,10 +160,10 @@ struct AddFoodView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).foregroundStyle(Theme.ink)
-                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                    Text(detail).font(.caption).foregroundStyle(Theme.steel)
                 }
                 Spacer()
-                Text("\(num(m.kcal)) kcal").monospacedDigit().foregroundStyle(.secondary)
+                Text("\(num(m.kcal)) kcal").monospacedDigit().foregroundStyle(Theme.steel)
             }
         }
     }
@@ -198,10 +198,10 @@ struct FastFoodList: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(f.name).foregroundStyle(Theme.ink)
-                    Text((store.catalog.sizes(of: f).count > 1 ? "\(store.catalog.sizes(of: f).count) størrelser" : f.portion) + " · \(num(f.macros.protein)) g protein").font(.caption).foregroundStyle(.secondary)
+                    Text((store.catalog.sizes(of: f).count > 1 ? "\(store.catalog.sizes(of: f).count) størrelser" : f.portion) + " · \(num(f.macros.protein)) g protein").font(.caption).foregroundStyle(Theme.steel)
                 }
                 Spacer()
-                Text("\(num(f.macros.kcal)) kcal").monospacedDigit().foregroundStyle(.secondary)
+                Text("\(num(f.macros.kcal)) kcal").monospacedDigit().foregroundStyle(Theme.steel)
             }
         }
     }
@@ -319,7 +319,7 @@ struct AmountSheet: View {
                             }
                         }
                         NumberField(title: "Mængde", value: $count, unit: pieces(count ?? 2, opts[min(unit, opts.count - 1)].name), decimals: 1)
-                        if let note = f.note { Text(note).font(.footnote).foregroundStyle(.secondary) }
+                        if let note = f.note { Text(note).font(.footnote).foregroundStyle(Theme.steel) }
                         if f.source != nil, !adding {
                             Button { adding = true } label: { Label("Tilføj skive, stk eller anden enhed", systemImage: "plus") }
                         }
@@ -348,7 +348,7 @@ struct AmountSheet: View {
                             Stat(value: "\(num(e.macros.carbs)) g", label: "Kulhydrat")
                             Stat(value: "\(num(e.macros.fat)) g", label: "Fedt")
                         }
-                        if e.units > 0 { Text(counted((e.units * 10).rounded() / 10, "genstand", "genstande")).font(.footnote).foregroundStyle(.secondary) }
+                        if e.units > 0 { Text(counted((e.units * 10).rounded() / 10, "genstand", "genstande")).font(.footnote).foregroundStyle(Theme.steel) }
                     }
                 }
                 Section {
@@ -428,12 +428,12 @@ struct BarcodeView: View {
             VStack(spacing: 16) {
                 if canScan && !loading && message == nil {
                     ScannerView { lookup($0) }.clipShape(RoundedRectangle(cornerRadius: 14)).frame(maxHeight: 340)
-                    Text("Hold stregkoden inden for billedet.").foregroundStyle(.secondary)
+                    Text("Hold stregkoden inden for billedet.").foregroundStyle(Theme.steel)
                 } else if loading {
                     ProgressView("Slår varen op").frame(maxHeight: 200)
                 } else {
                     if let message { Text(message).multilineTextAlignment(.center) }
-                    else { Text("Kameraet kan ikke bruges her. Skriv tallene under stregkoden.").foregroundStyle(.secondary).multilineTextAlignment(.center) }
+                    else { Text("Kameraet kan ikke bruges her. Skriv tallene under stregkoden.").foregroundStyle(Theme.steel).multilineTextAlignment(.center) }
                     TextField("Stregkode", text: $code).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
                     Button("Slå op") { lookup(code) }.buttonStyle(BigButton()).disabled(code.count < 8)
                     if message != nil {
