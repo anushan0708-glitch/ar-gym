@@ -15,7 +15,7 @@ public enum FoodLookup {
         let brand = (p["brands"] as? String)?.split(separator: ",").first.map(String.init) ?? ""
         let name = [brand, names.first ?? "Vare \(barcode)"].filter { !$0.isEmpty }.joined(separator: " ")
         let portion = (p["serving_quantity"] as? NSNumber)?.doubleValue ?? (p["serving_quantity"] as? String).flatMap(Double.init) ?? 100
-        return CustomFood(name: name, per100: Macros(kcal: kcal, protein: protein ?? 0, carbs: carbs ?? 0, fat: fat ?? 0),
+        return CustomFood(name: name, per100: Macros(kcal: kcal, protein: protein ?? 0, carbs: carbs ?? 0, fat: fat ?? 0, fiber: num("fiber_100g") ?? 0),
                           portionGrams: portion > 0 ? portion : 100, barcode: barcode,
                           alcoholPercent: (num("alcohol_100g") ?? num("alcohol")).flatMap { $0 > 0 && $0 < 100 ? $0 : nil })
     }

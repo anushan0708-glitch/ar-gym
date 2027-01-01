@@ -5,6 +5,8 @@ import VisionKit
 /// Noget, der logges i gram.
 struct GramFood {
     var name: String
+    /// Råvarens id i kataloget, hvis den kommer derfra.
+    var ingredientID: String? = nil
     var per100: Macros
     var grams: Double
     var piece: String? = nil
@@ -130,7 +132,7 @@ struct AddFoodView: View {
         return .grams(GramFood(name: f.name, per100: f.per100, grams: f.portionGrams, source: f, units: units, startInUnit: start))
     }
     private func grams(_ i: Ingredient) -> Pick {
-        .grams(GramFood(name: i.name, per100: i.per100, grams: i.pieceGrams ?? 100, piece: i.pieceName,
+        .grams(GramFood(name: i.name, ingredientID: i.id, per100: i.per100, grams: i.pieceGrams ?? 100, piece: i.pieceName,
                         note: Self.isRaw(i) ? "Vej varen rå. Tilberedt vejer den mindre, så tallet bliver for lavt, hvis du vejer bagefter." : nil,
                         units: store.catalog.units(for: i)))
     }
@@ -312,6 +314,14 @@ struct AmountSheet: View {
             return FoodEntry(date: date, slot: slot, name: name.trimmingCharacters(in: .whitespaces).isEmpty ? "Hurtig tilføjelse" : name, macros: Macros(kcal: k, protein: protein ?? 0))
         }
     }
+    private var info: NutrientInfo? {
+        switch pick {
+        case .ready(let f): f.chain == nil ? store.catalog.nutrients(name: f.name) : nil
+        case .grams(let f): store.catalog.nutrients(id: f.ingredientID, name: f.name)
+        case .again(let e): store.catalog.nutrients(name: e.name)
+        case .recipe, .quick: nil
+        }
+    }
     private var per100: Macros? { if case .grams(let f) = pick { f.per100 } else { nil } }
     private func checked(_ e: FoodEntry) -> Checked { Checked(name: e.name, amount: e.amount, macros: e.macros, per100: per100) }
     /// Hvor meget af dagens rest varen bruger.
@@ -334,6 +344,13 @@ struct AmountSheet: View {
             Text(a).monospacedDigit()
             Text(b).monospacedDigit()
         }
+    }
+    private func infoLine(_ label: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.caption).foregroundStyle(Theme.steel)
+            Text(text).font(.subheadline)
+        }
+        .accessibilityElement(children: .combine)
     }
     private var title: String {
         switch pick {
@@ -403,6 +420,7 @@ struct AmountSheet: View {
                             Stat(value: "\(num(e.macros.carbs)) g", label: "Kulhydrat")
                             Stat(value: "\(num(e.macros.fat)) g", label: "Fedt")
                         }
+                        Text("Fibre: \(num(e.macros.fiber, 1)) g").font(.footnote).foregroundStyle(Theme.steel)
                         if e.units > 0 { Text(counted((e.units * 10).rounded() / 10, "genstand", "genstande")).font(.footnote).foregroundStyle(Theme.steel) }
                         if check {
                             let c = checked(e)
@@ -423,11 +441,18 @@ struct AmountSheet: View {
                                 compareRow("Mængde", a.amount.isEmpty ? "1 stk" : a.amount, b.amount.isEmpty ? "1 stk" : b.amount)
                                 compareRow("Kalorier", num(a.macros.kcal), num(b.macros.kcal))
                                 compareRow("Protein", "\(num(a.macros.protein, 1)) g", "\(num(b.macros.protein, 1)) g")
+                                compareRow("Fibre", "\(num(a.macros.fiber, 1)) g", "\(num(b.macros.fiber, 1)) g")
                                 compareRow("Protein pr. 100 kcal", "\(num(a.proteinPer100Kcal, 1)) g", "\(num(b.proteinPer100Kcal, 1)) g")
                                 if let x = a.per100, let y = b.per100 { compareRow("Kalorier pr. 100 g", num(x.kcal), num(y.kcal)) }
                             }
                             Text(verdict(a, b)).font(.footnote.weight(.semibold))
                         } header: { Text("Sammenligning") }
+                    }
+                }
+                if let info {
+                    Section("Om varen") {
+                        infoLine("Vitaminer og mineraler", info.contains)
+                        infoLine("Godt for", info.goodFor)
                     }
                 }
                 Section {

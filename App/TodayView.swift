@@ -12,6 +12,9 @@ struct TodayView: View {
     /// Mellemmåltidet står efter morgenmaden, så det er nemt at finde midt på dagen.
     static let slotOrder: [MealSlot] = [.breakfast, .snack, .lunch, .dinner]
 
+    /// Dagens mål for fibre i gram.
+    static let fiberGoal = 30.0
+
     private var isToday: Bool { sameDay(day, store.today) }
     private func move(_ by: Int) { day = Calendar.current.date(byAdding: .day, value: by, to: day) ?? day }
 
@@ -133,6 +136,7 @@ struct TodayView: View {
                     HStack(spacing: 14) { macroBars(eaten, t) }
                     VStack(spacing: 12) { macroBars(eaten, t) }
                 }
+                MacroBar(title: "Fibre", value: eaten.fiber, goal: Self.fiberGoal, color: Theme.ink)
             }
             if store.isCheatDay(day) {
                 Label("Cheat meal i dag. Kalorierne er sat af i ugens budget.", systemImage: "star.fill")

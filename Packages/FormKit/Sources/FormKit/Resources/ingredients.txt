@@ -1,142 +1,142 @@
-// id|navn|afdeling|kcal|protein|kulhydrat|fedt|allergener|gruppe|gram pr. stk|stk-navn|basisvare. Pr. 100 g rå vare, omtrentlige tal.
-kyllingebryst|Kyllingebryst|Kød|110|23|0|1.8||chicken|||
-kyllingelaar|Kyllingelår uden ben og skind|Kød|135|19|0|6.5||chicken|||
-hk_kylling|Hakket kylling 7 %|Kød|138|19|0|7||chicken|||
-hk_okse|Hakket oksekød 7 %|Kød|146|21|0|7||beef|||
-oksestrimler|Oksestrimler, magre|Kød|125|22|0|4||beef|||
-hk_svin|Hakket grisekød 7 %|Kød|143|20|0|7||pork|||
-moerbrad|Svinemørbrad|Kød|112|22|0|2.7||pork|||
-skinke|Kogt skinke, mager|Kød|105|19|1|2.8||pork|||
-bacon|Bacon, magert|Kød|190|18|0.5|13||pork|||
-lam|Lammekød, magert|Kød|143|21|0|6.5||lamb|||
-kalkun|Kalkunpålæg|Kød|104|20|1.5|2||chicken|||
-laks|Laksefilet|Fisk|200|20|0|13|fisk|fish|||
-torsk|Torskefilet|Fisk|78|17.8|0|0.7|fisk|fish|||
-roedspaette|Rødspættefilet|Fisk|83|17.5|0|1.4|fisk|fish|||
-tun|Tun i vand, drænet|Fisk|108|25|0|0.8|fisk|fish|120|dåse|
-makrel|Makrel i tomat|Fisk|205|12.5|5|15|fisk|fish|125|dåse|
-roeget_laks|Røget laks|Fisk|185|22|0.5|10.5|fisk|fish|||
-rejer|Rejer, pillede|Fisk|82|18.5|0|0.9|skaldyr|shellfish|||
-aeg|Æg|Mejeri og æg|140|12.5|0.7|9.8|æg|egg|55|stk|
-skyr|Skyr naturel|Mejeri og æg|62|11|4|0.2|mælk||||
-graesk|Græsk yoghurt 2 %|Mejeri og æg|73|9|4|2.2|mælk||||
-hytteost|Hytteost|Mejeri og æg|80|12.5|2.5|2|mælk||||
-minimaelk|Minimælk|Mejeri og æg|37|3.5|4.8|0.4|mælk||||
-skummetmaelk|Skummetmælk|Mejeri og æg|34|3.5|4.8|0.1|mælk||||
-ost|Skiveost 20+|Mejeri og æg|245|31|0.5|13|mælk||||
-cheddar|Cheddar|Mejeri og æg|410|25|0.5|34.5|mælk||||
-parmesan|Parmesan|Mejeri og æg|400|35|1|28.5|mælk||||
-feta|Salatost, let|Mejeri og æg|170|16|2|11|mælk||||
-paneer|Paneer|Mejeri og æg|300|19|3|24|mælk||||
-floede|Madlavningsfløde 8 %|Mejeri og æg|105|3.3|5|8|mælk||||
-smoer|Smør|Mejeri og æg|740|0.6|0.6|82|mælk||||x
-rugbroed|Rugbrød|Brød|215|6.5|38|2.5|gluten||50|skive|
-surdejsbolle|Surdejsbolle|Brød|245|9|48|1.5|gluten||80|stk|
-kernebolle_hjemme|FW - Koldhævede sesamboller|Brød|240|7.3|41.7|4.2|gluten,mælk,sesam||125|stk|
-fuldkornsbroed|Fuldkornsbrød|Brød|245|10|41|3|gluten,sesam||40|skive|
-burgerbolle|Fuldkorns-burgerbolle|Brød|265|9.5|44|5|gluten,sesam||60|stk|
-pita|Fuldkorns-pitabrød|Brød|250|9.5|47|1.8|gluten||70|stk|
-wrap|Fuldkorns-tortilla|Brød|300|8.5|48|7|gluten||60|stk|
-havregryn|Havregryn|Kolonial|370|13|58|7|gluten||||
-ris|Basmatiris, tør|Kolonial|355|8.5|78|0.8|||||
-roede_ris|Røde ris, tør|Kolonial|355|8|74|2.5|||||
-quinoa|Quinoa, tør|Kolonial|365|14|60|6|||||
-pasta|Fuldkornspasta, tør|Kolonial|345|13.5|64|2.5|gluten||||
-semulje|Semulje|Kolonial|350|11.5|71|1.2|gluten||||
-idiyappam_mel|Ristet rismel|Kolonial|360|6.5|80|1|||||
-atta|Atta, fuldkornshvedemel|Kolonial|340|12|63|2|gluten||||
-rasp|Rasp|Kolonial|360|12|70|3|gluten||||
-roede_linser|Røde linser, tør|Kolonial|345|24|55|1.5|||||
-moong|Moong dal, tør|Kolonial|348|24|56|1.2|||||
-urad|Urad dal, tør|Kolonial|340|25|53|1.6|||||
-kikaerter|Kikærter på dåse, drænet|Kolonial|125|7.5|17|2.3|||240|dåse|
-kidney|Kidneybønner på dåse, drænet|Kolonial|105|8|14.5|0.6|||240|dåse|
-hvide_boenner|Bønner i tomat|Kolonial|80|4.8|12.5|0.4|||||
-hk_tomat|Hakkede tomater|Kolonial|24|1.2|4|0.2|||400|dåse|
-tomatpure|Tomatpuré|Kolonial|90|4.5|15|0.4|||||x
-kokosmaelk|Kokosmælk, let|Kolonial|70|0.8|2|6.5|||400|dåse|
-revet_kokos|Revet kokos, tørret|Kolonial|660|6.5|7|64|||||
-peanutbutter|Peanutbutter|Kolonial|610|26|14|49|jordnødder|nuts|||
-mandler|Mandler|Kolonial|605|21|8|52|nødder|nuts|||
-cashew|Cashewnødder|Kolonial|575|18|27|44|nødder|nuts|||
-valnoedder|Valnødder|Kolonial|680|15|7|65|nødder|nuts|||
-graeskarkerner|Græskarkerner|Kolonial|575|30|5|49|||||
-chiafroe|Chiafrø|Kolonial|420|18|4|31|||||
-proteinpulver|Proteinpulver, whey|Kolonial|385|77|7|5.5|mælk,soja||30|måleske|
-honning|Honning|Kolonial|325|0.4|81|0|||||x
+// id|navn|afdeling|kcal|protein|kulhydrat|fedt|allergener|gruppe|gram pr. stk|stk-navn|basisvare|fibre. Pr. 100 g rå vare, omtrentlige tal.
+kyllingebryst|Kyllingebryst|Kød|110|23|0|1.8||chicken||||0
+kyllingelaar|Kyllingelår uden ben og skind|Kød|135|19|0|6.5||chicken||||0
+hk_kylling|Hakket kylling 7 %|Kød|138|19|0|7||chicken||||0
+hk_okse|Hakket oksekød 7 %|Kød|146|21|0|7||beef||||0
+oksestrimler|Oksestrimler, magre|Kød|125|22|0|4||beef||||0
+hk_svin|Hakket grisekød 7 %|Kød|143|20|0|7||pork||||0
+moerbrad|Svinemørbrad|Kød|112|22|0|2.7||pork||||0
+skinke|Kogt skinke, mager|Kød|105|19|1|2.8||pork||||0
+bacon|Bacon, magert|Kød|190|18|0.5|13||pork||||0
+lam|Lammekød, magert|Kød|143|21|0|6.5||lamb||||0
+kalkun|Kalkunpålæg|Kød|104|20|1.5|2||chicken||||0
+laks|Laksefilet|Fisk|200|20|0|13|fisk|fish||||0
+torsk|Torskefilet|Fisk|78|17.8|0|0.7|fisk|fish||||0
+roedspaette|Rødspættefilet|Fisk|83|17.5|0|1.4|fisk|fish||||0
+tun|Tun i vand, drænet|Fisk|108|25|0|0.8|fisk|fish|120|dåse||0
+makrel|Makrel i tomat|Fisk|205|12.5|5|15|fisk|fish|125|dåse||0.5
+roeget_laks|Røget laks|Fisk|185|22|0.5|10.5|fisk|fish||||0
+rejer|Rejer, pillede|Fisk|82|18.5|0|0.9|skaldyr|shellfish||||0
+aeg|Æg|Mejeri og æg|140|12.5|0.7|9.8|æg|egg|55|stk||0
+skyr|Skyr naturel|Mejeri og æg|62|11|4|0.2|mælk|||||0
+graesk|Græsk yoghurt 2 %|Mejeri og æg|73|9|4|2.2|mælk|||||0
+hytteost|Hytteost|Mejeri og æg|80|12.5|2.5|2|mælk|||||0
+minimaelk|Minimælk|Mejeri og æg|37|3.5|4.8|0.4|mælk|||||0
+skummetmaelk|Skummetmælk|Mejeri og æg|34|3.5|4.8|0.1|mælk|||||0
+ost|Skiveost 20+|Mejeri og æg|245|31|0.5|13|mælk|||||0
+cheddar|Cheddar|Mejeri og æg|410|25|0.5|34.5|mælk|||||0
+parmesan|Parmesan|Mejeri og æg|400|35|1|28.5|mælk|||||0
+feta|Salatost, let|Mejeri og æg|170|16|2|11|mælk|||||0
+paneer|Paneer|Mejeri og æg|300|19|3|24|mælk|||||0
+floede|Madlavningsfløde 8 %|Mejeri og æg|105|3.3|5|8|mælk|||||0
+smoer|Smør|Mejeri og æg|740|0.6|0.6|82|mælk||||x|0
+rugbroed|Rugbrød|Brød|215|6.5|38|2.5|gluten||50|skive||8.5
+surdejsbolle|Surdejsbolle|Brød|245|9|48|1.5|gluten||80|stk||3
+kernebolle_hjemme|FW - Koldhævede sesamboller|Brød|240|7.3|41.7|4.2|gluten,mælk,sesam||125|stk||3
+fuldkornsbroed|Fuldkornsbrød|Brød|245|10|41|3|gluten,sesam||40|skive||7
+burgerbolle|Fuldkorns-burgerbolle|Brød|265|9.5|44|5|gluten,sesam||60|stk||6
+pita|Fuldkorns-pitabrød|Brød|250|9.5|47|1.8|gluten||70|stk||6
+wrap|Fuldkorns-tortilla|Brød|300|8.5|48|7|gluten||60|stk||6
+havregryn|Havregryn|Kolonial|370|13|58|7|gluten|||||10
+ris|Basmatiris, tør|Kolonial|355|8.5|78|0.8||||||1.3
+roede_ris|Røde ris, tør|Kolonial|355|8|74|2.5||||||4
+quinoa|Quinoa, tør|Kolonial|365|14|60|6||||||7
+pasta|Fuldkornspasta, tør|Kolonial|345|13.5|64|2.5|gluten|||||9
+semulje|Semulje|Kolonial|350|11.5|71|1.2|gluten|||||3.5
+idiyappam_mel|Ristet rismel|Kolonial|360|6.5|80|1||||||2
+atta|Atta, fuldkornshvedemel|Kolonial|340|12|63|2|gluten|||||11
+rasp|Rasp|Kolonial|360|12|70|3|gluten|||||4
+roede_linser|Røde linser, tør|Kolonial|345|24|55|1.5||||||11
+moong|Moong dal, tør|Kolonial|348|24|56|1.2||||||10
+urad|Urad dal, tør|Kolonial|340|25|53|1.6||||||11
+kikaerter|Kikærter på dåse, drænet|Kolonial|125|7.5|17|2.3|||240|dåse||6
+kidney|Kidneybønner på dåse, drænet|Kolonial|105|8|14.5|0.6|||240|dåse||6.5
+hvide_boenner|Bønner i tomat|Kolonial|80|4.8|12.5|0.4||||||5
+hk_tomat|Hakkede tomater|Kolonial|24|1.2|4|0.2|||400|dåse||1.2
+tomatpure|Tomatpuré|Kolonial|90|4.5|15|0.4|||||x|4
+kokosmaelk|Kokosmælk, let|Kolonial|70|0.8|2|6.5|||400|dåse||0
+revet_kokos|Revet kokos, tørret|Kolonial|660|6.5|7|64||||||16
+peanutbutter|Peanutbutter|Kolonial|610|26|14|49|jordnødder|nuts||||7
+mandler|Mandler|Kolonial|605|21|8|52|nødder|nuts||||12
+cashew|Cashewnødder|Kolonial|575|18|27|44|nødder|nuts||||4
+valnoedder|Valnødder|Kolonial|680|15|7|65|nødder|nuts||||6.5
+graeskarkerner|Græskarkerner|Kolonial|575|30|5|49||||||6.5
+chiafroe|Chiafrø|Kolonial|420|18|4|31||||||34
+proteinpulver|Proteinpulver, whey|Kolonial|385|77|7|5.5|mælk,soja||30|måleske||0
+honning|Honning|Kolonial|325|0.4|81|0|||||x|0
 // Skøn: tal for almindelig mørk chokolade omkring 70 %, ikke fra pakken. Ret dem, når pakken er scannet.
-moerk_paalaeg|Mørk pålægschokolade 73 %|Kolonial|580|8|36|43|mælk,soja||5|skive|
-bouillon|Hønsebouillon, terning|Kolonial|250|12|22|12|selleri||10|terning|x
-roedbede|Syltede rødbeder|Kolonial|60|1|13|0.1|||||
-agurkesalat|Syltede agurker|Kolonial|40|0.8|8.5|0.1|sennep||||
-remoulade|Remoulade, let|Kolonial|220|1|16|17|æg,sennep||||
-sennep|Sennep|Kolonial|125|6|9|7|sennep||||x
-sojasauce|Sojasauce|Kolonial|65|9|6|0.1|soja,gluten||||x
-worcester|Worcestersauce|Kolonial|95|1|22|0|fisk,gluten||||x
-olie|Rapsolie|Kolonial|890|0|0|99|||||x
-olivenolie|Olivenolie|Kolonial|890|0|0|99|||||x
-kartofler|Kartofler|Grønt|80|2|17|0.1|||||
-soed_kartoffel|Søde kartofler|Grønt|87|1.6|18|0.1|||||
-loeg|Løg|Grønt|38|1.2|7.5|0.1|||100|stk|
-hvidloeg|Hvidløg|Grønt|130|6|26|0.4|||4|fed|x
-ingefaer|Ingefær|Grønt|70|1.8|14|0.8|||||
-chili|Grøn chili|Grønt|35|2|6|0.3|||8|stk|
-tomat|Tomater|Grønt|20|0.8|3.5|0.2|||80|stk|
-agurk|Agurk|Grønt|13|0.7|2|0.1|||350|stk|
-peberfrugt|Peberfrugt|Grønt|30|1|5.5|0.3|||160|stk|
-gulerod|Gulerødder|Grønt|38|0.7|7.5|0.2|||80|stk|
-broccoli|Broccoli|Grønt|34|3.5|3|0.4|||||
-blomkaal|Blomkål|Grønt|25|2|3|0.3|||||
-hvidkaal|Hvidkål|Grønt|29|1.2|5|0.2|||||
-groenkaal|Grønkål|Grønt|42|3.8|4|0.8|||||
-spinat|Spinat|Grønt|24|2.8|1.2|0.5|||||
-salat|Salat|Grønt|16|1.3|1.6|0.2|||||
-champignon|Champignon|Grønt|24|3|2|0.3|||||
-aubergine|Aubergine|Grønt|24|1|3.5|0.2|||300|stk|
-squash|Squash|Grønt|18|1.5|2|0.3|||250|stk|
-okra|Okra|Grønt|33|2|4.5|0.3|||||
-groenne_boenner|Grønne bønner|Grønt|32|1.9|4.5|0.2|||||
-porre|Porre|Grønt|33|1.8|5|0.3|||150|stk|
-asparges|Asparges|Grønt|22|2.4|2|0.2|||||
-persille|Persille|Grønt|40|3.5|4|0.6|||||
-koriander|Frisk koriander|Grønt|25|2.2|1.5|0.5|||||
-karryblade|Karryblade|Grønt|100|6|16|1|||||
-aerter|Ærter, frosne|Frost|78|5.5|10|0.6|||||
-edamame|Edamamebønner, frosne|Frost|125|11.5|6|5.5|soja||||
-blaabaer|Blåbær, friske eller frosne|Frost|50|0.7|10|0.5|||||
-banan|Banan|Frugt|90|1.1|20.5|0.2|||110|stk|
-aeble|Æble|Frugt|53|0.3|12|0.2|||140|stk|
-mango|Mango|Frugt|62|0.7|13.5|0.3|||200|stk|
-baer|Jordbær|Frugt|35|0.7|6.5|0.3|||||
-hindbaer|Hindbær|Frugt|45|1.2|5|0.6|||||
-brombaer|Brombær|Frugt|47|1.4|6|0.6|||||
-appelsin|Appelsin|Frugt|47|0.9|9.5|0.2|||150|stk|
-clementin|Clementin|Frugt|47|0.8|10|0.2|||70|stk|
-paere|Pære|Frugt|55|0.3|12.5|0.1|||160|stk|
-vindruer|Vindruer|Frugt|70|0.6|16|0.2|||||
-kiwi|Kiwi|Frugt|58|1|11|0.6|||75|stk|
-ananas|Ananas|Frugt|52|0.5|12|0.2|||||
-vandmelon|Vandmelon|Frugt|34|0.6|7.5|0.2|||||
-honningmelon|Honningmelon|Frugt|36|0.8|8|0.1|||||
-fersken|Fersken|Frugt|42|0.9|9|0.1|||130|stk|
-nektarin|Nektarin|Frugt|45|1|9.5|0.2|||130|stk|
-blomme|Blomme|Frugt|45|0.7|10|0.2|||60|stk|
-kirsebaer|Kirsebær|Frugt|60|1|13.5|0.3|||||
-granataeble|Granatæble, kerner|Frugt|80|1.2|16|1.2|||||
-grapefrugt|Grapefrugt|Frugt|38|0.7|8|0.1|||250|stk|
-abrikos|Abrikos|Frugt|45|1|9|0.2|||40|stk|
-papaya|Papaya|Frugt|40|0.5|9|0.2|||||
-avocado|Avocado|Frugt|170|1.9|2|16.5|||140|stk|
-citron|Citron|Frugt|35|0.9|5|0.4|||100|stk|
-lime|Lime|Frugt|32|0.7|5|0.2|||60|stk|
-tamarind|Tamarindpasta|Krydderier|240|2.5|56|0.5|||||x
-karrypulver|Jaffna-karrypulver|Krydderier|350|13|40|13|sennep||||x
-gurkemeje|Gurkemeje|Krydderier|330|9|56|4|||||x
-spidskommen|Spidskommen|Krydderier|400|18|35|21|||||x
-sennepsfroe|Sorte sennepsfrø|Krydderier|500|26|17|36|sennep||||x
-chilipulver|Chilipulver|Krydderier|310|13|25|14|||||x
-paprika|Paprika|Krydderier|310|14|24|13|||||x
-timian|Timian, tørret|Krydderier|280|9|32|7|||||x
-kanel|Kanel|Krydderier|260|4|40|1.2|||||x
-kardemomme|Kardemomme|Krydderier|320|11|45|7|||||x
-sort_peber|Sort peber|Krydderier|280|10|40|3.3|||||x
+moerk_paalaeg|Mørk pålægschokolade 73 %|Kolonial|580|8|36|43|mælk,soja||5|skive||10
+bouillon|Hønsebouillon, terning|Kolonial|250|12|22|12|selleri||10|terning|x|0
+roedbede|Syltede rødbeder|Kolonial|60|1|13|0.1||||||2
+agurkesalat|Syltede agurker|Kolonial|40|0.8|8.5|0.1|sennep|||||1
+remoulade|Remoulade, let|Kolonial|220|1|16|17|æg,sennep|||||0.5
+sennep|Sennep|Kolonial|125|6|9|7|sennep||||x|4
+sojasauce|Sojasauce|Kolonial|65|9|6|0.1|soja,gluten||||x|0
+worcester|Worcestersauce|Kolonial|95|1|22|0|fisk,gluten||||x|0
+olie|Rapsolie|Kolonial|890|0|0|99|||||x|0
+olivenolie|Olivenolie|Kolonial|890|0|0|99|||||x|0
+kartofler|Kartofler|Grønt|80|2|17|0.1||||||1.5
+soed_kartoffel|Søde kartofler|Grønt|87|1.6|18|0.1||||||3
+loeg|Løg|Grønt|38|1.2|7.5|0.1|||100|stk||1.9
+hvidloeg|Hvidløg|Grønt|130|6|26|0.4|||4|fed|x|2.5
+ingefaer|Ingefær|Grønt|70|1.8|14|0.8||||||2
+chili|Grøn chili|Grønt|35|2|6|0.3|||8|stk||1.5
+tomat|Tomater|Grønt|20|0.8|3.5|0.2|||80|stk||1.3
+agurk|Agurk|Grønt|13|0.7|2|0.1|||350|stk||0.7
+peberfrugt|Peberfrugt|Grønt|30|1|5.5|0.3|||160|stk||2
+gulerod|Gulerødder|Grønt|38|0.7|7.5|0.2|||80|stk||2.8
+broccoli|Broccoli|Grønt|34|3.5|3|0.4||||||3
+blomkaal|Blomkål|Grønt|25|2|3|0.3||||||2.2
+hvidkaal|Hvidkål|Grønt|29|1.2|5|0.2||||||2.5
+groenkaal|Grønkål|Grønt|42|3.8|4|0.8||||||4
+spinat|Spinat|Grønt|24|2.8|1.2|0.5||||||2.2
+salat|Salat|Grønt|16|1.3|1.6|0.2||||||1.3
+champignon|Champignon|Grønt|24|3|2|0.3||||||1.2
+aubergine|Aubergine|Grønt|24|1|3.5|0.2|||300|stk||3
+squash|Squash|Grønt|18|1.5|2|0.3|||250|stk||1.1
+okra|Okra|Grønt|33|2|4.5|0.3||||||3.2
+groenne_boenner|Grønne bønner|Grønt|32|1.9|4.5|0.2||||||3.2
+porre|Porre|Grønt|33|1.8|5|0.3|||150|stk||2
+asparges|Asparges|Grønt|22|2.4|2|0.2||||||2
+persille|Persille|Grønt|40|3.5|4|0.6||||||3.5
+koriander|Frisk koriander|Grønt|25|2.2|1.5|0.5||||||2.8
+karryblade|Karryblade|Grønt|100|6|16|1||||||6
+aerter|Ærter, frosne|Frost|78|5.5|10|0.6||||||5.5
+edamame|Edamamebønner, frosne|Frost|125|11.5|6|5.5|soja|||||5
+blaabaer|Blåbær, friske eller frosne|Frost|50|0.7|10|0.5||||||2.5
+banan|Banan|Frugt|90|1.1|20.5|0.2|||110|stk||2
+aeble|Æble|Frugt|53|0.3|12|0.2|||140|stk||2.2
+mango|Mango|Frugt|62|0.7|13.5|0.3|||200|stk||1.7
+baer|Jordbær|Frugt|35|0.7|6.5|0.3||||||2
+hindbaer|Hindbær|Frugt|45|1.2|5|0.6||||||6
+brombaer|Brombær|Frugt|47|1.4|6|0.6||||||5
+appelsin|Appelsin|Frugt|47|0.9|9.5|0.2|||150|stk||2.2
+clementin|Clementin|Frugt|47|0.8|10|0.2|||70|stk||1.7
+paere|Pære|Frugt|55|0.3|12.5|0.1|||160|stk||3
+vindruer|Vindruer|Frugt|70|0.6|16|0.2||||||1
+kiwi|Kiwi|Frugt|58|1|11|0.6|||75|stk||3
+ananas|Ananas|Frugt|52|0.5|12|0.2||||||1.4
+vandmelon|Vandmelon|Frugt|34|0.6|7.5|0.2||||||0.4
+honningmelon|Honningmelon|Frugt|36|0.8|8|0.1||||||0.8
+fersken|Fersken|Frugt|42|0.9|9|0.1|||130|stk||1.6
+nektarin|Nektarin|Frugt|45|1|9.5|0.2|||130|stk||1.7
+blomme|Blomme|Frugt|45|0.7|10|0.2|||60|stk||1.6
+kirsebaer|Kirsebær|Frugt|60|1|13.5|0.3||||||1.8
+granataeble|Granatæble, kerner|Frugt|80|1.2|16|1.2||||||4
+grapefrugt|Grapefrugt|Frugt|38|0.7|8|0.1|||250|stk||1.4
+abrikos|Abrikos|Frugt|45|1|9|0.2|||40|stk||2
+papaya|Papaya|Frugt|40|0.5|9|0.2||||||1.7
+avocado|Avocado|Frugt|170|1.9|2|16.5|||140|stk||6
+citron|Citron|Frugt|35|0.9|5|0.4|||100|stk||2.8
+lime|Lime|Frugt|32|0.7|5|0.2|||60|stk||2.8
+tamarind|Tamarindpasta|Krydderier|240|2.5|56|0.5|||||x|5
+karrypulver|Jaffna-karrypulver|Krydderier|350|13|40|13|sennep||||x|30
+gurkemeje|Gurkemeje|Krydderier|330|9|56|4|||||x|22
+spidskommen|Spidskommen|Krydderier|400|18|35|21|||||x|10.5
+sennepsfroe|Sorte sennepsfrø|Krydderier|500|26|17|36|sennep||||x|12
+chilipulver|Chilipulver|Krydderier|310|13|25|14|||||x|35
+paprika|Paprika|Krydderier|310|14|24|13|||||x|35
+timian|Timian, tørret|Krydderier|280|9|32|7|||||x|37
+kanel|Kanel|Krydderier|260|4|40|1.2|||||x|53
+kardemomme|Kardemomme|Krydderier|320|11|45|7|||||x|28
+sort_peber|Sort peber|Krydderier|280|10|40|3.3|||||x|25

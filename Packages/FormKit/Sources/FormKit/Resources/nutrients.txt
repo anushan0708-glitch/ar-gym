@@ -1,0 +1,64 @@
+// råvare-id|vitaminer og mineraler|godt for. Korte fakta om, hvad stofferne gør i kroppen.
+kartofler|C-vitamin, B6-vitamin, kalium|Kalium er med til at holde muskler og nerver i gang. Kulhydraterne giver energi til træning.
+soed_kartoffel|A-vitamin (betakaroten), C-vitamin, kalium, mangan|A-vitamin bidrager til at vedligeholde syn og hud. Kulhydrater og fibre giver energi og mætter.
+loeg|C-vitamin, B6-vitamin, folat|B6-vitamin hjælper kroppen med at omsætte protein. Løg har også fibre, som tarmens bakterier lever af.
+hvidloeg|B6-vitamin, C-vitamin, mangan|B6-vitamin hjælper kroppen med at omsætte protein. Du spiser som regel så lidt, at det mest giver smag.
+ingefaer|Kalium, magnesium, mangan|Magnesium bidrager til, at musklerne fungerer normalt. Du spiser som regel så lidt, at det mest giver smag.
+chili|C-vitamin, A-vitamin (betakaroten), B6-vitamin|C-vitamin bidrager til immunforsvaret. Det stærke stof hedder capsaicin og giver varmen i munden.
+tomat|C-vitamin, A-vitamin (betakaroten), kalium, K-vitamin|C-vitamin bidrager til immunforsvaret. Tomater har få kalorier og meget vand, så de fylder godt på tallerkenen.
+agurk|K-vitamin, kalium|Agurk er næsten kun vand og giver væske og fylde for få kalorier. K-vitamin bidrager til, at blodet kan størkne.
+peberfrugt|C-vitamin, A-vitamin (betakaroten), B6-vitamin, folat|C-vitamin bidrager til immunforsvaret og til at danne kollagen til hud og led. Det hjælper også kroppen med at optage jern fra planter.
+gulerod|A-vitamin (betakaroten), K-vitamin, kalium|A-vitamin bidrager til at vedligeholde syn og hud. Fibrene mætter.
+broccoli|C-vitamin, K-vitamin, folat, kalium|C-vitamin bidrager til immunforsvaret, og K-vitamin til at vedligeholde knoglerne. Fibrene mætter.
+blomkaal|C-vitamin, K-vitamin, folat|C-vitamin bidrager til immunforsvaret. Folat bidrager til at danne blod.
+hvidkaal|C-vitamin, K-vitamin, folat|C-vitamin bidrager til immunforsvaret, og K-vitamin til at vedligeholde knoglerne. Fibrene mætter for få kalorier.
+groenkaal|K-vitamin, C-vitamin, A-vitamin (betakaroten), calcium, mangan|K-vitamin og calcium bidrager til at vedligeholde knoglerne. C-vitamin bidrager til immunforsvaret.
+spinat|K-vitamin, A-vitamin (betakaroten), folat, magnesium, jern|Folat bidrager til at danne blod, og magnesium til at musklerne fungerer normalt. Jernet optages bedre sammen med C-vitamin.
+salat|K-vitamin, A-vitamin (betakaroten), folat|K-vitamin bidrager til, at blodet kan størkne. Salat fylder på tallerkenen for få kalorier.
+champignon|B2-vitamin, niacin, selen, kobber|B2-vitamin og niacin hjælper kroppen med at få energi ud af maden. Selen bidrager til at beskytte cellerne.
+aubergine|Kalium, mangan, folat|Fibrene mætter for få kalorier. Aubergine suger meget olie, så mål olien af, når du steger.
+squash|C-vitamin, kalium, B6-vitamin|C-vitamin bidrager til immunforsvaret. Squash har meget vand og få kalorier.
+okra|C-vitamin, K-vitamin, folat, magnesium|Magnesium bidrager til, at musklerne fungerer normalt. Okra har bløde fibre, som mætter.
+groenne_boenner|K-vitamin, C-vitamin, folat, mangan|K-vitamin bidrager til at vedligeholde knoglerne. Fibrene mætter.
+porre|K-vitamin, folat, C-vitamin, mangan|K-vitamin bidrager til, at blodet kan størkne. Porre har også fibre, som tarmens bakterier lever af.
+asparges|K-vitamin, folat, C-vitamin|Folat bidrager til at danne blod og til at mindske træthed. Asparges har få kalorier.
+persille|K-vitamin, C-vitamin, A-vitamin (betakaroten), folat, jern|K-vitamin bidrager til, at blodet kan størkne. C-vitamin hjælper kroppen med at optage jern fra planter.
+koriander|K-vitamin, A-vitamin (betakaroten), C-vitamin|K-vitamin bidrager til, at blodet kan størkne. Du spiser som regel så lidt, at det mest giver smag.
+karryblade|A-vitamin (betakaroten), calcium, jern|Calcium bidrager til at vedligeholde knogler og tænder. Du spiser som regel så lidt, at det mest giver smag.
+blaabaer|C-vitamin, K-vitamin, mangan|C-vitamin bidrager til immunforsvaret, og mangan til at beskytte cellerne. Fibrene mætter.
+banan|B6-vitamin, kalium, C-vitamin, magnesium|Kalium bidrager til, at musklerne fungerer normalt. Kulhydraterne giver hurtig energi før eller efter træning.
+aeble|C-vitamin, kalium|Fibrene, især i skrællen, mætter. C-vitamin bidrager til immunforsvaret.
+mango|C-vitamin, A-vitamin (betakaroten), folat|C-vitamin bidrager til immunforsvaret, og A-vitamin til at vedligeholde syn og hud.
+baer|C-vitamin, folat, mangan|C-vitamin bidrager til immunforsvaret og til at danne kollagen til hud og led. Jordbær fylder meget for få kalorier.
+hindbaer|C-vitamin, mangan, K-vitamin|De mange fibre mætter og holder maven i gang. C-vitamin bidrager til immunforsvaret.
+brombaer|C-vitamin, K-vitamin, mangan|De mange fibre mætter og holder maven i gang. K-vitamin bidrager til at vedligeholde knoglerne.
+appelsin|C-vitamin, folat, kalium|C-vitamin bidrager til immunforsvaret og hjælper kroppen med at optage jern fra planter. Hele frugten mætter mere end juice.
+clementin|C-vitamin, folat|C-vitamin bidrager til immunforsvaret og til at mindske træthed.
+paere|C-vitamin, K-vitamin, kobber|Fibrene, især i skrællen, mætter og holder maven i gang. Kobber bidrager til immunforsvaret.
+vindruer|K-vitamin, kalium, kobber|Kulhydraterne giver hurtig energi. K-vitamin bidrager til, at blodet kan størkne.
+kiwi|C-vitamin, K-vitamin, E-vitamin, folat|C-vitamin bidrager til immunforsvaret. Fibrene holder maven i gang.
+ananas|C-vitamin, mangan, B6-vitamin|C-vitamin bidrager til immunforsvaret. Mangan bidrager til at vedligeholde knoglerne.
+vandmelon|C-vitamin, A-vitamin (betakaroten), kalium|Vandmelon er mest vand og giver væske for få kalorier. C-vitamin bidrager til immunforsvaret.
+honningmelon|C-vitamin, kalium, folat|C-vitamin bidrager til immunforsvaret. Melon har meget vand og giver væske.
+fersken|C-vitamin, A-vitamin (betakaroten), niacin, kalium|C-vitamin bidrager til immunforsvaret. Niacin hjælper kroppen med at få energi ud af maden.
+nektarin|C-vitamin, A-vitamin (betakaroten), niacin, kalium|C-vitamin bidrager til immunforsvaret. Niacin hjælper kroppen med at få energi ud af maden.
+blomme|C-vitamin, K-vitamin, kalium|K-vitamin bidrager til at vedligeholde knoglerne. Fibrene holder maven i gang.
+kirsebaer|C-vitamin, kalium, kobber|C-vitamin bidrager til immunforsvaret. Kalium bidrager til, at musklerne fungerer normalt.
+granataeble|K-vitamin, C-vitamin, folat, kobber|C-vitamin bidrager til immunforsvaret, og folat til at danne blod. Kernerne har mange fibre.
+grapefrugt|C-vitamin, A-vitamin (betakaroten), kalium|C-vitamin bidrager til immunforsvaret. Grapefrugt kan påvirke virkningen af nogle slags medicin, så spørg lægen, hvis du tager medicin.
+abrikos|A-vitamin (betakaroten), C-vitamin, kalium|A-vitamin bidrager til at vedligeholde syn og hud. Fibrene mætter.
+papaya|C-vitamin, A-vitamin (betakaroten), folat|C-vitamin bidrager til immunforsvaret, og A-vitamin til at vedligeholde syn og hud.
+avocado|E-vitamin, K-vitamin, folat, B6-vitamin, kalium|Det meste af fedtet er umættet, og det hjælper kroppen med at optage vitaminer fra grøntsager. Fedt og fibre mætter.
+citron|C-vitamin|C-vitamin bidrager til immunforsvaret og hjælper kroppen med at optage jern fra planter.
+lime|C-vitamin|C-vitamin bidrager til immunforsvaret og hjælper kroppen med at optage jern fra planter.
+skyr|Calcium, B12-vitamin, B2-vitamin, fosfor, jod|Proteinet bidrager til at bygge og vedligeholde muskler og mætter. Calcium bidrager til at vedligeholde knogler og tænder.
+hytteost|B12-vitamin, fosfor, selen, B2-vitamin, calcium|Proteinet bidrager til at bygge og vedligeholde muskler og mætter. B12-vitamin bidrager til at danne røde blodlegemer.
+aeg|D-vitamin, B12-vitamin, A-vitamin, selen, biotin, jod|Proteinet bidrager til at bygge og vedligeholde muskler. Selen og biotin bidrager til at vedligeholde håret.
+rugbroed|B1-vitamin, magnesium, jern, zink, mangan|Fibrene mætter længe og holder maven i gang. Magnesium bidrager til, at musklerne fungerer normalt.
+havregryn|B1-vitamin, magnesium, jern, zink, mangan|Fibrene mætter længe, og kulhydraterne giver energi. Magnesium bidrager til, at musklerne fungerer normalt.
+laks|D-vitamin, B12-vitamin, B6-vitamin, selen, jod|Laks har omega-3, som bidrager til, at hjertet fungerer normalt. D-vitamin bidrager til at vedligeholde muskler og knogler.
+kyllingebryst|Niacin, B6-vitamin, fosfor, selen|Proteinet bidrager til at bygge og vedligeholde muskler. B6-vitamin hjælper kroppen med at omsætte protein.
+roede_linser|Folat, jern, B1-vitamin, magnesium, zink|Protein og fibre mætter. Jern bidrager til at føre ilt rundt i kroppen og optages bedre sammen med C-vitamin.
+kikaerter|Folat, mangan, jern, magnesium|Fibre og protein mætter og holder maven i gang. Folat bidrager til at danne blod.
+mandler|E-vitamin, magnesium, B2-vitamin, calcium, mangan|E-vitamin bidrager til at beskytte cellerne, og magnesium til at musklerne fungerer normalt. Mandler har mange kalorier, så en lille håndfuld er nok.
+ris|Mangan, selen, små mængder B-vitaminer|Kulhydraterne giver energi til træning. Hvide ris har få fibre, så spis grøntsager eller linser til.

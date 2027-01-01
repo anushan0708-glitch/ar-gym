@@ -23,6 +23,32 @@ func day(_ s: String) -> Date { let f = DateFormatter(); f.calendar = cal; f.tim
             #expect(abs(calc - f.macros.kcal) <= max(18, f.macros.kcal * 0.12), "\(f.id): \(calc) mod \(f.macros.kcal)")
         }
     }
+    @Test func fiber() throws {
+        #expect(c.ingredient("havregryn").per100.fiber == 10 && c.ingredient("laks").per100.fiber == 0)
+        #expect(c.foods.first { $0.id == "f_hindbaer" }?.macros.fiber == 3)
+        for i in c.ingredients { #expect((0...60).contains(i.per100.fiber), "\(i.id)") }
+        let sum = c.ingredient("havregryn").per100 * 0.5 + c.ingredient("blaabaer").per100
+        #expect(sum.fiber == 7.5)
+        #expect(c.recipe("skyr_baer")!.macros(for: Profile(), c).fiber > 5)
+        // Linjer uden den nye kolonne kan stadig læses, men andre fejl fanges.
+        #expect(try Catalog.fields("a|b", 3, optional: 1) == ["a", "b", ""])
+        #expect(throws: CatalogError.self) { try Catalog.fields("a", 3, optional: 1) }
+    }
+    @Test func oldMacrosWithoutFiberDecode() throws {
+        let old = try JSONDecoder().decode(Macros.self, from: Data(#"{"kcal":100,"protein":10,"carbs":5,"fat":2}"#.utf8))
+        #expect(old == Macros(kcal: 100, protein: 10, carbs: 5, fat: 2) && old.fiber == 0)
+        let new = Macros(kcal: 100, fiber: 4.2)
+        #expect(try JSONDecoder().decode(Macros.self, from: JSONEncoder().encode(new)) == new)
+    }
+    @Test func nutrientInfo() {
+        let berries = c.nutrients["blaabaer"]
+        #expect(berries != nil && c.nutrients(id: "blaabaer", name: "noget andet") == berries)
+        #expect(c.nutrients(name: "Blåbær") == berries && c.nutrients(name: "BLÅBÆR, frosne") == berries)
+        #expect(c.nutrients(name: "Fersken eller nektarin") == c.nutrients["fersken"])
+        #expect(c.nutrients(name: "Kogt æg") == c.nutrients["aeg"])
+        #expect(c.nutrients(name: "Pizza, hel") == nil)
+        for i in c.ingredients where ["Frugt", "Grønt"].contains(i.aisle) { #expect(c.nutrients[i.id] != nil, "\(i.id)") }
+    }
     @Test func allergensAndGroupsAreKnown() {
         for i in c.ingredients { #expect(i.allergens.isSubset(of: Set(Catalog.allergenNames)), "\(i.id)") }
     }

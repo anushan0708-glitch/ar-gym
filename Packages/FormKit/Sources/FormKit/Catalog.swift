@@ -29,6 +29,11 @@ public struct FoodUnit: Hashable, Sendable {
     public init(name: String, grams: Double) { self.name = name; self.grams = grams }
 }
 
+/// Hvad en råvare indeholder, og hvad stofferne gør i kroppen.
+public struct NutrientInfo: Hashable, Sendable {
+    public let contains, goodFor: String
+}
+
 public struct RecipeItem: Hashable, Sendable {
     public let ingredientID: String
     public let grams: Double
@@ -102,6 +107,9 @@ public struct Catalog: Sendable {
     public let units: [String: [FoodUnit]]
     /// Instruktionsvideo pr. øvelses-id.
     public let videos: [String: URL]
+    /// Vitaminer og mineraler pr. råvare-id.
+    public let nutrients: [String: NutrientInfo]
+    private let nutrientNames: [String: NutrientInfo]
     private let ingredientIndex: [String: Ingredient]
     private let recipeIndex: [String: Recipe]
 
@@ -133,8 +141,10 @@ public struct Catalog: Sendable {
         return try String(contentsOf: url, encoding: .utf8).split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty && !$0.hasPrefix("//") }
     }
-    static func fields(_ line: String, _ count: Int) throws -> [String] {
-        let f = line.split(separator: "|", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+    /// `optional` er antallet af felter til sidst på linjen, der må mangle. De læses som tomme.
+    static func fields(_ line: String, _ count: Int, optional: Int = 0) throws -> [String] {
+        var f = line.split(separator: "|", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+        while f.count < count, f.count >= count - optional { f.append("") }
         guard f.count == count else { throw CatalogError(description: "Forkert antal felter: \(line)") }
         return f
     }
@@ -144,11 +154,11 @@ public struct Catalog: Sendable {
     }
 
     init() throws {
-        // id|navn|afdeling|kcal|protein|kulhydrat|fedt|allergener|gruppe|gram pr. stk|stk-navn|basisvare
+        // id|navn|afdeling|kcal|protein|kulhydrat|fedt|allergener|gruppe|gram pr. stk|stk-navn|basisvare|fibre
         ingredients = try Self.lines("ingredients").map { l in
-            let f = try Self.fields(l, 12)
+            let f = try Self.fields(l, 13, optional: 1)
             return Ingredient(id: f[0], name: f[1], aisle: f[2],
-                per100: Macros(kcal: try Self.number(f[3], l), protein: try Self.number(f[4], l), carbs: try Self.number(f[5], l), fat: try Self.number(f[6], l)),
+                per100: Macros(kcal: try Self.number(f[3], l), protein: try Self.number(f[4], l), carbs: try Self.number(f[5], l), fat: try Self.number(f[6], l), fiber: f[12].isEmpty ? 0 : try Self.number(f[12], l)),
                 allergens: Set(f[7].split(separator: ",").map(String.init)), group: f[8],
                 pieceGrams: Double(f[9]), pieceName: f[10].isEmpty ? nil : f[10], pantry: f[11] == "x")
         }
@@ -195,11 +205,11 @@ public struct Catalog: Sendable {
         recipes = out
         recipeIndex = try Dictionary(out.map { ($0.id, $0) }) { a, _ in throw CatalogError(description: "Dublet: \(a.id)") }
 
-        // id|navn|portion|kcal|protein|kulhydrat|fedt|genstande|type
+        // id|navn|portion|kcal|protein|kulhydrat|fedt|genstande|type|fibre
         var ready = try Self.lines("foods").map { l in
-            let f = try Self.fields(l, 9)
+            let f = try Self.fields(l, 10, optional: 1)
             return ReadyFood(id: f[0], name: f[1], portion: f[2],
-                macros: Macros(kcal: try Self.number(f[3], l), protein: try Self.number(f[4], l), carbs: try Self.number(f[5], l), fat: try Self.number(f[6], l)),
+                macros: Macros(kcal: try Self.number(f[3], l), protein: try Self.number(f[4], l), carbs: try Self.number(f[5], l), fat: try Self.number(f[6], l), fiber: f[9].isEmpty ? 0 : try Self.number(f[9], l)),
                 units: try Self.number(f[7], l), kind: f[8])
         }
         // kæde|navn|portion|kcal|protein|kulhydrat|fedt
@@ -213,6 +223,20 @@ public struct Catalog: Sendable {
         }
         foods = ready
         chains = order
+        // id|vitaminer og mineraler|godt for
+        var info: [String: NutrientInfo] = [:]
+        for l in try Self.lines("nutrients") {
+            let f = try Self.fields(l, 3)
+            guard ingredientIndex[f[0]] != nil, info[f[0]] == nil, !f[1].isEmpty, !f[2].isEmpty else { throw CatalogError(description: "Om varen: \(l)") }
+            info[f[0]] = NutrientInfo(contains: f[1], goodFor: f[2])
+        }
+        nutrients = info
+        // Råvarernes navne først. Færdig mad med samme id, fx kogt æg, peger på samme tekst.
+        var named: [String: NutrientInfo] = [:]
+        for (id, name) in ingredients.map({ ($0.id, $0.name) }) + ready.map({ ($0.id, $0.name) }) {
+            if let n = info[id], named[Self.shortName(name)] == nil { named[Self.shortName(name)] = n }
+        }
+        nutrientNames = named
         // id|navn|muskel|type|teknik
         let ex = try Self.lines("exercises").map { l -> Exercise in
             let f = try Self.fields(l, 5)
@@ -240,6 +264,19 @@ public struct Catalog: Sendable {
                 return TemplateItem(exerciseID: p[0], sets: s, low: lo, high: hi, cautious: careful, warmup: warm)
             })
         }
+    }
+
+    /// Navnet før et komma eller "eller", med små bogstaver: "Blåbær, friske eller frosne" bliver til "blåbær".
+    static func shortName(_ name: String) -> String {
+        let first = name.lowercased().split(separator: ",").first.map(String.init) ?? ""
+        return (first.components(separatedBy: " eller ").first ?? first).trimmingCharacters(in: .whitespaces)
+    }
+    /// Info om en vare: først på råvare-id, ellers på navnet.
+    public func nutrients(id: String? = nil, name: String) -> NutrientInfo? {
+        if let hit = id.flatMap({ nutrients[$0] }) ?? nutrientNames[Self.shortName(name)] { return hit }
+        // Scannede varer og tilberedte udgaver: "Rema Blåbær" og "Stegt laks" finder varen på det sidste ord.
+        let last = Self.shortName(name).split(whereSeparator: { !$0.isLetter }).last.map(String.init) ?? ""
+        return last.count >= 3 ? nutrientNames[last] : nil
     }
 
     /// Samme vare i andre størrelser, fx lille, mellem og stor.
