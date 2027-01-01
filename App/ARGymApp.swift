@@ -39,6 +39,9 @@ struct RootView: View {
                 }
             }
         }
+        .sheet(item: Binding(get: { ReplyInbox.shared.estimate }, set: { ReplyInbox.shared.estimate = $0 })) { e in
+            EstimateReview(estimate: e, day: store.today)
+        }
         .alert("Besked", isPresented: Binding(get: { store.notice != nil }, set: { if !$0 { store.notice = nil } })) {
             Button("OK") { store.notice = nil }
         } message: { Text(store.notice ?? "") }

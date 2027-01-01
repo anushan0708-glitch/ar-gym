@@ -139,7 +139,10 @@ struct AddFoodView: View {
     @ViewBuilder private var browse: some View {
         Section {
             Button { scanning = true } label: { Label { Text("Scan stregkode") } icon: { BadgeIcon(systemName: "barcode.viewfinder") } }
-            if !check { Button { photographing = true } label: { Label { Text("Billede af maden") } icon: { BadgeIcon(systemName: "camera.fill") } } }
+            if !check {
+                Button { photographing = true } label: { Label { Text("Billede af maden") } icon: { BadgeIcon(systemName: "camera.fill") } }
+                NavigationLink { ClaudeAppView(slot: slot, day: day) { dismiss() } } label: { Label { Text("Billede via Claude-appen") } icon: { BadgeIcon(systemName: "bubble.left.and.text.bubble.right") } }
+            }
             if !store.catalog.chains.isEmpty {
                 NavigationLink { FastFoodList { f in pick = .ready(f) } } label: { Label { Text("Fastfoodkæder") } icon: { BadgeIcon(systemName: "takeoutbag.and.cup.and.straw") } }
             }
