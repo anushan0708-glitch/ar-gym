@@ -407,4 +407,14 @@ func day(_ s: String) -> Date { let f = DateFormatter(); f.calendar = cal; f.tim
         #expect(f.name == "Arla Skyr" && f.per100.protein == 11 && f.per100.carbs == 4 && f.portionGrams == 150)
         #expect(throws: FoodLookup.Failure.self) { try FoodLookup.parse(Data(#"{"status":0}"#.utf8), barcode: "1") }
     }
+
+    @Test func vegetarianRecipesHaveNoMeatFishOrEgg() {
+        let c = Catalog.shared, p = Profile()
+        let veg = c.recipes.filter { $0.isVegetarian(for: p, c) }
+        #expect(!veg.isEmpty)
+        #expect(c.recipe("skyr_baer")?.isVegetarian(for: p, c) == true)
+        #expect(c.recipe("laks_ovn")?.isVegetarian(for: p, c) == false)
+        #expect(c.recipe("rugbroed_aeg_hytteost")?.isVegetarian(for: p, c) == false)
+        for slot in MealSlot.allCases { #expect(veg.contains { $0.slots.contains(slot) }) }
+    }
 }

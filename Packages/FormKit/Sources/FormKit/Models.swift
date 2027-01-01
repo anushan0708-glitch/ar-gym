@@ -279,6 +279,8 @@ public struct AppData: Codable, Sendable {
     public var mealPrep = true
     public var checkedItems: Set<String> = []
     public var shoppingExtras: [ShoppingExtra] = []
+    /// Dage uden kød, fisk og æg. Valgfri, så ældre gemte data stadig kan læses.
+    public var vegDays: [Date]?
     public init() {}
     public var latest: Measurement? { measurements.max { $0.date < $1.date } }
     /// Seneste måling til beregninger. Mangler fedtprocenten, bruges den senest kendte.

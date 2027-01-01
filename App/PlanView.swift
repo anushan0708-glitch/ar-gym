@@ -67,6 +67,7 @@ struct PlanView: View {
                             NavigationLink { RecipeView(recipe: r, mealID: m.id) } label: { row(m, r, in: days) }
                         }
                     }
+                    Toggle("Vegetardag", isOn: Binding(get: { store.isVegDay(d.day) }, set: { store.setVegDay(d.day, $0) }))
                 } header: {
                     HStack {
                         Text(sameDay(d.day, store.today) ? "I dag" : dayHeading(d.day))
@@ -74,6 +75,10 @@ struct PlanView: View {
                         Text("\(num(d.meals.reduce(0) { $0 + (store.catalog.recipe($1.recipeID)?.macros(for: store.data.profile, scale: $1.scale).kcal ?? 0) })) kcal").monospacedDigit()
                     }
                 } footer: {
+                    if store.isVegDay(d.day) {
+                        let meat = d.meals.contains { store.catalog.recipe($0.recipeID)?.isVegetarian(for: store.data.profile) == false }
+                        Text(meat ? "Vegetardag. En ret har stadig kød, fisk eller æg, fordi du allerede har spist den, eller fordi der ikke var en ret uden." : "Vegetardag: uden kød, fisk og æg.")
+                    }
                     if store.isCheatDay(d.day) { Text("Cheat meal denne dag: \(num(store.goal(on: d.day) - (store.targets?.kcal ?? 0))) kcal er holdt fri.") }
                 }
             }
@@ -191,7 +196,7 @@ struct RecipeView: View {
         .sheet(isPresented: $swapping) {
             if let m = meal, let planner = store.planner {
                 NavigationStack {
-                    List(planner.alternatives(to: m)) { r in
+                    List(planner.alternatives(to: m).filter { !store.isVegDay(m.day) || $0.isVegetarian(for: store.data.profile) }) { r in
                         Button {
                             if let i = store.data.plan.firstIndex(where: { $0.id == m.id }) { store.data.plan[i] = planner.swapped(m, to: r) }
                             swapping = false

@@ -78,6 +78,27 @@ import FormKit
             .filter { m in !kept.contains { sameDay($0.day, m.day) && $0.slot == m.slot } }
         data.plan = kept + new
         data.checkedItems = []
+        for d in data.vegDays ?? [] where d >= start { applyVeg(d) }
+    }
+    func isVegDay(_ day: Date) -> Bool { (data.vegDays ?? []).contains { sameDay($0, day) } }
+    /// Slår en vegetardag til eller fra. Til: dagens retter med kød, fisk eller æg skiftes ud.
+    func setVegDay(_ day: Date, _ on: Bool) {
+        var days = (data.vegDays ?? []).filter { !sameDay($0, day) && $0 >= Calendar.current.date(byAdding: .day, value: -1, to: .now)! }
+        if on { days.append(Calendar.current.startOfDay(for: day)) }
+        data.vegDays = days
+        if on { applyVeg(day) }
+    }
+    private func applyVeg(_ day: Date) {
+        guard let p = planner else { return }
+        var plan = data.plan
+        for i in plan.indices where sameDay(plan[i].day, day) && !isLogged(plan[i]) {
+            let m = plan[i]
+            if catalog.recipe(m.recipeID)?.isVegetarian(for: data.profile) == true { continue }
+            let taken = Set(plan.filter { sameDay($0.day, day) }.map(\.recipeID))
+            let alts = p.alternatives(to: m).filter { $0.isVegetarian(for: data.profile) }
+            if let alt = alts.first(where: { !taken.contains($0.id) }) ?? alts.first { plan[i] = p.swapped(m, to: alt) }
+        }
+        if plan != data.plan { data.plan = plan; data.checkedItems = [] }
     }
     /// Efter ændringer i profil eller mål: skift retter, der ikke længere passer, og tilpas portionerne.
     func repairPlan() {

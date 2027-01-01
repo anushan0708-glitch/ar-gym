@@ -10,6 +10,11 @@ public struct Ingredient: Identifiable, Hashable, Sendable {
     public let pieceName: String?
     /// Krydderier og basisvarer, man ofte har.
     public let pantry: Bool
+    /// Hverken kød, fisk, skaldyr eller æg.
+    public var isVegetarian: Bool {
+        !["Kød", "Fisk"].contains(aisle) && !["beef", "chicken", "fish", "lamb", "pork", "shellfish", "egg"].contains(group)
+            && allergens.isDisjoint(with: ["fisk", "skaldyr", "æg"])
+    }
 }
 
 /// Færdig mad og drikke til logning. Næring pr. portion.
@@ -317,6 +322,11 @@ public extension Recipe {
             if !no { kept.append(i) } else if !i.optional { return nil }
         }
         return kept
+    }
+    /// Uden kød, fisk, skaldyr og æg. Mælk og ost er med.
+    func isVegetarian(for p: Profile, _ c: Catalog = .shared) -> Bool {
+        guard let kept = items(for: p, c) else { return false }
+        return kept.allSatisfy { c.ingredient($0.ingredientID).isVegetarian }
     }
     /// Indeholder retten noget, han særligt godt kan lide?
     func isFavourite(for p: Profile, _ c: Catalog = .shared) -> Bool {
