@@ -32,9 +32,22 @@ enum Pick: Identifiable {
     }
 }
 
+/// En vare, der er tjekket og holdes fast, mens man finder en at sammenligne med.
+struct Checked {
+    var name: String
+    var amount: String
+    var macros: Macros
+    var per100: Macros?
+    /// Gram protein for hver 100 kcal. Jo højere, jo mere protein for kalorierne.
+    var proteinPer100Kcal: Double { macros.kcal > 0 ? macros.protein / macros.kcal * 100 : 0 }
+}
+
 struct AddFoodView: View {
     let slot: MealSlot
     let day: Date
+    /// Tjek en vare: viser tallene uden at logge noget.
+    var check = false
+    @State private var held: Checked?
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -60,22 +73,36 @@ struct AddFoodView: View {
     var body: some View {
         NavigationStack {
             List {
+                if let h = held {
+                    Section {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(h.name)
+                                Text("\(h.amount.isEmpty ? "" : h.amount + ", ")\(num(h.macros.kcal)) kcal, \(num(h.macros.protein)) g protein").font(.caption).foregroundStyle(Theme.steel)
+                            }
+                            Spacer()
+                            Button("Fjern") { held = nil }.buttonStyle(.borderless)
+                        }
+                    } header: { Text("Sammenligner med") } footer: { Text("Find den anden vare herunder.") }
+                }
                 if query.isEmpty { browse } else { results }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Søg mad, drikke eller ret")
-            .screen().navigationTitle(slot.title).navigationBarTitleDisplayMode(.inline)
+            .screen().navigationTitle(check ? "Tjek en vare" : slot.title).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Luk") { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button { scanning = true } label: { Label("Scan stregkode", systemImage: "barcode.viewfinder") }
-                        Button { photographing = true } label: { Label("Billede af maden", systemImage: "camera.fill") }
-                        Button { pick = .quick } label: { Label("Skriv kun kalorier", systemImage: "number") }
+                        if !check {
+                            Button { photographing = true } label: { Label("Billede af maden", systemImage: "camera.fill") }
+                            Button { pick = .quick } label: { Label("Skriv kun kalorier", systemImage: "number") }
+                        }
                         Button { creating = true } label: { Label("Opret egen fødevare", systemImage: "square.and.pencil") }
                     } label: { Image(systemName: "plus.circle.fill") }.accessibilityLabel("Flere måder at tilføje")
                 }
             }
-            .sheet(item: $pick) { p in AmountSheet(pick: p, slot: slot, day: day) { dismiss() } }
+            .sheet(item: $pick) { p in AmountSheet(pick: p, slot: slot, day: day, check: check, held: $held) { dismiss() } }
             .sheet(isPresented: $scanning) { BarcodeView { food in scanning = false; pick = grams(food) } }
             .sheet(isPresented: $photographing) { PhotoFoodView(slot: slot, day: day) { dismiss() } }
             .sheet(isPresented: $creating) { CustomFoodForm { food in creating = false; pick = grams(food) } }
@@ -103,7 +130,7 @@ struct AddFoodView: View {
     @ViewBuilder private var browse: some View {
         Section {
             Button { scanning = true } label: { Label { Text("Scan stregkode") } icon: { BadgeIcon(systemName: "barcode.viewfinder") } }
-            Button { photographing = true } label: { Label { Text("Billede af maden") } icon: { BadgeIcon(systemName: "camera.fill") } }
+            if !check { Button { photographing = true } label: { Label { Text("Billede af maden") } icon: { BadgeIcon(systemName: "camera.fill") } } }
             if !store.catalog.chains.isEmpty {
                 NavigationLink { FastFoodList { f in pick = .ready(f) } } label: { Label { Text("Fastfoodkæder") } icon: { BadgeIcon(systemName: "takeoutbag.and.cup.and.straw") } }
             }
@@ -152,7 +179,7 @@ struct AddFoodView: View {
                 Text("Ingen resultater for \"\(query)\".").foregroundStyle(Theme.steel)
                 Button("Scan stregkode") { scanning = true }
                 Button("Opret egen fødevare") { creating = true }
-                Button("Skriv kun kalorier") { pick = .quick }
+                if !check { Button("Skriv kun kalorier") { pick = .quick } }
             }
         }
     }
@@ -202,6 +229,8 @@ struct AmountSheet: View {
     let pick: Pick
     let day: Date
     let done: () -> Void
+    let check: Bool
+    @Binding var held: Checked?
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var slot: MealSlot
@@ -219,8 +248,8 @@ struct AmountSheet: View {
     @State private var newGrams: Double?
     static let unitNames = ["skive", "stk", "portion", "håndfuld", "glas", "kop", "dåse", "pakke"]
 
-    init(pick: Pick, slot: MealSlot, day: Date, done: @escaping () -> Void) {
-        self.pick = pick; self.day = day; self.done = done
+    init(pick: Pick, slot: MealSlot, day: Date, check: Bool = false, held: Binding<Checked?> = .constant(nil), done: @escaping () -> Void) {
+        self.pick = pick; self.day = day; self.done = done; self.check = check; _held = held
         _slot = State(initialValue: slot)
         if case .grams(let f) = pick {
             // Har varen en naturlig enhed, starter vi med 1 af den. Ellers gram.
@@ -269,6 +298,29 @@ struct AmountSheet: View {
         case .quick:
             guard let k = kcal, k > 0 else { return nil }
             return FoodEntry(date: date, slot: slot, name: name.trimmingCharacters(in: .whitespaces).isEmpty ? "Hurtig tilføjelse" : name, macros: Macros(kcal: k, protein: protein ?? 0))
+        }
+    }
+    private var per100: Macros? { if case .grams(let f) = pick { f.per100 } else { nil } }
+    private func checked(_ e: FoodEntry) -> Checked { Checked(name: e.name, amount: e.amount, macros: e.macros, per100: per100) }
+    /// Hvor meget af dagens rest varen bruger.
+    private func restText(_ kcal: Double) -> String? {
+        let goal = store.goal(on: day)
+        guard goal > 0 else { return nil }
+        let left = goal - store.eaten(on: day).kcal
+        if left <= 0 { return "Du har ingen kalorier tilbage i dag." }
+        return kcal <= left ? "Bruger \(num(kcal)) af dine \(num(left)) kcal tilbage i dag." : "Det er \(num(kcal - left)) kcal mere, end du har tilbage i dag."
+    }
+    private func verdict(_ a: Checked, _ b: Checked) -> String {
+        var out = abs(a.proteinPer100Kcal - b.proteinPer100Kcal) < 0.5 ? "De to giver omtrent lige meget protein for kalorierne."
+            : "\((a.proteinPer100Kcal > b.proteinPer100Kcal ? a : b).name) giver mest protein for kalorierne."
+        if let x = a.per100?.kcal, let y = b.per100?.kcal, abs(x - y) >= 5 { out += " \((x < y ? a : b).name) har færrest kalorier pr. 100 g." }
+        return out
+    }
+    @ViewBuilder private func compareRow(_ label: String, _ a: String, _ b: String) -> some View {
+        GridRow {
+            Text(label).font(.caption).foregroundStyle(Theme.steel)
+            Text(a).monospacedDigit()
+            Text(b).monospacedDigit()
         }
     }
     private var title: String {
@@ -340,20 +392,54 @@ struct AmountSheet: View {
                             Stat(value: "\(num(e.macros.fat)) g", label: "Fedt")
                         }
                         if e.units > 0 { Text(counted((e.units * 10).rounded() / 10, "genstand", "genstande")).font(.footnote).foregroundStyle(Theme.steel) }
+                        if check {
+                            let c = checked(e)
+                            if let p = per100 { Text("Pr. 100 g: \(num(p.kcal)) kcal og \(num(p.protein, 1)) g protein").font(.footnote).foregroundStyle(Theme.steel) }
+                            Text("\(num(c.proteinPer100Kcal, 1)) g protein pr. 100 kcal").font(.footnote).foregroundStyle(Theme.steel)
+                            if let rest = restText(e.macros.kcal) { Text(rest).font(.footnote.weight(.semibold)) }
+                        }
+                    }
+                    if check, let a = held {
+                        let b = checked(e)
+                        Section {
+                            Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
+                                GridRow {
+                                    Text("")
+                                    Text(a.name).font(.footnote.weight(.semibold)).lineLimit(2)
+                                    Text(b.name).font(.footnote.weight(.semibold)).lineLimit(2)
+                                }
+                                compareRow("Mængde", a.amount.isEmpty ? "1 stk" : a.amount, b.amount.isEmpty ? "1 stk" : b.amount)
+                                compareRow("Kalorier", num(a.macros.kcal), num(b.macros.kcal))
+                                compareRow("Protein", "\(num(a.macros.protein, 1)) g", "\(num(b.macros.protein, 1)) g")
+                                compareRow("Protein pr. 100 kcal", "\(num(a.proteinPer100Kcal, 1)) g", "\(num(b.proteinPer100Kcal, 1)) g")
+                                if let x = a.per100, let y = b.per100 { compareRow("Kalorier pr. 100 g", num(x.kcal), num(y.kcal)) }
+                            }
+                            Text(verdict(a, b)).font(.footnote.weight(.semibold))
+                        } header: { Text("Sammenligning") }
                     }
                 }
                 Section {
-                    Button("Tilføj") {
+                    Button(check ? "Log den" : "Tilføj") {
                         if let e = entry { store.data.entries.append(e); dismiss(); done() }
                     }
                     .buttonStyle(BigButton()).disabled(entry == nil).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
                 }
+                if check {
+                    Section {
+                        if held == nil {
+                            Button("Sammenlign med en til") {
+                                if let e = entry { held = checked(e); dismiss() }
+                            }
+                            .frame(maxWidth: .infinity).disabled(entry == nil)
+                        }
+                    } footer: { Text("Intet bliver logget, før du trykker Log den.") }
+                }
             }
             .screen().keyboardDone()
             .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Annuller") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(check ? "Luk" : "Annuller") { dismiss() } } }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents(check ? [.large] : [.medium, .large])
     }
 }
 

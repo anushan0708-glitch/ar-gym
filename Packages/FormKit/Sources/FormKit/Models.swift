@@ -129,7 +129,7 @@ public enum MealSlot: String, Codable, CaseIterable, Identifiable, Sendable {
         case .breakfast: "Morgenmad"
         case .lunch: "Frokost"
         case .dinner: "Aftensmad"
-        case .snack: "Snacks og drikke"
+        case .snack: "Mellemmåltid og snacks"
         }
     }
     public var share: Double {

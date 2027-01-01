@@ -8,6 +8,9 @@ struct TodayView: View {
     @State private var adding: MealSlot?
     @State private var showProfile = false
     @State private var takingPhotos = false
+    @State private var checking = false
+    /// Mellemmåltidet står efter morgenmaden, så det er nemt at finde midt på dagen.
+    static let slotOrder: [MealSlot] = [.breakfast, .snack, .lunch, .dinner]
 
     private var isToday: Bool { sameDay(day, store.today) }
     private func move(_ by: Int) { day = Calendar.current.date(byAdding: .day, value: by, to: day) ?? day }
@@ -29,7 +32,18 @@ struct TodayView: View {
                     }
                 }
                 if isToday { trainingRow; photoRow; HealthToday() }
-                ForEach(MealSlot.allCases) { slot in
+                Section {
+                    Button { checking = true } label: {
+                        HStack {
+                            BadgeIcon(systemName: "magnifyingglass")
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Tjek en vare").foregroundStyle(Theme.ink)
+                                Text("Se kalorier og protein, før du køber eller spiser.").font(.caption).foregroundStyle(Theme.steel)
+                            }
+                        }
+                    }
+                }
+                ForEach(Self.slotOrder) { slot in
                     let mine = entries.filter { $0.slot == slot }
                     Section {
                         ForEach(mine) { e in
@@ -84,6 +98,7 @@ struct TodayView: View {
                 }
             }
             .sheet(item: $adding) { slot in AddFoodView(slot: slot, day: day) }
+            .sheet(isPresented: $checking) { AddFoodView(slot: MealSlot.suggested(at: store.stamp(for: day)), day: day, check: true) }
             .sheet(isPresented: $showProfile) { ProfileView() }
             .onChange(of: store.today) { old, new in
                 if sameDay(day, old), !sameDay(old, new) { day = Calendar.current.startOfDay(for: new) }
