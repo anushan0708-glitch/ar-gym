@@ -205,7 +205,7 @@ struct StepsBar: View {
 
 /// Talfelter, der kan hoppes imellem med "Næste".
 enum InputField: Hashable {
-    case birthYear, height, weight, fat, muscle, waist, visceral
+    case birthYear, height, weight, fat, muscle, waist, widest, visceral
     case setWeight(UUID), setReps(UUID)
 }
 

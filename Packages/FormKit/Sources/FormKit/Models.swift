@@ -69,6 +69,8 @@ public struct Measurement: Codable, Identifiable, Hashable, Sendable {
     public var muscleKg: Double?
     public var waistCm: Double?
     public var visceralFat: Double?
+    /// Omkreds på det bredeste sted om maven og hofterne. Valgfri, så ældre gemte data stadig kan læses.
+    public var widestCm: Double?
     /// Hentet fra Apple Health. Valgfri, så ældre gemte data stadig kan læses.
     public var fromHealth: Bool?
     public init(date: Date = .now, weight: Double, fatPercent: Double? = nil, muscleKg: Double? = nil,

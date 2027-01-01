@@ -31,6 +31,7 @@ public enum WeekSummary {
         out.append(series("Vægt", "kg", \.weight))
         out.append(series("Fedtprocent", "%", \.fatPercent))
         out.append(series("Talje", "cm", \.waistCm))
+        out.append(series("Bredeste sted", "cm", \.widestCm))
 
         let target = data.energyBasis.map { Energy.targets($0, data.profile, year: calendar.component(.year, from: now)) }
         var perDay: [Date: Macros] = [:]

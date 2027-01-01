@@ -8,13 +8,14 @@ struct MeasurementFields: View {
     @Binding var fat: Double?
     @Binding var muscle: Double?
     @Binding var waist: Double?
+    var widest: Binding<Double?>? = nil
     @Binding var visceral: Double?
     var focus: FocusState<InputField?>.Binding
     /// Står under vægten, så længe der ikke er en fejl.
     let help: String
     /// Tidligere målinger. Det seneste tal vises gråt i feltet.
     var previous: [Measurement] = []
-    static let order: [InputField] = [.weight, .fat, .muscle, .waist, .visceral]
+    static let order: [InputField] = [.weight, .fat, .muscle, .waist, .widest, .visceral]
 
     private func last(_ value: (Measurement) -> Double?) -> String {
         previous.sorted { $0.date > $1.date }.lazy.compactMap(value).first.map { plain($0, 1) } ?? "0"
@@ -34,6 +35,9 @@ struct MeasurementFields: View {
             if let e = Self.muscleError(muscle, weight: weight) { FieldError(text: e, typing: focus.wrappedValue == .muscle) }
         }
         NumberField(title: "Livvidde ved navlen", value: $waist, unit: "cm", prompt: last(\.waistCm), focus: focus, field: .waist)
+        if let widest {
+            NumberField(title: "Bredeste sted om maven", value: widest, unit: "cm", prompt: last(\.widestCm), focus: focus, field: .widest)
+        }
         NumberField(title: "Visceralt fedt", value: $visceral, unit: "niveau", prompt: last(\.visceralFat), focus: focus, field: .visceral)
         DatePicker("Dato", selection: $date, in: ...Date.now, displayedComponents: .date)
     }

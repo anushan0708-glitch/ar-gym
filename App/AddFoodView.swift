@@ -61,6 +61,15 @@ struct AddFoodView: View {
     /// Uden alkohol i profilen vises øl og drinks ikke.
     private var kinds: [(String, String)] { Self.allKinds.filter { $0.0 != "alkohol" || store.data.profile.drinksAlcohol == true } }
 
+    /// Hvor tit hver vare er logget. Det, du bruger mest, står øverst.
+    private var uses: [String: Int] { store.data.entries.reduce(into: [:]) { $0[$1.name, default: 0] += 1 } }
+    private func byUse<T>(_ items: [T], _ name: (T) -> String) -> [T] {
+        let u = uses
+        return items.enumerated().sorted { a, b in
+            let x = u[name(a.element)] ?? 0, y = u[name(b.element)] ?? 0
+            return x != y ? x > y : a.offset < b.offset
+        }.map(\.element)
+    }
     private var recents: [FoodEntry] {
         var seen = Set<String>(), out: [FoodEntry] = []
         for e in store.data.entries.sorted(by: { $0.date > $1.date }) where seen.insert(e.name + e.amount).inserted {
@@ -159,15 +168,15 @@ struct AddFoodView: View {
                 }
             }
             .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 0))
-            ForEach(store.catalog.unique(store.catalog.foods.filter { $0.kind == kind })) { f in row(f.name, sizeText(f), f.macros) { pick = .ready(f) } }
+            ForEach(byUse(store.catalog.unique(store.catalog.foods.filter { $0.kind == kind }), \.name)) { f in row(f.name, sizeText(f), f.macros) { pick = .ready(f) } }
         } header: { Text("Hurtige valg") } footer: { Text("Tallene er omtrentlige.") }
     }
 
     @ViewBuilder private var results: some View {
-        let mine = store.data.customFoods.filter { $0.name.localizedStandardContains(query) }
-        let ready = store.catalog.unique(store.catalog.foods.filter { $0.name.localizedStandardContains(query) || ($0.chain?.localizedStandardContains(query) ?? false) })
-        let recipes = store.catalog.recipes.filter { $0.name.localizedStandardContains(query) }
-        let raw = store.catalog.ingredients.filter { $0.name.localizedStandardContains(query) }
+        let mine = byUse(store.data.customFoods.filter { $0.name.localizedStandardContains(query) }, \.name)
+        let ready = byUse(store.catalog.unique(store.catalog.foods.filter { $0.name.localizedStandardContains(query) || ($0.chain?.localizedStandardContains(query) ?? false) }), \.name)
+        let recipes = byUse(store.catalog.recipes.filter { $0.name.localizedStandardContains(query) }, \.name)
+        let raw = byUse(store.catalog.ingredients.filter { $0.name.localizedStandardContains(query) }, \.name)
         if !mine.isEmpty { Section("Dine egne") { ForEach(mine) { f in row(f.name, "pr. 100 g", f.per100) { pick = grams(f) } } } }
         if !ready.isEmpty { Section("Mad og drikke") { ForEach(ready) { f in row(f.name, (f.chain.map { $0 + ", " } ?? "") + sizeText(f), f.macros) { pick = .ready(f) } } } }
         if !recipes.isEmpty {

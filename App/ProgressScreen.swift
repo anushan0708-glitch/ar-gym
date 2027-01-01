@@ -149,7 +149,7 @@ struct ProgressScreen: View {
                 Section("Alle målinger") {
                     let list = sorted.reversed() as [Measurement]
                     ForEach(list) { m in
-                        let more = [m.fatPercent.map { "\(num($0, 1)) % fedt" }, m.muscleKg.map { "\(num($0, 1)) kg muskler" }, m.waistCm.map { "\(num($0, 1)) cm talje" },
+                        let more = [m.fatPercent.map { "\(num($0, 1)) % fedt" }, m.muscleKg.map { "\(num($0, 1)) kg muskler" }, m.waistCm.map { "\(num($0, 1)) cm talje" }, m.widestCm.map { "\(num($0, 1)) cm bredest" },
                                     m.fromHealth == true ? "fra Apple Health" : nil].compactMap { $0 }
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
@@ -212,6 +212,7 @@ struct NewMeasurement: View {
     @State private var fat: Double?
     @State private var muscle: Double?
     @State private var waist: Double?
+    @State private var widest: Double?
     @State private var visceral: Double?
     @FocusState private var focus: InputField?
     var body: some View {
@@ -219,7 +220,7 @@ struct NewMeasurement: View {
         NavigationStack {
             Form {
                 Section {
-                    MeasurementFields(date: $date, weight: $weight, fat: $fat, muscle: $muscle, waist: $waist, visceral: $visceral, focus: $focus,
+                    MeasurementFields(date: $date, weight: $weight, fat: $fat, muscle: $muscle, waist: $waist, widest: $widest, visceral: $visceral, focus: $focus,
                                       help: "Mål på samme vægt, på samme tidspunkt og fastende. Så kan tallene sammenlignes.", previous: store.data.measurements)
                 } footer: {
                     Text("De grå tal er fra sidste måling. Dem, du ikke skriver, bliver ikke gemt.")
@@ -232,7 +233,9 @@ struct NewMeasurement: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Gem") {
                         if let w = weight {
-                            store.data.measurements.append(Measurement(date: date, weight: w, fatPercent: fat, muscleKg: muscle, waistCm: waist, visceralFat: visceral))
+                            var m = Measurement(date: date, weight: w, fatPercent: fat, muscleKg: muscle, waistCm: waist, visceralFat: visceral)
+                            m.widestCm = widest
+                            store.data.measurements.append(m)
                             store.repairPlan()
                             dismiss()
                         }

@@ -103,11 +103,29 @@ koriander|Frisk koriander|Grønt|25|2.2|1.5|0.5|||||
 karryblade|Karryblade|Grønt|100|6|16|1|||||
 aerter|Ærter, frosne|Frost|78|5.5|10|0.6|||||
 edamame|Edamamebønner, frosne|Frost|125|11.5|6|5.5|soja||||
-blaabaer|Blåbær, frosne|Frost|50|0.7|10|0.5|||||
+blaabaer|Blåbær, friske eller frosne|Frost|50|0.7|10|0.5|||||
 banan|Banan|Frugt|90|1.1|20.5|0.2|||110|stk|
 aeble|Æble|Frugt|53|0.3|12|0.2|||140|stk|
 mango|Mango|Frugt|62|0.7|13.5|0.3|||200|stk|
 baer|Jordbær|Frugt|35|0.7|6.5|0.3|||||
+hindbaer|Hindbær|Frugt|45|1.2|5|0.6|||||
+brombaer|Brombær|Frugt|47|1.4|6|0.6|||||
+appelsin|Appelsin|Frugt|47|0.9|9.5|0.2|||150|stk|
+clementin|Clementin|Frugt|47|0.8|10|0.2|||70|stk|
+paere|Pære|Frugt|55|0.3|12.5|0.1|||160|stk|
+vindruer|Vindruer|Frugt|70|0.6|16|0.2|||||
+kiwi|Kiwi|Frugt|58|1|11|0.6|||75|stk|
+ananas|Ananas|Frugt|52|0.5|12|0.2|||||
+vandmelon|Vandmelon|Frugt|34|0.6|7.5|0.2|||||
+honningmelon|Honningmelon|Frugt|36|0.8|8|0.1|||||
+fersken|Fersken|Frugt|42|0.9|9|0.1|||130|stk|
+nektarin|Nektarin|Frugt|45|1|9.5|0.2|||130|stk|
+blomme|Blomme|Frugt|45|0.7|10|0.2|||60|stk|
+kirsebaer|Kirsebær|Frugt|60|1|13.5|0.3|||||
+granataeble|Granatæble, kerner|Frugt|80|1.2|16|1.2|||||
+grapefrugt|Grapefrugt|Frugt|38|0.7|8|0.1|||250|stk|
+abrikos|Abrikos|Frugt|45|1|9|0.2|||40|stk|
+papaya|Papaya|Frugt|40|0.5|9|0.2|||||
 avocado|Avocado|Frugt|170|1.9|2|16.5|||140|stk|
 citron|Citron|Frugt|35|0.9|5|0.4|||100|stk|
 lime|Lime|Frugt|32|0.7|5|0.2|||60|stk|

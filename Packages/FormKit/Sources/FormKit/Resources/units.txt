@@ -84,6 +84,16 @@ blaabaer|dl|65
 blaabaer|håndfuld|40
 baer|håndfuld|80
 baer|stk|12
+hindbaer|håndfuld|50
+hindbaer|dl|55
+brombaer|håndfuld|60
+vindruer|håndfuld|80
+kirsebaer|håndfuld|70
+ananas|skive|90
+vandmelon|skive|250
+honningmelon|skive|120
+granataeble|håndfuld|60
+papaya|skive|100
 persille|spsk|4
 koriander|spsk|4
 ingefaer|tsk|5
